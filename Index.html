@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>My Conveyance</title>
+<style>
+:root{--blue:#2563eb;--bg:#f5f8ff;--text:#17233b;--muted:#718096;--border:#e6ebf3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:110px}
+header{background:white;padding:14px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:22px;font-weight:800;color:var(--blue)}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.profile-wrap{position:relative}
+.profile-btn{display:flex;align-items:center;gap:8px;background:#eff5ff;color:var(--text);padding:6px 12px 6px 6px;border-radius:30px;max-width:180px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.pname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-menu{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px #1e3c6e1f;min-width:170px;overflow:hidden}
+.profile-menu .menu-name{padding:12px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.profile-menu .menu-name b{display:block;color:var(--text);font-size:14px;margin-top:3px}
+.profile-menu button{display:block;width:100%;text-align:left;background:white;color:var(--text);border-radius:0;padding:13px 14px;font-size:14px}
+.profile-menu button:active{background:#eff5ff}
+main{max-width:650px;margin:auto;padding:18px}
+h2{font-size:19px;margin:8px 0 16px}
+h3{font-size:16px}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:0 4px 16px #1e3c6e08}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#eff5ff;padding:15px;border-radius:13px}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:22px;margin-top:8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;font-size:14px;margin-top:7px;color:var(--text)}
+label{display:block;font-size:13px;font-weight:600;margin-top:13px}
+
+.edit-toggle{width:100%;margin:0 0 15px;text-align:left;display:flex;align-items:center;justify-content:space-between;border:1px solid #dbe7ff}
+.edit-toggle:after{content:"✎";font-size:15px}
+.acc-pad input:disabled,.acc-pad select:disabled{background:#f5f7fb;color:#7b8798;border-color:#e8edf5;opacity:1}
+.acc-pad button:disabled{opacity:.42;cursor:not-allowed}
+.acc-pad .btn-row{margin-top:18px}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:13px}
+.secondary{background:#edf3ff;color:var(--blue)}
+.danger{background:#fff0f0;color:#dc2626}
+.full{width:100%;margin-top:15px}
+.nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:460px;margin:0 auto;display:flex;gap:4px;padding:6px;z-index:10;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(9px) saturate(180%);backdrop-filter:blur(9px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 32px rgba(37,70,140,.2),inset 0 1px 0 rgba(255,255,255,.95)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:#6b7a96;padding:9px 4px 8px;border-radius:22px;transition:background .2s,color .2s}
+.nav button.active{color:var(--blue);background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(99,102,241,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(37,99,235,.12)}
+.nav span{display:block;font-size:11px;font-weight:700}
+.page{display:none}.page.active{display:block}
+.record{border:1px solid var(--border);padding:13px;border-radius:12px;margin-top:10px}
+.record-top{display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#eff5ff;color:var(--blue)}
+.amount{font-weight:800}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions button{padding:8px 12px}
+.muted{color:var(--muted);font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.acc{padding:0;overflow:hidden}
+.acc-head{display:flex;justify-content:space-between;align-items:center;width:100%;background:white;color:var(--text);padding:16px 17px;border-radius:0;font-size:15px;text-align:left}
+.acc-head b{font-size:15px}
+.acc-head small{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--muted)}
+.chev{color:var(--muted);font-size:16px;transition:transform .2s}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-line{border:0;border-top:1px solid var(--border);margin:24px 0 8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
+.total-box{background:#eff5ff;padding:14px;border-radius:12px;margin-top:15px;line-height:1.9}
+.rpt{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #1e3c6e0f;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt-head{background:#e6efff;color:#14305e;padding:22px 20px 18px;border-bottom:3px solid #c9a24b;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rpt-brand{font-size:12px;color:#4a6491}
+.rpt-title{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;margin-top:4px}
+.rpt-period{text-align:right}
+.rpt-period small{color:#9a7b2c;font-size:11px}
+.rpt-period b{display:block;font-size:16px;margin-top:3px}
+.rpt-body{padding:20px}
+.rpt-info{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.rpt-info small{display:block;color:var(--muted);font-size:11px}
+.rpt-info b{display:block;margin-top:3px;font-size:14px;word-break:break-word}
+.rpt-summary{display:flex;justify-content:flex-end;margin-top:20px;break-inside:avoid}
+.sum-box{width:100%;max-width:340px}
+.sum-box .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 2px;border-bottom:1px solid #dfe5f1;font-size:13px}
+.sum-box .row span small{color:var(--muted);font-size:11px;margin-left:5px}
+.sum-box .row b{font-variant-numeric:tabular-nums}
+.sum-grand{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e6efff;color:#14305e;padding:14px 16px;margin-top:10px;border-radius:10px;border-left:4px solid #c9a24b}
+.sum-grand span{font-size:13px;font-weight:700;color:#4a6491}
+.sum-grand strong{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-variant-numeric:tabular-nums}
+.fac-name{font-weight:600}
+/* ---- click & open animations ---- */
+button{position:relative;overflow:hidden;transition:transform .16s ease,filter .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease}
+button:active{transform:scale(.96);filter:brightness(.95)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+input,select,textarea{transition:border-color .2s ease,box-shadow .25s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.profile-menu{opacity:0;visibility:hidden;transform:translateY(-8px) scale(.92);transform-origin:top right;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s .28s}
+.profile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s}
+.profile-btn:active{transform:scale(.95)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.8,.24,1)}
+.acc.open .acc-body{grid-template-rows:1fr}
+.acc-in{overflow:hidden;min-height:0;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .35s ease,visibility 0s .4s}
+.acc.open .acc-in{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease .08s,transform .4s ease .05s,visibility 0s}
+.acc-pad{padding:0 17px 17px;border-top:1px solid var(--border)}
+.mrec-body{display:grid;grid-template-rows:0fr;background:#fafcff;transition:grid-template-rows .36s cubic-bezier(.22,.8,.24,1)}
+.mrec.open .mrec-body{grid-template-rows:1fr}
+.mrec-in{overflow:hidden;min-height:0;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .36s}
+.mrec.open .mrec-in{visibility:visible;opacity:1;transition:opacity .3s ease .06s,visibility 0s}
+.mrec-pad{padding:2px 13px 13px;border-top:1px solid var(--border)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pageIn{from{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,14px),0) scale(.985)}to{opacity:1;transform:none}}
+.page.go>*{animation:pageIn .45s cubic-bezier(.22,.8,.24,1) both}
+.page.go>*:nth-child(2){animation-delay:.05s}
+.page.go>*:nth-child(3){animation-delay:.1s}
+.page.go>*:nth-child(4){animation-delay:.15s}
+.page.go>*:nth-child(n+5){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){.page.go>*{animation:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 360px at 88% 6%,rgba(96,165,250,.55),transparent 70%),radial-gradient(380px 340px at 4% 34%,rgba(167,139,250,.4),transparent 70%),radial-gradient(420px 380px at 92% 70%,rgba(94,234,212,.38),transparent 70%),radial-gradient(360px 300px at 10% 96%,rgba(251,191,146,.35),transparent 70%)}
+header{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px) saturate(160%);backdrop-filter:blur(8px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.7)}
+.glass{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 10px 30px rgba(37,70,140,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.glass>*{position:relative}
+.hero{padding:20px;color:#0c4a6e;background:linear-gradient(150deg,rgba(186,230,253,.82) 0%,rgba(125,211,252,.6) 48%,rgba(56,189,248,.5) 100%);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 40px -14px rgba(14,165,233,.55),0 8px 16px rgba(14,116,144,.14),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(2,132,199,.22),inset 0 0 0 1px rgba(255,255,255,.3)}
+.hero::after{content:"";position:absolute;left:-25%;top:-70%;width:95%;height:110%;background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,0));transform:rotate(-20deg);pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#0369a1}
+.hero-month{font-weight:600;font-size:12px;background:rgba(255,255,255,.6);color:#0369a1;padding:4px 10px;border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(3,105,161,.12)}
+.hero strong{display:block;font-size:36px;margin:12px 0 16px;font-variant-numeric:tabular-nums;color:#075985;text-shadow:0 2px 0 rgba(255,255,255,.75),0 8px 16px rgba(3,105,161,.25)}
+.hero-split{display:flex;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);border-radius:16px;box-shadow:inset 0 2px 6px rgba(2,132,199,.14),0 1px 0 rgba(255,255,255,.8)}
+.hero-split div{flex:1;padding:11px 8px;text-align:center;border-right:1px solid rgba(255,255,255,.75);min-width:0}
+.hero-split div:last-child{border-right:0}
+.hero-split small{display:block;font-size:11px;color:#0369a1}
+.hero-split b{display:block;margin-top:4px;font-size:14px;color:#0c4a6e;font-variant-numeric:tabular-nums;word-break:break-word}
+.eye-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:12px;font-size:13px;color:#0369a1;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 4px 0 rgba(14,165,233,.28),0 10px 18px rgba(14,165,233,.22),inset 0 1px 0 #fff}
+.eye-btn:active{box-shadow:0 1px 0 rgba(14,165,233,.28),0 4px 8px rgba(14,165,233,.2),inset 0 1px 0 #fff;transform:translateY(3px) scale(.99)}
+.eye-btn svg{width:18px;height:18px}
+.eye-btn .eye-off{display:none}
+.eye-btn.on .eye-open{display:none}
+.eye-btn.on .eye-off{display:block}
+.amt-pop{animation:amtPop .5s cubic-bezier(.22,.8,.24,1) both}
+@keyframes amtPop{from{opacity:0;filter:blur(8px);transform:translateY(8px) scale(.92)}to{opacity:1;filter:blur(0);transform:none}}
+.dash-title{font-size:13px;font-weight:700;color:#4a6491;margin:22px 4px 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:16px;background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(186,230,253,.28));box-shadow:0 16px 24px -12px rgba(14,165,233,.4),0 4px 10px rgba(37,70,140,.08),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -5px 12px rgba(56,189,248,.18)}
+.tile-label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.tile strong{display:block;font-size:30px;margin-top:10px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.d-blue{background:#2563eb}.d-slate{background:#64748b}.d-amber{background:#d99a1a}.d-red{background:#dc2626}
+.month-sum{display:flex;gap:10px;margin-top:14px}
+.month-sum div{flex:1;background:#eff5ff;border-radius:10px;padding:10px 12px}
+.month-sum small{display:block;color:var(--muted);font-size:11px}
+.month-sum b{display:block;margin-top:4px;font-size:16px}
+.mrec{border:1px solid var(--border);border-radius:12px;margin-top:10px;overflow:hidden;background:white}
+.mrec-head{display:flex;align-items:center;gap:10px;width:100%;background:white;color:var(--text);border-radius:0;padding:12px 13px;text-align:left}
+.mrec-date{min-width:54px}
+.mrec-date b{display:block;font-size:14px}
+.mrec-date small{color:var(--muted);font-size:11px;font-weight:400}
+.mrec-mid{flex:1;min-width:0;font-size:12px;font-weight:400}
+.mrec-tot{font-weight:800;font-size:14px;white-space:nowrap}
+.mrec .chev{margin-left:6px}
+.mrec.open .chev{transform:rotate(180deg)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #dfe5f1;font-size:13px}
+.kv b{text-align:right}
+.rpt-days{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.rpt-days div{padding:12px 4px;text-align:center;border-right:1px solid var(--border)}
+.rpt-days div:last-child{border-right:0}
+.rpt-days b{display:block;font-size:20px}
+.rpt-days small{color:var(--muted);font-size:11px}
+.rpt-h{font-family:Georgia,'Times New Roman',serif;font-size:15px;margin:24px 0 10px;color:#0f1f3d}
+.tbl-wrap{overflow-x:auto}
+.rpt table{font-size:12px;min-width:640px}
+.rpt thead th{background:#f0f5ff;color:#14305e;font-weight:700;border-bottom:2px solid #9db4dc;white-space:nowrap}
+.rpt th.num,.rpt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpt td.d{white-space:nowrap}
+.rpt tbody tr:nth-child(even){background:#f8faff}
+.rpt tbody tr{break-inside:avoid}
+.rpt tfoot td{font-weight:800;background:#eef2fa;border-top:2px solid #0f1f3d;border-bottom:0}
+.rpt .d small{display:block;color:var(--muted);font-size:10px}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.st-blue{background:#e3edff;color:#1d4ed8}
+.st-teal{background:#dcf5ee;color:#0f766e}
+.st-gray{background:#eceff4;color:#475569}
+.st-amber{background:#fff3d6;color:#a16207}
+.st-red{background:#ffe4e4;color:#b91c1c}
+.rpt .fac{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.rpt-sign{display:flex;justify-content:space-between;gap:30px;margin-top:48px}
+.rpt-sign div{flex:1;border-top:1px solid #8a96ad;padding-top:7px;text-align:center;font-size:11px;color:var(--muted)}
+.rpt-foot{text-align:center;color:var(--muted);font-size:10px;margin-top:22px}
+@media(max-width:480px){.rpt-title{font-size:20px}.rpt-period{text-align:left}.sum-box{max-width:none}}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:400;background:rgba(15,31,61,.9);color:white;font-size:12.5px;padding:9px 16px;border-radius:20px;box-shadow:0 8px 24px rgba(15,31,61,.28);transition:opacity .25s ease,transform .3s cubic-bezier(.22,1.2,.36,1);max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok::before{content:"✓ ";color:#7dd3a8}
+.toast.err{background:rgba(185,28,28,.94)}
+.invalid{border-color:#dc2626!important;background:#fff5f5!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)!important}
+.err-msg{color:#dc2626;font-size:12px;margin-top:6px}
+.btn-row{display:flex;gap:10px;margin-top:15px}
+.btn-row button{flex:1}
+.cancel{background:#eef2f8;color:#51607a}
+.opt{font-weight:400;color:var(--muted);font-size:12px}
+.date-wrap{position:relative}
+.date-wrap .ph{position:absolute;left:14px;top:7px;bottom:0;display:flex;align-items:center;color:#94a3b8;font-size:14px;pointer-events:none}
+.date-wrap input:invalid{color:transparent}
+.date-wrap input:valid+.ph{display:none}
+.mrec-updated{padding:8px 13px;font-size:11px;color:var(--muted);border-top:1px dashed #dfe5f1;background:#fafcff}
+.lock{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(420px 360px at 85% 8%,rgba(96,165,250,.55),transparent 70%),radial-gradient(380px 340px at 8% 90%,rgba(94,234,212,.45),transparent 70%),linear-gradient(160deg,#e0f2fe,#f5f8ff 55%,#ede9fe);transition:opacity .35s ease}
+html.locked .lock{display:flex}
+.lock.out{opacity:0;pointer-events:none}
+html.locked header,html.locked main,html.locked .nav,html.locked footer{visibility:hidden}
+.lock-card{width:100%;max-width:380px;max-height:94vh;overflow-y:auto;padding:26px 22px;text-align:center}
+.lock-avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#38bdf8,#2563eb);color:white;font-size:26px;font-weight:800;box-shadow:0 10px 20px rgba(37,99,235,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.lock-name{font-size:18px;font-weight:800}
+.lock-id{font-size:12px;color:var(--muted);margin-top:4px;margin-bottom:6px}
+.lock-card label{text-align:left}
+.lock-card .err-msg{text-align:left}
+.pin-input{text-align:center;letter-spacing:.5em;font-size:20px;font-weight:700}
+.linkbtn{background:transparent;color:var(--blue);margin-top:10px;padding:8px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake .4s}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.pname{display:none}.profile-btn{padding:6px}}
+@page{size:A4;margin:12mm}
+@media print{
+ header,.nav,.no-print,footer{display:none!important}
+ body::before{display:none}
+ body{background:white;padding:0}
+ main{max-width:100%;padding:0}
+ .page{display:none!important}
+ #report.page{display:block!important}
+ .card{box-shadow:none}
+ .rpt{border:0;border-radius:0;box-shadow:none}
+ .rpt-body{padding:14px 2px}
+ .tbl-wrap{overflow:visible}
+ .rpt table{min-width:0;font-size:10px}
+ .rpt th,.rpt td{padding:7px 4px}
+ .rpt-title{font-size:22px}
+}
+header{top:env(safe-area-inset-top,0px)}
+</style>
+<script>try{var _s=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
+</head>
+<body>
+
+<div class="lock" id="lock">
+<div class="glass lock-card" id="lockCard">
+<div class="lock-avatar" id="lockAvatar">F</div>
+<div class="lock-name" id="lockName"></div>
+<div class="lock-id" id="lockId"></div>
+
+<div id="lockMain">
+<label>Enter PIN</label>
+<input type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input" id="lockPin" placeholder="••••" oninput="lockInput()" onkeydown="if(event.key==='Enter')tryUnlock()">
+<button class="full" onclick="tryUnlock()">Unlock</button>
+<button class="linkbtn" onclick="showForgot()">Forgot PIN?</button>
+</div>
+
+<div id="lockForgot" class="hidden">
+<h3 style="margin:6px 0 0">Reset PIN</h3>
+<label>User ID (Employee ID)</label>
+<input type="text" id="fpUser" autocomplete="off" placeholder="Your Employee ID">
+<div id="fpQuestions"></div>
+<label>New PIN (4–6 digits)</label>
+<input type="password" inputmode="numeric" maxlength="6" id="fpNew" autocomplete="off">
+<label>Confirm New PIN</label>
+<input type="password" inputmode="numeric" maxlength="6" id="fpNew2" autocomplete="off">
+<div class="btn-row">
+<button onclick="resetPin()">Reset PIN</button>
+<button class="cancel" onclick="backToPin()">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<header>
+<div>
+<div class="brand">My Conveyance</div>
+<div class="sub">Professional Conveyance Manager</div>
+</div>
+
+<div class="profile-wrap">
+<button class="profile-btn" id="profileBtn" onclick="toggleProfileMenu(event)">
+<span class="avatar" id="avatar">F</span>
+<span class="pname" id="profileName">Md Farhad Mia</span>
+</button>
+<div class="profile-menu" id="profileMenu">
+<div class="menu-name">Signed in as<b id="menuName">Md Farhad Mia</b></div>
+<button onclick="openSettings()">⚙ Settings</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<!-- HOME: Dashboard only -->
+<section id="home" class="page active">
+<h2>Dashboard</h2>
+
+<div class="glass hero">
+<div class="hero-top"><span>Grand Total</span><span class="hero-month" id="dashMonth"></span></div>
+<strong id="grand">৳ ***</strong>
+<div class="hero-split">
+<div><small>Conveyance</small><b id="total">৳ ***</b></div>
+<div><small>Overtime</small><b id="otDashboard">৳ ***</b></div>
+<div><small>Night Bill</small><b id="nightDashboard">৳ ***</b></div>
+</div>
+<button class="eye-btn" id="eyeBtn" onclick="toggleAmounts()"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg><span>Show Details</span></button>
+</div>
+
+<div class="dash-title">Attendance this month</div>
+<div class="tiles">
+<div class="glass tile"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong></div>
+<div class="glass tile"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong></div>
+<div class="glass tile"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong></div>
+<div class="glass tile"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong></div>
+</div>
+</section>
+
+<!-- ENTRY: Daily Entry -->
+<section id="entry" class="page">
+<h2>Daily Entry</h2>
+
+<div class="card" id="entryCard">
+<label>Date</label>
+<div class="date-wrap"><input type="date" id="date" required><span class="ph">Select date</span></div>
+
+<label>Duty Status</label>
+<select id="status" onchange="statusChanged()">
+<option>Dhaka Center</option>
+<option>Factory</option>
+<option>Personal Leave</option>
+<option>In-house</option>
+<option>Absent</option>
+</select>
+
+<div id="factoryBox" class="hidden">
+<label>Select Factory</label>
+<select id="factory" onchange="factoryChanged()">
+<option value="">Select Factory</option>
+</select>
+</div>
+
+<label>Conveyance Amount (৳)</label>
+<input type="number" id="amount" min="0" placeholder="Enter amount">
+
+<div id="autoNote" class="muted hidden">Factory rate automatically applied.</div>
+<div id="zeroNote" class="muted hidden"></div>
+
+<div class="card" style="background:#f8faff;margin-top:18px">
+<h3>Overtime Details <span class="opt">(Optional)</span></h3>
+
+<label>OT Hours <span class="opt">(Optional)</span></label>
+<input type="number" id="otHours" min="0" step="0.5" placeholder="Example: 2" oninput="updateOTPreview()">
+
+<div class="muted" style="margin-top:9px">
+OT Rate: <b id="currentRate">৳0/hour</b><br>
+OT Amount: <b id="otAmountPreview">৳0</b>
+</div>
+
+<label>Night OT End Time <span class="opt">(Optional)</span></label>
+<select id="nightEnd" onchange="updateDailyPreview()">
+<option value="">No Night OT</option>
+<option value="20:00">8:00 PM পর্যন্ত — ৳30</option>
+<option value="23:00">11:00 PM পর্যন্ত — মোট ৳130</option>
+</select>
+
+<div class="muted" style="margin-top:8px">
+6 PM–8 PM = ৳30<br>
+6 PM–11 PM = ৳130 (৳30 + ৳100)
+</div>
+
+<div class="total-box">
+<div>Night Bill: <b id="nightPreview">৳0</b></div>
+<div>Daily Grand Total: <b id="dailyPreview">৳0</b></div>
+</div>
+</div>
+
+<label>Remarks <span class="opt">(Optional)</span></label>
+<textarea id="remarks" rows="2" placeholder="Write details..."></textarea>
+
+<div class="btn-row">
+<button id="saveBtn" onclick="saveEntry()">Save Entry</button>
+<button class="cancel" onclick="cancelEntry()">Cancel</button>
+</div>
+</div>
+</section>
+
+<section id="month" class="page">
+<h2>Monthly Sheet</h2>
+<div class="card">
+<label>Select Month</label>
+<input type="month" id="monthPicker" onchange="render()">
+<div id="monthRecords"></div>
+</div>
+</section>
+
+<section id="report" class="page">
+<h2 class="no-print">Monthly Report</h2>
+<div class="card no-print">
+<label style="margin-top:0">Report Month</label>
+<input type="month" id="reportMonth" onchange="renderReport()">
+<button class="full" onclick="window.print()">Download / Save PDF</button>
+</div>
+<div id="reportContent"></div>
+</section>
+
+<!-- SETTINGS: opened from Profile menu -->
+<section id="settings" class="page">
+<h2>Settings</h2>
+
+<div class="card acc" id="acc-profile">
+<button class="acc-head" onclick="toggleAcc('profile')">
+<span><b>Profile</b><small>Name, Employee ID</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('profile',true)">Edit Profile</button>
+<label>Your Name</label>
+<input type="text" id="nameSetting" placeholder="Enter your real name" maxlength="40">
+<label>Employee ID <span class="opt">(User ID)</span></label>
+<input type="text" id="empIdSetting" placeholder="Enter your employee ID" maxlength="30">
+<div class="btn-row"><button onclick="saveName()">Save Profile</button><button class="cancel" onclick="cancelProfile()">Cancel</button></div>
+</div></div></div>
+</div>
+
+<div class="card acc" id="acc-factory">
+<button class="acc-head" onclick="toggleAcc('factory')">
+<span><b>Factory</b><small>Add new factory, edit conveyance</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factory',true)">Edit Factory Settings</button>
+<h3>Add New Factory</h3>
+<label>Factory Name</label>
+<input type="text" id="newFactoryName" placeholder="Example: Mm Knit" maxlength="40">
+<label>Conveyance (৳)</label>
+<input type="number" id="newFactoryRate" min="0" placeholder="Example: 200">
+<div class="btn-row"><button onclick="addFactory()">Save Factory</button><button class="cancel" onclick="cancelAddFactory()">Cancel</button></div>
+<div id="customFactoryList"></div>
+
+<hr class="acc-line">
+
+<h3>Edit Factory Conveyance</h3>
+<label>Select Factory</label>
+<select id="editFactorySelect" onchange="loadEditRate()"></select>
+<label>New Conveyance (৳)</label>
+<input type="number" id="editFactoryRate" min="0" placeholder="Example: 300">
+<div class="btn-row"><button onclick="saveFactoryRate()">Save Conveyance</button><button class="cancel" onclick="cancelFactoryRate()">Cancel</button></div>
+<div class="muted" style="margin-top:8px">নতুন রেট শুধু নতুন এন্ট্রিতে লাগবে। আগের সেভ করা এন্ট্রি বদলাবে না।</div>
+</div></div></div>
+</div>
+
+<div class="card acc" id="acc-ot">
+<button class="acc-head" onclick="toggleAcc('ot')">
+<span><b>Over Time Settings Menu</b><small>Overtime rate per hour</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('ot',true)">Edit Over Time Settings</button>
+<label>OT Rate (৳ per hour)</label>
+<input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
+<div class="btn-row"><button onclick="saveOTRate()">Save OT Rate</button><button class="cancel" onclick="cancelOT()">Cancel</button></div>
+<div class="muted" style="margin-top:8px">Example: Rate ৳50/hour এবং OT 2 hours হলে OT Amount ৳100।</div>
+</div></div></div>
+</div>
+
+<div class="card acc" id="acc-security">
+<button class="acc-head" onclick="toggleAcc('security')">
+<span><b>Security</b><small>App PIN, security questions</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<div class="muted" id="pinStatus" style="margin-top:14px"></div>
+
+<label>User ID (Employee ID)</label>
+<input type="text" id="pinUser" placeholder="Your Employee ID" maxlength="30" autocomplete="off">
+
+<div id="pinCurWrap" class="hidden">
+<label>Current PIN</label>
+<input type="password" inputmode="numeric" maxlength="6" id="pinCur" autocomplete="off">
+</div>
+
+<label>New PIN <span class="opt">(4–6 digits)</span></label>
+<input type="password" inputmode="numeric" maxlength="6" id="pinNew" autocomplete="off">
+<label>Confirm PIN</label>
+<input type="password" inputmode="numeric" maxlength="6" id="pinNew2" autocomplete="off">
+
+<hr class="acc-line">
+<h3>Security Questions</h3>
+<div class="muted">PIN ভুলে গেলে এই প্রশ্নের উত্তর দিয়ে নতুন PIN সেট করা যাবে। তিনটি প্রশ্নের উত্তরই দিতে হবে।</div>
+<label>Question 1</label>
+<select id="q1"></select>
+<input type="text" id="a1" placeholder="Your answer" autocomplete="off">
+<label>Question 2</label>
+<select id="q2"></select>
+<input type="text" id="a2" placeholder="Your answer" autocomplete="off">
+<label>Question 3</label>
+<select id="q3"></select>
+<input type="text" id="a3" placeholder="Your answer" autocomplete="off">
+
+<div class="btn-row"><button onclick="savePin()">Save PIN</button><button class="cancel" onclick="cancelPin()">Cancel</button></div>
+<button class="danger full hidden" id="pinOffBtn" onclick="turnOffPin()">Turn Off PIN</button>
+<div class="muted" style="margin-top:10px">অ্যাপ বন্ধ করে আবার খুললে PIN চাইবে। মিনিমাইজ করে রাখলে চাইবে না।</div>
+</div></div></div>
+</div>
+
+<div class="card acc" id="acc-backup">
+<button class="acc-head" onclick="toggleAcc('backup')">
+<span><b>Backup &amp; Restore</b><small>Export / import your data</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<div class="muted" style="margin-top:14px">Export করলে সব এন্ট্রি, ফ্যাক্টরি, OT রেট ও প্রোফাইল একটি ফাইলে সেভ হবে। পরে Import করে ফিরিয়ে আনা যাবে।</div>
+<div class="btn-row">
+<button onclick="exportBackup()">Export Backup</button>
+<button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup</button>
+</div>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackup(this)">
+</div></div></div>
+</div>
+</section>
+
+</main>
+
+<footer>My Conveyance · Designed &amp; Developed by FH Farhad</footer>
+
+<nav class="nav">
+<button data-page="home" class="active" onclick="showPage('home')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button>
+<button data-page="entry" onclick="showPage('entry')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Entry</span></button>
+<button data-page="month" onclick="showPage('month')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Month</span></button>
+<button data-page="report" onclick="showPage('report')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Report</span></button>
+</nav>
+
+<script>
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rates={
+"TPO Garments Ltd":140,
+"Shanon Sweaters Ltd":160,
+"Texstream Fashion Ltd":180,
+"LZ Textiles Ltd":200,
+"Hejaz Sweaters Ltd":140,
+"Next Composite Ltd":160,
+"SM Knitwear Ltd":240,
+"RNG":260,
+"Uttara Knitwear Ltd":160,
+"Sayem Fashion Ltd":140
+};
+
+const DEFAULT_NAME='Md Farhad Mia';
+
+let entries=JSON.parse(LS.get('myConveyanceData')||'[]');
+let settings=JSON.parse(LS.get('myConveyanceSettings')||'{"otRate":0}');
+if(!settings.name)settings.name=DEFAULT_NAME;
+
+function isZeroStatus(st){
+return st==='Personal Leave'||st==='Absent';
+}
+
+// Old entries migration (Office -> Dhaka Center, Outside -> Personal Leave, Other -> Absent)
+(function(){
+let changed=false;
+entries.forEach(e=>{
+if(e.status==='Office'){e.status='Dhaka Center';changed=true;}
+else if(e.status==='Factory'&&e.factory==='Dhaka Center'){e.status='Dhaka Center';e.factory='';changed=true;}
+else if(e.status==='Outside'){e.status='Personal Leave';changed=true;}
+else if(e.status==='Other'){e.status='Absent';changed=true;}
+if(isZeroStatus(e.status)&&(e.amount||e.otHours||e.otAmount||e.nightBill||e.nightEnd)){
+e.amount=0;e.otHours=0;e.otAmount=0;e.nightEnd='';e.nightBill=0;changed=true;
+}
+});
+if(changed)LS.set('myConveyanceData',JSON.stringify(entries));
+})();
+let editId=null;
+
+function today(){
+const d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+document.getElementById('monthPicker').value=today().slice(0,7);
+document.getElementById('reportMonth').value=today().slice(0,7);
+document.getElementById('otRateSetting').value=settings.otRate||'';
+document.getElementById('nameSetting').value=settings.name;
+document.getElementById('empIdSetting').value=settings.empId||'';
+
+function money(n){
+return '৳'+Number(n||0).toLocaleString('en-IN');
+}
+
+function saveData(){
+LS.set('myConveyanceData',JSON.stringify(entries));
+}
+
+function saveSettings(){
+LS.set('myConveyanceSettings',JSON.stringify(settings));
+}
+
+/* ---------- Toast & field errors ---------- */
+const MSG_FILL='অনুগ্রহ করে ঘরটি পূরণ করুন';
+const MSG_SELECT='অনুগ্রহ করে নির্বাচন করুন';
+let toastTimer=null;
+
+function toast(msg,type){
+const t=document.getElementById('toast');
+t.textContent=msg;
+t.className='toast '+(type||'')+' show';
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function errAnchor(el){return el.closest('.date-wrap')||el;}
+
+function setErr(el,msg){
+el.classList.add('invalid');
+const a=errAnchor(el);
+let n=a.nextElementSibling;
+if(!(n&&n.classList.contains('err-msg'))){
+n=document.createElement('div');
+n.className='err-msg';
+a.after(n);
+}
+n.textContent=msg;
+}
+
+function clearErr(el){
+el.classList.remove('invalid');
+const n=errAnchor(el).nextElementSibling;
+if(n&&n.classList.contains('err-msg'))n.remove();
+}
+
+function clearErrs(scope){
+scope.querySelectorAll('.invalid').forEach(clearErr);
+}
+
+function focusInvalid(scope){
+const el=scope.querySelector('.invalid');
+if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+return !!el;
+}
+
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{
+const t=e.target;
+if(t&&t.classList&&t.classList.contains('invalid'))clearErr(t);
+}));
+
+function fillSettingsForm(){
+document.getElementById('nameSetting').value=settings.name||DEFAULT_NAME;
+document.getElementById('empIdSetting').value=settings.empId||'';
+document.getElementById('otRateSetting').value=settings.otRate||'';
+}
+
+/* ---------- Dashboard amounts (hide / show) ---------- */
+let amtVisible=false;
+const AMT_IDS=['grand','total','otDashboard','nightDashboard'];
+
+function setAmt(id,val){
+const el=document.getElementById(id);
+el.dataset.val=val;
+el.textContent=amtVisible?val:'৳ ***';
+}
+
+function applyAmounts(animate){
+AMT_IDS.forEach((id,i)=>{
+const el=document.getElementById(id);
+el.textContent=amtVisible?(el.dataset.val||'৳0'):'৳ ***';
+if(animate){
+el.classList.remove('amt-pop');
+void el.offsetWidth;
+el.style.animationDelay=(i*70)+'ms';
+el.classList.add('amt-pop');
+}
+});
+const btn=document.getElementById('eyeBtn');
+btn.classList.toggle('on',amtVisible);
+btn.querySelector('span').textContent=amtVisible?'Hide Details':'Show Details';
+}
+
+function toggleAmounts(){
+amtVisible=!amtVisible;
+applyAmounts(true);
+}
+
+/* ---------- "Updated ... ago" ---------- */
+function agoText(ts){
+if(!(ts>1e11))return '';
+const diff=Date.now()-ts;
+if(diff<60000)return 'Updated just now';
+const m=Math.floor(diff/60000);
+if(m<60)return 'Updated '+m+(m===1?' min':' mins')+' ago';
+const h=Math.floor(m/60);
+if(h<24)return 'Updated '+h+(h===1?' hour':' hours')+' ago';
+const d=new Date(ts);
+return 'Updated on '+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+}
+
+setInterval(()=>{
+document.querySelectorAll('.mrec-updated').forEach(el=>{
+el.textContent=agoText(Number(el.dataset.ts));
+});
+},30000);
+
+/* ---------- Security / PIN ---------- */
+const QUESTIONS=[
+'What is your favorite color?',
+'What is your favorite game?',
+'Who is your favorite person?',
+'What is the name of your first school?',
+'What is your favorite food?',
+'In which city were you born?',
+'What was the name of your first pet?',
+"What is your best friend's name?",
+'What is your favorite movie?',
+'What is your favorite place to visit?'
+];
+
+async function hashStr(str){
+try{
+if(window.crypto&&crypto.subtle){
+const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+}catch(e){}
+let h1=0xdeadbeef,h2=0x41c6ce57;
+for(let i=0;i<str.length;i++){
+const ch=str.charCodeAt(i);
+h1=Math.imul(h1^ch,2654435761);
+h2=Math.imul(h2^ch,1597334677);
+}
+h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+return 'f'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16);
+}
+
+function normAns(a){return String(a||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function normId(a){return String(a||'').toLowerCase().replace(/\s+/g,'');}
+function newSalt(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+function pinOn(){return !!settings.pinHash;}
+function pinHash(pin,salt){return hashStr('pin|'+salt+'|'+pin);}
+function ansHash(ans,salt){return hashStr('ans|'+salt+'|'+normAns(ans));}
+
+function buildQuestionSelects(){
+['q1','q2','q3'].forEach((id,i)=>{
+const sel=document.getElementById(id);
+sel.innerHTML=QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('');
+sel.value=QUESTIONS[i];
+});
+}
+
+function renderSecurityForm(){
+const on=pinOn();
+document.getElementById('pinStatus').textContent=on?'PIN is ON ✓':'PIN is OFF';
+document.getElementById('pinCurWrap').classList.toggle('hidden',!on);
+document.getElementById('pinOffBtn').classList.toggle('hidden',!on);
+document.getElementById('pinUser').value=settings.empId||'';
+['pinCur','pinNew','pinNew2','a1','a2','a3'].forEach(id=>document.getElementById(id).value='');
+if(on&&settings.questions){
+settings.questions.forEach((q,i)=>{
+const sel=document.getElementById('q'+(i+1));
+if(sel&&[...sel.options].some(o=>o.value===q.q))sel.value=q.q;
+});
+}
+clearErrs(document.getElementById('acc-security'));
+}
+
+async function savePin(){
+const card=document.getElementById('acc-security');
+clearErrs(card);
+const userEl=document.getElementById('pinUser');
+const curEl=document.getElementById('pinCur');
+const p1El=document.getElementById('pinNew');
+const p2El=document.getElementById('pinNew2');
+const user=userEl.value.trim(),cur=curEl.value,p1=p1El.value,p2=p2El.value;
+
+if(!user)setErr(userEl,MSG_FILL);
+
+if(pinOn()){
+if(!cur)setErr(curEl,MSG_FILL);
+else if(await pinHash(cur,settings.pinSalt)!==settings.pinHash)setErr(curEl,'বর্তমান PIN ভুল হয়েছে');
+}
+
+if(!p1)setErr(p1El,MSG_FILL);
+else if(!/^\d{4,6}$/.test(p1))setErr(p1El,'৪ থেকে ৬ সংখ্যার PIN দিন');
+
+if(!p2)setErr(p2El,MSG_FILL);
+else if(p1!==p2)setErr(p2El,'PIN দুটি মিলছে না');
+
+const qs=[1,2,3].map(i=>({q:document.getElementById('q'+i).value,a:document.getElementById('a'+i).value.trim(),i}));
+const answered=qs.filter(x=>x.a);
+const keepOld=pinOn()&&Array.isArray(settings.questions)&&settings.questions.length===3&&answered.length===0;
+let newQs=null;
+
+if(!keepOld){
+const used=[];
+qs.forEach(x=>{
+const ael=document.getElementById('a'+x.i);
+const qel=document.getElementById('q'+x.i);
+if(!x.q)setErr(qel,MSG_SELECT);
+if(!x.a)setErr(ael,MSG_FILL);
+if(x.q&&x.a){
+if(used.includes(x.q))setErr(qel,'একই প্রশ্ন দুইবার নেওয়া যাবে না');
+used.push(x.q);
+}
+});
+}
+
+if(card.querySelector('.invalid')){focusInvalid(card);return;}
+
+if(pinOn()&&keepOld&&cur===p1&&user===(settings.empId||'')){
+toast('Nothing changed');
+return;
+}
+
+if(!keepOld){
+const qSalt=newSalt();
+newQs=[];
+for(const x of qs){
+if(x.q&&x.a)newQs.push({q:x.q,h:await ansHash(x.a,qSalt)});
+}
+settings.qSalt=qSalt;
+settings.questions=newQs;
+}
+
+settings.empId=user;
+settings.pinSalt=newSalt();
+settings.pinHash=await pinHash(p1,settings.pinSalt);
+settings.pinLen=p1.length;
+saveSettings();
+fillSettingsForm();
+renderSecurityForm();
+renderLock();
+toast('Saved','ok');
+}
+
+function cancelPin(){
+renderSecurityForm();
+toast('Nothing changed');
+}
+
+async function turnOffPin(){
+const card=document.getElementById('acc-security');
+clearErrs(card);
+const curEl=document.getElementById('pinCur');
+if(!curEl.value){setErr(curEl,MSG_FILL);return;}
+if(await pinHash(curEl.value,settings.pinSalt)!==settings.pinHash){setErr(curEl,'বর্তমান PIN ভুল হয়েছে');return;}
+if(!confirm('PIN বন্ধ করলে অ্যাপ খুলতে আর PIN লাগবে না। বন্ধ করবেন?'))return;
+['pinHash','pinSalt','pinLen','questions','qSalt'].forEach(k=>delete settings[k]);
+saveSettings();
+renderSecurityForm();
+setSettingsEdit('profile',false);
+toast('Saved','ok');
+}
+
+/* ---- Lock screen ---- */
+let wrongTries=0,lockUntil=0;
+
+function renderLock(){
+const name=settings.name||DEFAULT_NAME;
+document.getElementById('lockName').textContent=name;
+document.getElementById('lockAvatar').textContent=name.trim().charAt(0).toUpperCase()||'U';
+document.getElementById('lockId').textContent=settings.empId?('User ID: '+settings.empId):'';
+}
+
+function showLockErr(msg){
+const inp=document.getElementById('lockPin');
+setErr(inp,msg);
+const card=document.getElementById('lockCard');
+card.classList.remove('shake');
+void card.offsetWidth;
+card.classList.add('shake');
+}
+
+function lockInput(){
+const inp=document.getElementById('lockPin');
+if(settings.pinLen&&inp.value.length===settings.pinLen)tryUnlock();
+}
+
+function unlockApp(){
+const lock=document.getElementById('lock');
+lock.classList.add('out');
+setTimeout(()=>{
+document.documentElement.classList.remove('locked');
+lock.classList.remove('out');
+document.getElementById('lockPin').value='';
+},350);
+}
+
+async function tryUnlock(){
+const inp=document.getElementById('lockPin');
+const pin=inp.value;
+clearErr(inp);
+if(Date.now()<lockUntil){showLockErr('কিছুক্ষণ পরে আবার চেষ্টা করুন');return;}
+if(!pin){showLockErr('অনুগ্রহ করে PIN দিন');return;}
+if(await pinHash(pin,settings.pinSalt)===settings.pinHash){
+wrongTries=0;
+unlockApp();
+return;
+}
+wrongTries++;
+inp.value='';
+if(wrongTries>=5){
+wrongTries=0;
+lockUntil=Date.now()+30000;
+showLockErr('৫ বার ভুল হয়েছে, ৩০ সেকেন্ড পরে চেষ্টা করুন');
+}else{
+showLockErr('PIN ভুল হয়েছে');
+}
+}
+
+function showForgot(){
+const box=document.getElementById('fpQuestions');
+const qs=Array.isArray(settings.questions)?settings.questions:[];
+box.innerHTML=qs.map((q,i)=>`<label>${escapeHTML(q.q)}</label><input type="text" class="fp-ans" data-i="${i}" autocomplete="off" placeholder="Your answer">`).join('');
+const missing=Math.max(0,3-qs.length);
+for(let i=0;i<missing;i++){
+const idx=qs.length+i;
+box.innerHTML+=`<label>Additional security question ${i+1}</label><select id="fpNewQ${idx}">${QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('')}</select><input type="text" id="fpNewA${idx}" autocomplete="off" placeholder="Your answer">`;
+}
+if(qs.length===0)box.innerHTML='<div class="err-msg">Security questions are not configured. PIN recovery is unavailable.</div>';
+['fpUser','fpNew','fpNew2'].forEach(id=>document.getElementById(id).value='');
+clearErrs(document.getElementById('lockCard'));
+document.getElementById('lockMain').classList.add('hidden');
+document.getElementById('lockForgot').classList.remove('hidden');
+}
+
+function backToPin(){
+clearErrs(document.getElementById('lockCard'));
+document.getElementById('lockForgot').classList.add('hidden');
+document.getElementById('lockMain').classList.remove('hidden');
+}
+
+async function resetPin(){
+const card=document.getElementById('lockCard');
+clearErrs(card);
+const userEl=document.getElementById('fpUser');
+const n1=document.getElementById('fpNew'),n2=document.getElementById('fpNew2');
+const qs=Array.isArray(settings.questions)?settings.questions:[];
+const inputs=[...document.querySelectorAll('.fp-ans')];
+const answers=[];
+
+if(!userEl.value.trim())setErr(userEl,MSG_FILL);
+else if(normId(userEl.value)!==normId(settings.empId))setErr(userEl,'User ID মিলছে না');
+if(qs.length===0)setErr(userEl,'Security questions configured নেই');
+
+for(const inp of inputs){
+const q=qs[Number(inp.dataset.i)];
+if(!inp.value.trim())setErr(inp,MSG_FILL);
+else if(q&&await ansHash(inp.value,settings.qSalt)!==q.h)setErr(inp,'উত্তর মিলছে না');
+answers[Number(inp.dataset.i)]=inp.value.trim();
+}
+
+const used=qs.map(q=>q.q),added=[];
+for(let i=qs.length;i<3;i++){
+const qEl=document.getElementById('fpNewQ'+i),aEl=document.getElementById('fpNewA'+i);
+if(!qEl||!aEl)continue;
+if(!aEl.value.trim())setErr(aEl,MSG_FILL);
+if(used.includes(qEl.value))setErr(qEl,'একই প্রশ্ন দুইবার নেওয়া যাবে না');
+used.push(qEl.value);
+added.push({q:qEl.value,a:aEl.value.trim()});
+}
+
+if(!n1.value)setErr(n1,MSG_FILL);
+else if(!/^\d{4,6}$/.test(n1.value))setErr(n1,'৪ থেকে ৬ সংখ্যার PIN দিন');
+if(!n2.value)setErr(n2,MSG_FILL);
+else if(n1.value!==n2.value)setErr(n2,'PIN দুটি মিলছে না');
+
+if(card.querySelector('.invalid')){focusInvalid(card);return;}
+
+if(qs.length<3){
+const all=[];
+for(let i=0;i<qs.length;i++)all.push({q:qs[i].q,a:answers[i]});
+all.push(...added);
+if(all.length!==3){toast('তিনটি নিরাপত্তা প্রশ্ন পূরণ করুন','err');return;}
+const qSalt=newSalt(),newQuestions=[];
+for(const item of all)newQuestions.push({q:item.q,h:await ansHash(item.a,qSalt)});
+settings.qSalt=qSalt;
+settings.questions=newQuestions;
+}
+
+settings.pinSalt=newSalt();
+settings.pinHash=await pinHash(n1.value,settings.pinSalt);
+settings.pinLen=n1.value.length;
+saveSettings();
+backToPin();
+unlockApp();
+toast('PIN reset হয়েছে','ok');
+}
+
+/* ---------- Backup & Restore ---------- */
+function exportBackup(){
+const employeeId=String(settings.empId||'').trim();
+if(!employeeId){toast('Backup নেওয়ার আগে Profile থেকে Employee ID দিন','err');return;}
+const data={
+app:'my-conveyance',
+version:2,
+employeeId,
+exportedAt:new Date().toISOString(),
+entries,
+settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0},
+customFactories,
+rateOverrides
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='my-conveyance-backup-'+today()+'.json';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+toast('Backup file saved','ok');
+}
+
+function importBackup(input){
+const file=input.files&&input.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const obj=JSON.parse(reader.result);
+if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
+const currentEmployeeId=String(settings.empId||'').trim();
+const backupEmployeeId=String(obj.employeeId||(obj.settings&&obj.settings.empId)||'').trim();
+if(!currentEmployeeId||!backupEmployeeId||normId(currentEmployeeId)!==normId(backupEmployeeId)){
+toast('এই Backup অন্য Employee ID-এর। একই Employee ID দিয়ে Restore করুন','err');
+input.value='';
+return;
+}
+const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
+if(okEntries.length!==obj.entries.length)throw new Error('bad');
+
+const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,customFactories,rateOverrides]);
+const st=obj.settings||{};
+const nextName=st.name||settings.name;
+const nextEmp=settings.empId||'';
+const nextOt=Number(st.otRate||0);
+const nextCustom=obj.customFactories&&typeof obj.customFactories==='object'?obj.customFactories:{};
+const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOverrides:{};
+const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextCustom,nextOver]);
+
+if(before===after){toast('Nothing changed');input.value='';return;}
+if(!confirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?')){input.value='';return;}
+
+entries=okEntries;
+entries.sort((a,b)=>b.date.localeCompare(a.date));
+settings.name=nextName;
+settings.empId=nextEmp;
+settings.otRate=nextOt;
+customFactories=nextCustom;
+rateOverrides=nextOver;
+saveData();
+saveSettings();
+saveFactories();
+LS.set('myConveyanceRateOverrides',JSON.stringify(rateOverrides));
+fillSettingsForm();
+renderProfile();
+renderLock();
+buildFactoryOptions();
+renderCustomFactories();
+renderSecurityForm();
+updateOTPreview();
+render();
+toast('Restored','ok');
+}catch(e){
+toast('ফাইলটি সঠিক ব্যাকআপ নয়','err');
+}
+input.value='';
+};
+reader.readAsText(file);
+}
+
+/* ---------- Profile ---------- */
+function renderProfile(){
+const name=settings.name||DEFAULT_NAME;
+document.getElementById('profileName').textContent=name;
+document.getElementById('menuName').textContent=name;
+document.getElementById('avatar').textContent=name.trim().charAt(0).toUpperCase()||'U';
+}
+
+function toggleProfileMenu(ev){
+ev.stopPropagation();
+document.getElementById('profileMenu').classList.toggle('open');
+}
+
+function closeProfileMenu(){
+document.getElementById('profileMenu').classList.remove('open');
+}
+
+document.addEventListener('click',e=>{
+if(!e.target.closest('.profile-wrap'))closeProfileMenu();
+});
+
+document.addEventListener('pointerdown',e=>{
+const btn=e.target.closest('button');
+if(!btn||btn.disabled)return;
+const r=btn.getBoundingClientRect();
+const size=Math.max(r.width,r.height)*2;
+const dot=document.createElement('span');
+dot.className='ripple';
+dot.style.width=dot.style.height=size+'px';
+dot.style.left=(e.clientX-r.left-size/2)+'px';
+dot.style.top=(e.clientY-r.top-size/2)+'px';
+btn.appendChild(dot);
+setTimeout(()=>dot.remove(),650);
+});
+
+function openSettings(){
+closeProfileMenu();
+showPage('settings');
+window.scrollTo(0,0);
+}
+
+function setSettingsEdit(section, enabled){
+const card=document.getElementById('acc-'+section);
+if(!card)return;
+const pad=card.querySelector('.acc-pad');
+const toggle=pad.querySelector('.edit-toggle');
+pad.querySelectorAll('input,select,textarea,button:not(.edit-toggle)').forEach(el=>{el.disabled=!enabled;});
+toggle.textContent=enabled?'Editing — Save or Cancel':'Edit '+(section==='profile'?'Profile':section==='factory'?'Factory Settings':'Over Time Settings');
+toggle.classList.toggle('secondary',!enabled);
+toggle.setAttribute('aria-pressed',enabled?'true':'false');
+card.classList.toggle('is-editing',enabled);
+}
+
+function toggleAcc(id){
+document.querySelectorAll('.acc').forEach(el=>{
+if(el.id==='acc-'+id){
+el.classList.toggle('open');
+}else{
+el.classList.remove('open');
+}
+});
+}
+
+function saveName(){
+const card=document.getElementById('acc-profile');
+clearErrs(card);
+const nameEl=document.getElementById('nameSetting');
+const idEl=document.getElementById('empIdSetting');
+const name=nameEl.value.trim();
+const empId=idEl.value.trim();
+if(!name)setErr(nameEl,MSG_FILL);
+if(pinOn()&&!empId)setErr(idEl,MSG_FILL);
+if(card.querySelector('.invalid'))return;
+if(name===(settings.name||'')&&empId===(settings.empId||'')){
+setSettingsEdit('profile',false);
+toast('Nothing changed');
+return;
+}
+settings.name=name;
+settings.empId=empId;
+saveSettings();
+renderProfile();
+renderLock();
+renderSecurityForm();
+setSettingsEdit('profile',false);
+toast('Saved','ok');
+}
+
+function cancelProfile(){
+clearErrs(document.getElementById('acc-profile'));
+fillSettingsForm();
+setSettingsEdit('profile',false);
+toast('Nothing changed');
+}
+
+function saveOTRate(){
+const el=document.getElementById('otRateSetting');
+clearErr(el);
+const raw=el.value;
+const rate=raw===''?0:Number(raw);
+if(!Number.isFinite(rate)||rate<0){
+setErr(el,'অনুগ্রহ করে সঠিক সংখ্যা দিন');
+return;
+}
+if(rate===Number(settings.otRate||0)){
+setSettingsEdit('ot',false);
+toast('Nothing changed');
+return;
+}
+settings.otRate=rate;
+saveSettings();
+updateOTPreview();
+setSettingsEdit('ot',false);
+toast('Saved','ok');
+}
+
+function cancelOT(){
+clearErr(document.getElementById('otRateSetting'));
+fillSettingsForm();
+setSettingsEdit('ot',false);
+toast('Nothing changed');
+}
+
+/* ---------- Factories ---------- */
+let customFactories=JSON.parse(LS.get('myConveyanceFactories')||'{}');
+
+let rateOverrides=JSON.parse(LS.get('myConveyanceRateOverrides')||'{}');
+
+function allRates(){
+return Object.assign({},rates,rateOverrides,customFactories);
+}
+
+function buildEditFactoryOptions(){
+const sel=document.getElementById('editFactorySelect');
+const cur=sel.value;
+const r=allRates();
+sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)} — ${money(r[n])}</option>`).join('');
+sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+loadEditRate();
+}
+
+function loadEditRate(){
+const name=document.getElementById('editFactorySelect').value;
+const r=allRates();
+document.getElementById('editFactoryRate').value=name?r[name]:'';
+}
+
+function saveFactoryRate(){
+const sel=document.getElementById('editFactorySelect');
+const inp=document.getElementById('editFactoryRate');
+clearErr(sel);
+clearErr(inp);
+const name=sel.value;
+const raw=inp.value;
+const rate=Number(raw);
+
+if(!name)setErr(sel,MSG_SELECT);
+if(raw===''||!Number.isFinite(rate)||rate<0)setErr(inp,MSG_FILL);
+if(!name||raw===''||!Number.isFinite(rate)||rate<0)return;
+
+if(allRates()[name]===rate){
+setSettingsEdit('factory',false);
+toast('Nothing changed');
+return;
+}
+
+if(Object.prototype.hasOwnProperty.call(customFactories,name)){
+customFactories[name]=rate;
+saveFactories();
+}else{
+rateOverrides[name]=rate;
+LS.set('myConveyanceRateOverrides',JSON.stringify(rateOverrides));
+}
+
+buildFactoryOptions();
+renderCustomFactories();
+
+if(editId===null&&document.getElementById('status').value==='Factory'&&document.getElementById('factory').value===name){
+factoryChanged();
+}
+setSettingsEdit('factory',false);
+toast('Saved','ok');
+}
+
+function cancelFactoryRate(){
+const sel=document.getElementById('editFactorySelect');
+clearErr(sel);
+clearErr(document.getElementById('editFactoryRate'));
+sel.value='';
+loadEditRate();
+setSettingsEdit('factory',false);
+toast('Nothing changed');
+}
+
+function buildFactoryOptions(selected){
+const sel=document.getElementById('factory');
+const cur=selected!==undefined?selected:sel.value;
+const r=allRates();
+sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
+sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+buildEditFactoryOptions();
+}
+
+function saveFactories(){
+LS.set('myConveyanceFactories',JSON.stringify(customFactories));
+}
+
+function renderCustomFactories(){
+const names=Object.keys(customFactories);
+const box=document.getElementById('customFactoryList');
+if(!names.length){
+box.innerHTML='';
+return;
+}
+box.innerHTML='<div class="muted" style="margin-top:16px">Your added factories</div>'+names.map((n,i)=>`
+<div class="record">
+<div class="record-top">
+<div><b>${escapeHTML(n)}</b><div class="muted">Conveyance: ${money(customFactories[n])}</div></div>
+<button class="danger" onclick="deleteFactory(${i})">Delete</button>
+</div>
+</div>`).join('');
+box.querySelectorAll('button').forEach(btn=>btn.disabled=!document.getElementById('acc-factory').classList.contains('is-editing'));
+}
+
+function addFactory(){
+const nameEl=document.getElementById('newFactoryName');
+const rateEl=document.getElementById('newFactoryRate');
+clearErr(nameEl);
+clearErr(rateEl);
+const name=nameEl.value.trim();
+const rateRaw=rateEl.value;
+const rate=Number(rateRaw);
+
+if(!name)setErr(nameEl,MSG_FILL);
+if(rateRaw===''||!Number.isFinite(rate)||rate<0)setErr(rateEl,MSG_FILL);
+if(!name||rateRaw===''||!Number.isFinite(rate)||rate<0)return;
+
+const lower=name.toLowerCase();
+if(Object.keys(rates).some(n=>n.toLowerCase()===lower)){
+setErr(nameEl,'এই ফ্যাক্টরি আগে থেকেই তালিকায় আছে');
+return;
+}
+
+const same=Object.keys(customFactories).find(n=>n.toLowerCase()===lower);
+if(same){
+if(customFactories[same]===rate&&same===name){
+toast('Nothing changed');
+return;
+}
+if(!confirm('এই ফ্যাক্টরি আগে থেকেই আছে। Conveyance আপডেট করবেন?'))return;
+delete customFactories[same];
+}
+
+customFactories[name]=rate;
+saveFactories();
+buildFactoryOptions();
+renderCustomFactories();
+nameEl.value='';
+rateEl.value='';
+setSettingsEdit('factory',false);
+toast('Saved','ok');
+}
+
+function cancelAddFactory(){
+const nameEl=document.getElementById('newFactoryName');
+const rateEl=document.getElementById('newFactoryRate');
+clearErr(nameEl);
+clearErr(rateEl);
+nameEl.value='';
+rateEl.value='';
+toast('Nothing changed');
+}
+
+function deleteFactory(i){
+const name=Object.keys(customFactories)[i];
+if(name===undefined)return;
+if(!confirm('Delete "'+name+'"? Old entries will not change.'))return;
+delete customFactories[name];
+saveFactories();
+buildFactoryOptions();
+renderCustomFactories();
+toast('Deleted','ok');
+}
+
+/* ---------- Daily Entry ---------- */
+function nightBillFor(end){
+if(end==='20:00')return 30;
+if(end==='23:00')return 130;
+return 0;
+}
+
+function updateOTPreview(){
+const hours=Number(document.getElementById('otHours').value||0);
+const rate=Number(settings.otRate||0);
+document.getElementById('currentRate').textContent=money(rate)+'/hour';
+document.getElementById('otAmountPreview').textContent=money(hours*rate);
+updateDailyPreview();
+}
+
+function updateDailyPreview(){
+const zero=isZeroStatus(document.getElementById('status').value);
+const amount=zero?0:Number(document.getElementById('amount').value||0);
+const hours=zero?0:Number(document.getElementById('otHours').value||0);
+const ot=hours*Number(settings.otRate||0);
+const night=zero?0:nightBillFor(document.getElementById('nightEnd').value);
+document.getElementById('nightPreview').textContent=money(night);
+document.getElementById('dailyPreview').textContent=money(amount+ot+night);
+}
+
+document.getElementById('amount').addEventListener('input',updateDailyPreview);
+
+function statusChanged(){
+document.getElementById('factory').value='';
+clearErrs(document.getElementById('entryCard'));
+checkStatus();
+}
+
+function checkStatus(){
+const status=document.getElementById('status').value;
+const inside=status==='In-house';
+const factory=status==='Factory';
+const zero=isZeroStatus(status);
+
+document.getElementById('factoryBox').classList.toggle('hidden',!factory);
+document.getElementById('zeroNote').classList.toggle('hidden',!(inside||zero));
+document.getElementById('zeroNote').textContent=zero?status+': Conveyance, OT and Night Bill all count as ৳0.':'In-house duty: Conveyance automatically ৳0.';
+document.getElementById('autoNote').classList.toggle('hidden',!factory);
+
+const amount=document.getElementById('amount');
+const otHours=document.getElementById('otHours');
+const nightEnd=document.getElementById('nightEnd');
+
+otHours.disabled=zero;
+nightEnd.disabled=zero;
+if(zero){
+otHours.value='';
+nightEnd.value='';
+}
+
+if(inside||zero){
+amount.value=0;
+amount.disabled=true;
+}else if(factory){
+amount.disabled=false;
+factoryChanged();
+}else{
+amount.disabled=false;
+amount.value=0;
+}
+updateOTPreview();
+}
+
+function factoryChanged(){
+const name=document.getElementById('factory').value;
+const amount=document.getElementById('amount');
+if(name){
+amount.value=allRates()[name];
+}else{
+amount.value='';
+}
+updateDailyPreview();
+}
+
+function entrySnapshot(o){
+return JSON.stringify([o.date,o.status,o.factory||'',Number(o.amount||0),o.remarks||'',Number(o.otHours||0),Number(o.otRate||0),Number(o.otAmount||0),o.nightEnd||'',Number(o.nightBill||0)]);
+}
+
+function saveEntry(){
+const card=document.getElementById('entryCard');
+clearErrs(card);
+
+const dateEl=document.getElementById('date');
+const factoryEl=document.getElementById('factory');
+const amountEl=document.getElementById('amount');
+const otEl=document.getElementById('otHours');
+
+const date=dateEl.value;
+const status=document.getElementById('status').value;
+const factory=status==='Factory'?factoryEl.value:'';
+const zero=isZeroStatus(status);
+const amountRaw=amountEl.value;
+const needAmount=!(status==='In-house'||zero);
+const amount=needAmount?Number(amountRaw):0;
+const remarks=document.getElementById('remarks').value.trim();
+
+if(!date)setErr(dateEl,MSG_SELECT);
+if(status==='Factory'&&!factory)setErr(factoryEl,MSG_SELECT);
+if(needAmount&&(amountRaw===''||!Number.isFinite(amount)||amount<0))setErr(amountEl,MSG_FILL);
+
+const otRaw=otEl.value;
+if(!zero&&otRaw!==''&&(!Number.isFinite(Number(otRaw))||Number(otRaw)<0))setErr(otEl,'অনুগ্রহ করে সঠিক সংখ্যা দিন');
+
+if(card.querySelector('.invalid')){
+focusInvalid(card);
+return;
+}
+
+const otHours=zero?0:Number(otRaw||0);
+const otRate=zero?0:Number(settings.otRate||0);
+const otAmount=otHours*otRate;
+const nightEnd=zero?'':document.getElementById('nightEnd').value;
+const nightBill=nightBillFor(nightEnd);
+
+const wasEdit=editId!==null;
+const entry={
+id:editId||Date.now(),
+date,status,factory,amount,remarks,
+otHours,otRate,otAmount,nightEnd,nightBill,
+updatedAt:Date.now()
+};
+
+if(wasEdit){
+const old=entries.find(x=>x.id===editId);
+if(old&&entrySnapshot(old)===entrySnapshot(entry)){
+editId=null;
+clearForm();
+showPage('month');
+toast('Nothing changed');
+return;
+}
+}
+
+const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
+if(existing!==-1){
+if(!confirm('এই তারিখে আগে থেকেই একটি এন্ট্রি আছে। বদলে দেবেন?'))return;
+entries.splice(existing,1);
+}
+
+if(wasEdit){
+entries=entries.filter(e=>e.id!==editId);
+}
+
+entries.push(entry);
+entries.sort((a,b)=>b.date.localeCompare(a.date));
+saveData();
+editId=null;
+clearForm();
+render();
+if(wasEdit)showPage('month');
+toast('Saved','ok');
+}
+
+function cancelEntry(){
+const wasEdit=editId!==null;
+editId=null;
+clearForm();
+if(wasEdit)showPage('month');
+toast('Nothing changed');
+}
+
+function clearForm(){
+document.getElementById('date').value='';
+document.getElementById('status').value='Dhaka Center';
+document.getElementById('factory').value='';
+document.getElementById('amount').value='';
+document.getElementById('remarks').value='';
+document.getElementById('otHours').value='';
+document.getElementById('nightEnd').value='';
+document.getElementById('saveBtn').textContent='Save Entry';
+clearErrs(document.getElementById('entryCard'));
+checkStatus();
+updateOTPreview();
+}
+
+function editEntry(id){
+const e=entries.find(x=>x.id===id);
+if(!e)return;
+
+editId=id;
+showPage('entry');
+clearErrs(document.getElementById('entryCard'));
+
+document.getElementById('date').value=e.date;
+document.getElementById('status').value=e.status;
+buildFactoryOptions(e.factory||'');
+document.getElementById('factory').value=e.factory||'';
+document.getElementById('amount').value=e.amount;
+document.getElementById('remarks').value=e.remarks||'';
+document.getElementById('otHours').value=e.otHours||'';
+document.getElementById('nightEnd').value=e.nightEnd||'';
+
+checkStatus();
+document.getElementById('amount').value=e.amount;
+updateOTPreview();
+document.getElementById('saveBtn').textContent='Update Entry';
+window.scrollTo(0,0);
+}
+
+function deleteEntry(id){
+if(!confirm('Delete this entry?'))return;
+entries=entries.filter(e=>e.id!==id);
+saveData();
+render();
+toast('Deleted','ok');
+}
+
+/* ---------- Data & Summary ---------- */
+function monthData(month){
+return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+function summary(data){
+const total=data.reduce((s,e)=>s+Number(e.amount||0),0);
+const otTotal=data.reduce((s,e)=>s+Number(e.otAmount||0),0);
+const nightTotal=data.reduce((s,e)=>s+Number(e.nightBill||0),0);
+
+return{
+total,
+otTotal,
+nightTotal,
+grandTotal:total+otTotal+nightTotal,
+working:data.filter(e=>e.status!=='In-house'&&!isZeroStatus(e.status)).length,
+inside:data.filter(e=>e.status==='In-house').length,
+leave:data.filter(e=>e.status==='Personal Leave').length,
+absent:data.filter(e=>e.status==='Absent').length
+};
+}
+
+const PAGE_ORDER=['home','entry','month','report'];
+
+function showPage(id){
+const prev=document.querySelector('.page.active');
+const prevId=prev?prev.id:null;
+const next=document.getElementById(id);
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+next.classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===id);
+});
+closeProfileMenu();
+
+if(prevId!==id){
+const from=PAGE_ORDER.indexOf(prevId);
+const to=PAGE_ORDER.indexOf(id);
+let dx='0px',dy='18px';
+if(from!==-1&&to!==-1){
+dx=(to>from?'32px':'-32px');
+dy='8px';
+}
+next.style.setProperty('--dx',dx);
+next.style.setProperty('--dy',dy);
+next.classList.remove('go');
+void next.offsetWidth;
+next.classList.add('go');
+}
+render();
+}
+
+function escapeHTML(str){
+return String(str||'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function render(){
+const s=summary(monthData(today().slice(0,7)));
+
+setAmt('total',money(s.total));
+setAmt('grand',money(s.grandTotal));
+document.getElementById('working').textContent=s.working;
+document.getElementById('inside').textContent=s.inside;
+setAmt('nightDashboard',money(s.nightTotal));
+document.getElementById('dashMonth').textContent=monthLabel(today().slice(0,7));
+document.getElementById('leave').textContent=s.leave;
+document.getElementById('absent').textContent=s.absent;
+setAmt('otDashboard',money(s.otTotal));
+
+renderMonth();
+renderReport();
+}
+
+let openRec=null;
+
+function toggleRec(id){
+openRec=(openRec===id)?null:id;
+document.querySelectorAll('.mrec').forEach(el=>{
+el.classList.toggle('open',Number(el.dataset.id)===openRec);
+});
+}
+
+function renderMonth(){
+const month=document.getElementById('monthPicker').value;
+const target=document.getElementById('monthRecords');
+const data=month?monthData(month):[];
+
+if(!data.length){
+target.innerHTML='<div class="empty">No records for this month</div>';
+return;
+}
+
+const sm=summary(data);
+
+target.innerHTML=`
+<div class="month-sum">
+<div><small>Entries</small><b>${data.length}</b></div>
+<div><small>Month Total</small><b>${money(sm.grandTotal)}</b></div>
+</div>`+data.map(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const dailyTotal=Number(e.amount||0)+ot+night;
+const dt=fmtDate(e.date);
+const id=Number(e.id);
+const ts=Number(e.updatedAt||e.id);
+const duty=(e.status==='Factory'&&e.factory)
+?`<span class="fac-name">${escapeHTML(e.factory)}</span>`
+:`<span class="pill ${statusClass(e.status)}">${escapeHTML(e.status)}</span>`;
+
+return `
+<div class="mrec${openRec===id?' open':''}" data-id="${id}">
+<button class="mrec-head" onclick="toggleRec(${id})">
+<span class="mrec-date"><b>${escapeHTML(dt.day)}</b><small>${escapeHTML(dt.wk)}</small></span>
+<span class="mrec-mid">${duty}</span>
+<span class="mrec-tot">${money(dailyTotal)}</span>
+<span class="chev">▾</span>
+</button>
+<div class="mrec-body"><div class="mrec-in"><div class="mrec-pad">
+<div class="kv"><span>Conveyance</span><b>${money(e.amount)}</b></div>
+<div class="kv"><span>OT (${Number(e.otHours||0)} hrs × ${money(e.otRate||0)})</span><b>${money(ot)}</b></div>
+<div class="kv"><span>Night Bill</span><b>${money(night)}</b></div>
+<div class="kv"><span>Daily Total</span><b>${money(dailyTotal)}</b></div>
+${e.remarks?`<div class="kv"><span>Remarks</span><b>${escapeHTML(e.remarks)}</b></div>`:''}
+<div class="actions no-print">
+<button class="secondary" onclick="editEntry(${id})">Edit</button>
+<button class="danger" onclick="deleteEntry(${id})">Delete</button>
+</div>
+</div></div></div>
+<div class="mrec-updated" data-ts="${ts}">${escapeHTML(agoText(ts))}</div>
+</div>`;
+}).join('');
+}
+
+function fmtDate(iso){
+const [y,m,d]=iso.split('-').map(Number);
+const dt=new Date(y,m-1,d);
+return{
+day:String(d).padStart(2,'0')+' '+dt.toLocaleString('en-US',{month:'short'}),
+wk:dt.toLocaleString('en-US',{weekday:'short'})
+};
+}
+
+function monthLabel(month){
+if(!month)return '';
+const [y,m]=month.split('-').map(Number);
+return new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'});
+}
+
+function statusClass(st){
+return({'Dhaka Center':'st-blue','Factory':'st-teal','In-house':'st-gray','Personal Leave':'st-amber','Absent':'st-red'})[st]||'st-gray';
+}
+
+function renderReport(){
+const month=document.getElementById('reportMonth').value;
+const target=document.getElementById('reportContent');
+
+if(!month){
+target.innerHTML='<div class="card empty">Please select a month</div>';
+return;
+}
+
+const data=monthData(month).slice().sort((a,b)=>a.date.localeCompare(b.date));
+const s=summary(data);
+const totalHours=data.reduce((t,e)=>t+Number(e.otHours||0),0);
+const generated=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+
+const rows=data.map(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const total=Number(e.amount||0)+ot+night;
+const dt=fmtDate(e.date);
+
+return `
+<tr>
+<td class="d"><b>${escapeHTML(dt.day)}</b><small>${escapeHTML(dt.wk)}</small></td>
+<td>${(e.status==='Factory'&&e.factory)?`<span class="fac-name">${escapeHTML(e.factory)}</span>`:`<span class="pill ${statusClass(e.status)}">${escapeHTML(e.status)}</span>`}</td>
+<td class="num">${money(e.amount)}</td>
+<td class="num">${Number(e.otHours||0)}</td>
+<td class="num">${money(ot)}</td>
+<td class="num">${money(night)}</td>
+<td class="num"><b>${money(total)}</b></td>
+<td>${escapeHTML(e.remarks||'-')}</td>
+</tr>`;
+}).join('');
+
+target.innerHTML=`
+<div class="rpt">
+<div class="rpt-head">
+<div>
+<div class="rpt-brand">My Conveyance</div>
+<div class="rpt-title">Monthly Conveyance Report</div>
+</div>
+<div class="rpt-period"><small>Report Period</small><b>${escapeHTML(monthLabel(month))}</b></div>
+</div>
+
+<div class="rpt-body">
+<div class="rpt-info">
+<div><small>Employee Name</small><b>${escapeHTML(settings.name||DEFAULT_NAME)}</b></div>
+<div><small>Employee ID</small><b>${escapeHTML(settings.empId||'-')}</b></div>
+<div><small>Report Month</small><b>${escapeHTML(monthLabel(month))}</b></div>
+<div><small>Generated On</small><b>${escapeHTML(generated)}</b></div>
+</div>
+
+<div class="rpt-days">
+<div><b>${s.working}</b><small>Working Days</small></div>
+<div><b>${s.inside}</b><small>In-house</small></div>
+<div><b>${s.leave}</b><small>Leave</small></div>
+<div><b>${s.absent}</b><small>Absent</small></div>
+</div>
+
+<div class="rpt-h">Daily Details</div>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Duty</th>
+<th class="num">Conveyance</th>
+<th class="num">OT Hrs</th>
+<th class="num">OT Amount</th>
+<th class="num">Night Bill</th>
+<th class="num">Daily Total</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>${rows||'<tr><td colspan="8" class="empty">No records for this month</td></tr>'}</tbody>
+</table>
+</div>
+
+<div class="rpt-summary">
+<div class="sum-box">
+<div class="row"><span>Total Conveyance</span><b>${money(s.total)}</b></div>
+<div class="row"><span>Total OT Amount<small>${totalHours} hrs</small></span><b>${money(s.otTotal)}</b></div>
+<div class="row"><span>Total Night Bill</span><b>${money(s.nightTotal)}</b></div>
+<div class="sum-grand"><span>Grand Total</span><strong>${money(s.grandTotal)}</strong></div>
+</div>
+</div>
+
+<div class="rpt-sign">
+<div>Employee Signature</div>
+<div>Authorized Signature</div>
+</div>
+
+<div class="rpt-foot">Designed &amp; Developed by FH Farhad</div>
+</div>
+</div>`;
+}
+
+buildQuestionSelects();
+fillSettingsForm();
+setSettingsEdit('profile',false);
+setSettingsEdit('factory',false);
+setSettingsEdit('ot',false);
+renderProfile();
+buildFactoryOptions();
+renderCustomFactories();
+render();
+renderSecurityForm();
+renderLock();
+applyAmounts(false);
+checkStatus();
+updateOTPreview();
+</script>
+
+</body>
+</html>
