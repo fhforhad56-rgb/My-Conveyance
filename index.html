@@ -227,7 +227,7 @@ html.locked header,html.locked main,html.locked .nav,html.locked footer{visibili
 }
 header{top:env(safe-area-inset-top,0px)}
 </style>
-<script>try{var _s=JSON.parse(localStorage['getItem']('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
+<script>try{var _s=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
 <body>
 
@@ -471,14 +471,14 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 
 <hr class="acc-line">
 <h3>Security Questions</h3>
-<div class="muted">PIN ভুলে গেলে এই প্রশ্নের উত্তর দিয়ে নতুন PIN সেট করা যাবে। কমপক্ষে ২টি প্রশ্নের উত্তর দিন।</div>
+<div class="muted">PIN ভুলে গেলে এই প্রশ্নের উত্তর দিয়ে নতুন PIN সেট করা যাবে। তিনটি প্রশ্নের উত্তরই দিতে হবে।</div>
 <label>Question 1</label>
 <select id="q1"></select>
 <input type="text" id="a1" placeholder="Your answer" autocomplete="off">
 <label>Question 2</label>
 <select id="q2"></select>
 <input type="text" id="a2" placeholder="Your answer" autocomplete="off">
-<label>Question 3 <span class="opt">(Optional)</span></label>
+<label>Question 3</label>
 <select id="q3"></select>
 <input type="text" id="a3" placeholder="Your answer" autocomplete="off">
 
@@ -724,9 +724,8 @@ function ansHash(ans,salt){return hashStr('ans|'+salt+'|'+normAns(ans));}
 function buildQuestionSelects(){
 ['q1','q2','q3'].forEach((id,i)=>{
 const sel=document.getElementById(id);
-const none=i===2?'<option value="">— None —</option>':'';
-sel.innerHTML=none+QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('');
-sel.value=i===2?'':QUESTIONS[i];
+sel.innerHTML=QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('');
+sel.value=QUESTIONS[i];
 });
 }
 
@@ -770,7 +769,7 @@ else if(p1!==p2)setErr(p2El,'PIN দুটি মিলছে না');
 
 const qs=[1,2,3].map(i=>({q:document.getElementById('q'+i).value,a:document.getElementById('a'+i).value.trim(),i}));
 const answered=qs.filter(x=>x.a);
-const keepOld=pinOn()&&settings.questions&&answered.length===0;
+const keepOld=pinOn()&&Array.isArray(settings.questions)&&settings.questions.length===3&&answered.length===0;
 let newQs=null;
 
 if(!keepOld){
@@ -778,13 +777,8 @@ const used=[];
 qs.forEach(x=>{
 const ael=document.getElementById('a'+x.i);
 const qel=document.getElementById('q'+x.i);
-if(x.i<=2){
+if(!x.q)setErr(qel,MSG_SELECT);
 if(!x.a)setErr(ael,MSG_FILL);
-}else if(x.q&&!x.a){
-setErr(ael,MSG_FILL);
-}else if(!x.q&&x.a){
-setErr(qel,MSG_SELECT);
-}
 if(x.q&&x.a){
 if(used.includes(x.q))setErr(qel,'একই প্রশ্ন দুইবার নেওয়া যাবে না');
 used.push(x.q);
@@ -896,8 +890,14 @@ showLockErr('PIN ভুল হয়েছে');
 
 function showForgot(){
 const box=document.getElementById('fpQuestions');
-const qs=settings.questions||[];
+const qs=Array.isArray(settings.questions)?settings.questions:[];
 box.innerHTML=qs.map((q,i)=>`<label>${escapeHTML(q.q)}</label><input type="text" class="fp-ans" data-i="${i}" autocomplete="off" placeholder="Your answer">`).join('');
+const missing=Math.max(0,3-qs.length);
+for(let i=0;i<missing;i++){
+const idx=qs.length+i;
+box.innerHTML+=`<label>Additional security question ${i+1}</label><select id="fpNewQ${idx}">${QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('')}</select><input type="text" id="fpNewA${idx}" autocomplete="off" placeholder="Your answer">`;
+}
+if(qs.length===0)box.innerHTML='<div class="err-msg">Security questions are not configured. PIN recovery is unavailable.</div>';
 ['fpUser','fpNew','fpNew2'].forEach(id=>document.getElementById(id).value='');
 clearErrs(document.getElementById('lockCard'));
 document.getElementById('lockMain').classList.add('hidden');
@@ -915,16 +915,29 @@ const card=document.getElementById('lockCard');
 clearErrs(card);
 const userEl=document.getElementById('fpUser');
 const n1=document.getElementById('fpNew'),n2=document.getElementById('fpNew2');
-const qs=settings.questions||[];
+const qs=Array.isArray(settings.questions)?settings.questions:[];
+const inputs=[...document.querySelectorAll('.fp-ans')];
+const answers=[];
 
 if(!userEl.value.trim())setErr(userEl,MSG_FILL);
 else if(normId(userEl.value)!==normId(settings.empId))setErr(userEl,'User ID মিলছে না');
+if(qs.length===0)setErr(userEl,'Security questions configured নেই');
 
-const inputs=[...document.querySelectorAll('.fp-ans')];
 for(const inp of inputs){
 const q=qs[Number(inp.dataset.i)];
 if(!inp.value.trim())setErr(inp,MSG_FILL);
-else if(await ansHash(inp.value,settings.qSalt)!==q.h)setErr(inp,'উত্তর মিলছে না');
+else if(q&&await ansHash(inp.value,settings.qSalt)!==q.h)setErr(inp,'উত্তর মিলছে না');
+answers[Number(inp.dataset.i)]=inp.value.trim();
+}
+
+const used=qs.map(q=>q.q),added=[];
+for(let i=qs.length;i<3;i++){
+const qEl=document.getElementById('fpNewQ'+i),aEl=document.getElementById('fpNewA'+i);
+if(!qEl||!aEl)continue;
+if(!aEl.value.trim())setErr(aEl,MSG_FILL);
+if(used.includes(qEl.value))setErr(qEl,'একই প্রশ্ন দুইবার নেওয়া যাবে না');
+used.push(qEl.value);
+added.push({q:qEl.value,a:aEl.value.trim()});
 }
 
 if(!n1.value)setErr(n1,MSG_FILL);
@@ -933,6 +946,17 @@ if(!n2.value)setErr(n2,MSG_FILL);
 else if(n1.value!==n2.value)setErr(n2,'PIN দুটি মিলছে না');
 
 if(card.querySelector('.invalid')){focusInvalid(card);return;}
+
+if(qs.length<3){
+const all=[];
+for(let i=0;i<qs.length;i++)all.push({q:qs[i].q,a:answers[i]});
+all.push(...added);
+if(all.length!==3){toast('তিনটি নিরাপত্তা প্রশ্ন পূরণ করুন','err');return;}
+const qSalt=newSalt(),newQuestions=[];
+for(const item of all)newQuestions.push({q:item.q,h:await ansHash(item.a,qSalt)});
+settings.qSalt=qSalt;
+settings.questions=newQuestions;
+}
 
 settings.pinSalt=newSalt();
 settings.pinHash=await pinHash(n1.value,settings.pinSalt);
@@ -945,12 +969,15 @@ toast('PIN reset হয়েছে','ok');
 
 /* ---------- Backup & Restore ---------- */
 function exportBackup(){
+const employeeId=String(settings.empId||'').trim();
+if(!employeeId){toast('Backup নেওয়ার আগে Profile থেকে Employee ID দিন','err');return;}
 const data={
 app:'my-conveyance',
-version:1,
+version:2,
+employeeId,
 exportedAt:new Date().toISOString(),
 entries,
-settings:{name:settings.name,empId:settings.empId||'',otRate:settings.otRate||0},
+settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0},
 customFactories,
 rateOverrides
 };
@@ -973,14 +1000,21 @@ const reader=new FileReader();
 reader.onload=()=>{
 try{
 const obj=JSON.parse(reader.result);
-if(!obj||!Array.isArray(obj.entries))throw new Error('bad');
+if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
+const currentEmployeeId=String(settings.empId||'').trim();
+const backupEmployeeId=String(obj.employeeId||(obj.settings&&obj.settings.empId)||'').trim();
+if(!currentEmployeeId||!backupEmployeeId||normId(currentEmployeeId)!==normId(backupEmployeeId)){
+toast('এই Backup অন্য Employee ID-এর। একই Employee ID দিয়ে Restore করুন','err');
+input.value='';
+return;
+}
 const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
 if(okEntries.length!==obj.entries.length)throw new Error('bad');
 
 const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,customFactories,rateOverrides]);
 const st=obj.settings||{};
 const nextName=st.name||settings.name;
-const nextEmp=pinOn()?(settings.empId||''):(st.empId||'');
+const nextEmp=settings.empId||'';
 const nextOt=Number(st.otRate||0);
 const nextCustom=obj.customFactories&&typeof obj.customFactories==='object'?obj.customFactories:{};
 const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOverrides:{};
