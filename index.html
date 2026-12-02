@@ -1,72 +1,39 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f8ff">
 <title>My Conveyance</title>
 <style>
-:root {
-  --blue:#2563eb;
-  --light:#eff5ff;
-  --bg:#f5f8ff;
-  --text:#17233b;
-  --muted:#718096;
-  --border:#e6ebf3;
-}
+:root{--blue:#2563eb;--bg:#f5f8ff;--text:#17233b;--muted:#718096;--border:#e6ebf3}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;padding-bottom:85px
-}
-header{
-  background:white;padding:20px 18px;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:5
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:white;padding:20px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
 .brand{font-size:22px;font-weight:800;color:var(--blue)}
 .sub{font-size:12px;color:var(--muted);margin-top:5px}
 main{max-width:650px;margin:auto;padding:18px}
 h2{font-size:19px;margin:8px 0 16px}
-.card{
-  background:white;border:1px solid var(--border);
-  border-radius:17px;padding:17px;margin-bottom:15px;
-  box-shadow:0 4px 16px rgba(30,60,110,.035)
-}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:0 4px 16px #1e3c6e08}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:var(--light);padding:15px;border-radius:13px}
+.stat{background:#eff5ff;padding:15px;border-radius:13px}
 .stat small{color:var(--muted);font-size:12px}
 .stat strong{display:block;font-size:22px;margin-top:8px}
-input,select,textarea{
-  width:100%;padding:13px;border:1px solid var(--border);
-  border-radius:10px;background:#fff;font-size:14px;
-  margin-top:7px;color:var(--text)
-}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;font-size:14px;margin-top:7px;color:var(--text)}
 label{display:block;font-size:13px;font-weight:600;margin-top:13px}
-button{
-  border:0;border-radius:10px;padding:12px 16px;
-  background:var(--blue);color:white;font-weight:700;
-  cursor:pointer;font-size:13px
-}
-button.secondary{background:#edf3ff;color:var(--blue)}
-button.danger{background:#fff0f0;color:#dc2626}
-button:disabled{opacity:.5}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:13px}
+.secondary{background:#edf3ff;color:var(--blue)}
+.danger{background:#fff0f0;color:#dc2626}
 .full{width:100%;margin-top:15px}
-.nav{
-  position:fixed;bottom:0;left:0;right:0;background:white;
-  border-top:1px solid var(--border);display:flex;
-  justify-content:space-around;padding:10px 3px 14px;z-index:10
-}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 3px 14px;z-index:10}
 .nav button{background:white;color:#718096;padding:8px 10px}
-.nav button.active{color:var(--blue);background:var(--light)}
+.nav button.active{color:var(--blue);background:#eff5ff}
 .nav span{display:block;font-size:11px;margin-top:4px}
-.page{display:none}
-.page.active{display:block}
-.record{
-  border:1px solid var(--border);padding:13px;
-  border-radius:12px;margin-top:10px
-}
+.page{display:none}.page.active{display:block}
+.record{border:1px solid var(--border);padding:13px;border-radius:12px;margin-top:10px}
 .record-top{display:flex;justify-content:space-between;gap:8px}
-.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--light);color:var(--blue)}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#eff5ff;color:var(--blue)}
 .amount{font-weight:800}
 .actions{display:flex;gap:7px;margin-top:12px}
 .actions button{padding:8px 12px}
@@ -74,6 +41,8 @@ button:disabled{opacity:.5}
 .empty{text-align:center;color:var(--muted);padding:25px}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 @media(max-width:360px){.grid{grid-template-columns:1fr}}
 @media print{
  header,.nav,.no-print,footer{display:none!important}
@@ -81,255 +50,314 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
  main{max-width:100%;padding:0}
  .page{display:none!important}
  #report.page{display:block!important}
- .card{box-shadow:none;break-inside:avoid}
+ .card{box-shadow:none}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">My Conveyance</div>
- <div class="sub">Professional Conveyance Manager</div>
+<div class="brand">My Conveyance</div>
+<div class="sub">Professional Conveyance Manager</div>
 </header>
 
 <main>
-
 <section id="home" class="page active">
- <h2>Dashboard</h2>
- <div class="grid">
-  <div class="stat"><small>Monthly Conveyance</small><strong id="total">৳0</strong></div>
-  <div class="stat"><small>Total Working Days</small><strong id="working">0</strong></div>
-  <div class="stat"><small>In-house Days</small><strong id="inside">0</strong></div>
-  <div class="stat"><small>Outside Days</small><strong id="outside">0</strong></div>
- </div>
- <div class="card" style="margin-top:16px">
-  <h2>Quick Entry</h2>
-  <label>Date</label>
-  <input type="date" id="date">
-  <label>Duty Status</label>
-  <select id="status" onchange="checkStatus()">
-   <option>Office</option>
-   <option>Factory</option>
-   <option>Outside</option>
-   <option>In-house</option>
-   <option>Other</option>
-  </select>
-  <label>Conveyance Amount (৳)</label>
-  <input type="number" id="amount" min="0" placeholder="Enter amount">
-  <div id="zeroNote" class="muted hidden">In-house duty: Conveyance automatically ৳0</div>
-  <label>Remarks (Optional)</label>
-  <textarea id="remarks" rows="2" placeholder="Write details..."></textarea>
-  <button class="full" onclick="saveEntry()" id="saveBtn">Save Entry</button>
- </div>
+<h2>Dashboard</h2>
+<div class="grid">
+<div class="stat"><small>Monthly Conveyance</small><strong id="total">৳0</strong></div>
+<div class="stat"><small>Total Working Days</small><strong id="working">0</strong></div>
+<div class="stat"><small>In-house Days</small><strong id="inside">0</strong></div>
+<div class="stat"><small>Outside Days</small><strong id="outside">0</strong></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h2>Daily Entry</h2>
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Duty Status</label>
+<select id="status" onchange="checkStatus()">
+<option>Office</option>
+<option>Factory</option>
+<option>Outside</option>
+<option>In-house</option>
+<option>Other</option>
+</select>
+
+<div id="factoryBox" class="hidden">
+<label>Select Factory</label>
+<select id="factory" onchange="factoryChanged()">
+<option value="">Select Factory</option>
+<option value="Dhaka Center">Dhaka Center — ৳0</option>
+<option value="TPO Garments Ltd">TPO Garments Ltd — ৳140</option>
+<option value="Shanon Sweaters Ltd">Shanon Sweaters Ltd — ৳160</option>
+<option value="Texstream Fashion Ltd">Texstream Fashion Ltd — ৳180</option>
+<option value="LZ Textiles Ltd">LZ Textiles Ltd — ৳200</option>
+<option value="Hejaz Sweaters Ltd">Hejaz Sweaters Ltd — ৳140</option>
+<option value="Next Composite Ltd">Next Composite Ltd — ৳160</option>
+<option value="SM Knitwear Ltd">SM Knitwear Ltd — ৳240</option>
+<option value="RNG">RNG — ৳260</option>
+<option value="Uttara Knitwear Ltd">Uttara Knitwear Ltd — ৳160</option>
+<option value="Sayem Fashion Ltd">Sayem Fashion Ltd — ৳140</option>
+</select>
+</div>
+
+<label>Conveyance Amount (৳)</label>
+<input type="number" id="amount" min="0" placeholder="Enter amount">
+
+<div id="autoNote" class="muted hidden">Factory rate automatically applied.</div>
+<div id="zeroNote" class="muted hidden">In-house duty: Conveyance automatically ৳0.</div>
+
+<label>Remarks (Optional)</label>
+<textarea id="remarks" rows="2" placeholder="Write details..."></textarea>
+
+<button class="full" onclick="saveEntry()" id="saveBtn">Save Entry</button>
+</div>
 </section>
 
 <section id="month" class="page">
- <h2>Monthly Sheet</h2>
- <div class="card">
-  <label>Select Month</label>
-  <input type="month" id="monthPicker" onchange="render()">
-  <div id="monthRecords"></div>
- </div>
+<h2>Monthly Sheet</h2>
+<div class="card">
+<label>Select Month</label>
+<input type="month" id="monthPicker" onchange="render()">
+<div id="monthRecords"></div>
+</div>
 </section>
 
 <section id="report" class="page">
- <h2>Monthly Report</h2>
- <div class="card">
-  <label>Report Month</label>
-  <input type="month" id="reportMonth" onchange="renderReport()">
-  <div id="reportContent"></div>
-  <button class="full no-print" onclick="window.print()">Download / Save PDF</button>
- </div>
+<h2>Monthly Report</h2>
+<div class="card">
+<label>Report Month</label>
+<input type="month" id="reportMonth" onchange="renderReport()">
+<div id="reportContent"></div>
+<button class="full no-print" onclick="window.print()">Download / Save PDF</button>
+</div>
 </section>
-
 </main>
 
 <footer>My Conveyance · Made by Md Farhad Mia</footer>
 
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)">⌂<span>Home</span></button>
- <button onclick="showPage('month',this)">▤<span>Month</span></button>
- <button onclick="showPage('report',this)">▧<span>Report</span></button>
+<button class="active" onclick="showPage('home',this)">⌂<span>Home</span></button>
+<button onclick="showPage('month',this)">▤<span>Month</span></button>
+<button onclick="showPage('report',this)">▧<span>Report</span></button>
 </nav>
 
 <script>
+const rates={
+"Dhaka Center":0,
+"TPO Garments Ltd":140,
+"Shanon Sweaters Ltd":160,
+"Texstream Fashion Ltd":180,
+"LZ Textiles Ltd":200,
+"Hejaz Sweaters Ltd":140,
+"Next Composite Ltd":160,
+"SM Knitwear Ltd":240,
+"RNG":260,
+"Uttara Knitwear Ltd":160,
+"Sayem Fashion Ltd":140
+};
+
 let entries=JSON.parse(localStorage.getItem('myConveyanceData')||'[]');
 let editId=null;
 
-const today=()=>{
- const d=new Date();
- return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-};
+function today(){
+const d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 
 document.getElementById('date').value=today();
 document.getElementById('monthPicker').value=today().slice(0,7);
 document.getElementById('reportMonth').value=today().slice(0,7);
 
 function saveData(){
- localStorage.setItem('myConveyanceData',JSON.stringify(entries));
+localStorage.setItem('myConveyanceData',JSON.stringify(entries));
 }
 
 function checkStatus(){
- const inside=document.getElementById('status').value==='In-house';
- const amount=document.getElementById('amount');
- amount.disabled=inside;
- amount.value=inside?'0':'';
- document.getElementById('zeroNote').classList.toggle('hidden',!inside);
+const status=document.getElementById('status').value;
+const inside=status==='In-house';
+const factory=status==='Factory';
+
+document.getElementById('factoryBox').classList.toggle('hidden',!factory);
+document.getElementById('zeroNote').classList.toggle('hidden',!inside);
+document.getElementById('autoNote').classList.toggle('hidden',!factory);
+
+const amount=document.getElementById('amount');
+if(inside){
+amount.value=0;
+amount.disabled=true;
+}else if(factory){
+amount.disabled=false;
+factoryChanged();
+}else{
+amount.disabled=false;
+amount.value='';
+}
+}
+
+function factoryChanged(){
+const name=document.getElementById('factory').value;
+const amount=document.getElementById('amount');
+if(name){
+amount.value=rates[name];
+}else{
+amount.value='';
+}
 }
 
 function saveEntry(){
- const date=document.getElementById('date').value;
- const status=document.getElementById('status').value;
- const amount=status==='In-house'?0:Number(document.getElementById('amount').value||0);
- const remarks=document.getElementById('remarks').value.trim();
+const date=document.getElementById('date').value;
+const status=document.getElementById('status').value;
+const factory=status==='Factory'?document.getElementById('factory').value:'';
+const amount=status==='In-house'?0:Number(document.getElementById('amount').value||0);
+const remarks=document.getElementById('remarks').value.trim();
 
- if(!date){alert('Please select a date');return}
- if(amount<0||!Number.isFinite(amount)){alert('Invalid amount');return}
+if(!date){alert('Please select a date');return;}
+if(status==='Factory'&&!factory){alert('Please select a factory');return;}
+if(amount<0||!Number.isFinite(amount)){alert('Invalid amount');return;}
 
- const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
- if(existing!==-1){
-  if(!confirm('An entry already exists for this date. Replace it?'))return;
-  entries.splice(existing,1);
- }
+const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
+if(existing!==-1){
+if(!confirm('An entry already exists for this date. Replace it?'))return;
+entries.splice(existing,1);
+}
 
- if(editId!==null){
-  entries=entries.filter(e=>e.id!==editId);
- }
+if(editId!==null)entries=entries.filter(e=>e.id!==editId);
 
- entries.push({id:editId||Date.now(),date,status,amount,remarks});
- entries.sort((a,b)=>b.date.localeCompare(a.date));
- saveData();
- editId=null;
- clearForm();
- render();
- alert('Entry saved successfully!');
+entries.push({id:editId||Date.now(),date,status,factory,amount,remarks});
+entries.sort((a,b)=>b.date.localeCompare(a.date));
+saveData();
+editId=null;
+clearForm();
+render();
+alert('Entry saved successfully!');
 }
 
 function clearForm(){
- document.getElementById('date').value=today();
- document.getElementById('status').value='Office';
- document.getElementById('amount').value='';
- document.getElementById('remarks').value='';
- document.getElementById('saveBtn').textContent='Save Entry';
- checkStatus();
+document.getElementById('date').value=today();
+document.getElementById('status').value='Office';
+document.getElementById('factory').value='';
+document.getElementById('amount').value='';
+document.getElementById('remarks').value='';
+document.getElementById('saveBtn').textContent='Save Entry';
+checkStatus();
 }
 
 function editEntry(id){
- const e=entries.find(x=>x.id===id);
- if(!e)return;
- editId=id;
- showPage('home',document.querySelector('.nav button'));
- document.getElementById('date').value=e.date;
- document.getElementById('status').value=e.status;
- document.getElementById('amount').value=e.amount;
- document.getElementById('remarks').value=e.remarks||'';
- checkStatus();
- document.getElementById('amount').value=e.amount;
- document.getElementById('saveBtn').textContent='Update Entry';
- window.scrollTo(0,0);
+const e=entries.find(x=>x.id===id);
+if(!e)return;
+editId=id;
+showPage('home',document.querySelector('.nav button'));
+document.getElementById('date').value=e.date;
+document.getElementById('status').value=e.status;
+document.getElementById('factory').value=e.factory||'';
+document.getElementById('amount').value=e.amount;
+document.getElementById('remarks').value=e.remarks||'';
+checkStatus();
+document.getElementById('amount').value=e.amount;
+document.getElementById('saveBtn').textContent='Update Entry';
+window.scrollTo(0,0);
 }
 
 function deleteEntry(id){
- if(!confirm('Delete this entry?'))return;
- entries=entries.filter(e=>e.id!==id);
- saveData();
- render();
+if(!confirm('Delete this entry?'))return;
+entries=entries.filter(e=>e.id!==id);
+saveData();
+render();
 }
 
 function monthData(month){
- return entries.filter(e=>e.date.startsWith(month))
- .sort((a,b)=>b.date.localeCompare(a.date));
+return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
 }
 
 function summary(data){
- return {
-  total:data.reduce((s,e)=>s+e.amount,0),
-  working:data.filter(e=>e.status!=='In-house').length,
-  inside:data.filter(e=>e.status==='In-house').length,
-  outside:data.filter(e=>e.status==='Outside').length
- };
+return{
+total:data.reduce((s,e)=>s+Number(e.amount||0),0),
+working:data.filter(e=>e.status!=='In-house').length,
+inside:data.filter(e=>e.status==='In-house').length,
+outside:data.filter(e=>e.status==='Outside').length
+};
 }
 
-function money(n){return '৳'+Number(n).toLocaleString('en-IN')}
+function money(n){return '৳'+Number(n).toLocaleString('en-IN');}
 
 function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- render();
-}
-
-function render(){
- const current=today().slice(0,7);
- const data=monthData(current);
- const s=summary(data);
- document.getElementById('total').textContent=money(s.total);
- document.getElementById('working').textContent=s.working;
- document.getElementById('inside').textContent=s.inside;
- document.getElementById('outside').textContent=s.outside;
- renderMonth();
- renderReport();
-}
-
-function renderMonth(){
- const month=document.getElementById('monthPicker').value;
- const data=monthData(month);
- const target=document.getElementById('monthRecords');
-
- target.innerHTML=data.length?'':'<div class="empty">No records for this month</div>';
-
- data.forEach(e=>{
-  target.innerHTML+=`
-  <div class="record">
-   <div class="record-top">
-    <div><b>${e.date}</b><div class="muted">${escapeHTML(e.remarks||'No remarks')}</div></div>
-    <span class="tag">${escapeHTML(e.status)}</span>
-   </div>
-   <p class="amount">${money(e.amount)}</p>
-   <div class="actions no-print">
-    <button class="secondary" onclick="editEntry(${e.id})">Edit</button>
-    <button class="danger" onclick="deleteEntry(${e.id})">Delete</button>
-   </div>
-  </div>`;
- });
-}
-
-function renderReport(){
- const month=document.getElementById('reportMonth').value;
- const data=monthData(month);
- const s=summary(data);
- let rows=data.map(e=>`
- <tr>
-  <td>${e.date}</td>
-  <td>${escapeHTML(e.status)}</td>
-  <td>${money(e.amount)}</td>
-  <td>${escapeHTML(e.remarks||'-')}</td>
- </tr>`).join('');
-
- document.getElementById('reportContent').innerHTML=`
- <h3>My Conveyance — Monthly Report</h3>
- <p>Month: ${month||'-'}</p>
- <p>Total Conveyance: <b>${money(s.total)}</b></p>
- <p>Working Days: <b>${s.working}</b></p>
- <p>In-house Days: <b>${s.inside}</b></p>
- <p>Outside Days: <b>${s.outside}</b></p>
- <hr>
- <div style="overflow-x:auto">
- <table style="width:100%;border-collapse:collapse;font-size:12px">
- <thead><tr>
- <th>Date</th><th>Status</th><th>Amount</th><th>Remarks</th>
- </tr></thead>
- <tbody>${rows||'<tr><td colspan="4">No records</td></tr>'}</tbody>
- </table>
- </div>
- <p><b>Total: ${money(s.total)}</b></p>`;
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+render();
 }
 
 function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- })[c]);
+return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+const s=summary(monthData(today().slice(0,7)));
+document.getElementById('total').textContent=money(s.total);
+document.getElementById('working').textContent=s.working;
+document.getElementById('inside').textContent=s.inside;
+document.getElementById('outside').textContent=s.outside;
+renderMonth();
+renderReport();
+}
+
+function renderMonth(){
+const data=monthData(document.getElementById('monthPicker').value);
+const target=document.getElementById('monthRecords');
+target.innerHTML=data.length?'':'<div class="empty">No records for this month</div>';
+
+data.forEach(e=>{
+target.innerHTML+=`
+<div class="record">
+<div class="record-top">
+<div><b>${e.date}</b>
+<div class="muted">${escapeHTML(e.factory||e.remarks||'No remarks')}</div>
+</div>
+<span class="tag">${escapeHTML(e.status)}</span>
+</div>
+<p class="amount">${money(e.amount)}</p>
+<div class="actions no-print">
+<button class="secondary" onclick="editEntry(${e.id})">Edit</button>
+<button class="danger" onclick="deleteEntry(${e.id})">Delete</button>
+</div>
+</div>`;
+});
+}
+
+function renderReport(){
+const month=document.getElementById('reportMonth').value;
+const data=monthData(month);
+const s=summary(data);
+
+const rows=data.map(e=>`
+<tr>
+<td>${e.date}</td>
+<td>${escapeHTML(e.status)}</td>
+<td>${escapeHTML(e.factory||'-')}</td>
+<td>${money(e.amount)}</td>
+<td>${escapeHTML(e.remarks||'-')}</td>
+</tr>`).join('');
+
+document.getElementById('reportContent').innerHTML=`
+<h3>My Conveyance — Monthly Report</h3>
+<p>Month: ${escapeHTML(month)}</p>
+<p>Total Conveyance: <b>${money(s.total)}</b></p>
+<p>Working Days: <b>${s.working}</b></p>
+<p>In-house Days: <b>${s.inside}</b></p>
+<p>Outside Days: <b>${s.outside}</b></p>
+<hr>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Date</th><th>Status</th><th>Factory</th><th>Amount</th><th>Remarks</th></tr></thead>
+<tbody>${rows||'<tr><td colspan="5">No records</td></tr>'}</tbody>
+</table>
+</div>
+<p><b>Total: ${money(s.total)}</b></p>`;
 }
 
 render();
