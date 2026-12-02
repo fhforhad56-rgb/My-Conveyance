@@ -126,6 +126,15 @@ header{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px) saturat
 .glass{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.36),rgba(255,255,255,.1));-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 10px 30px rgba(37,70,140,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
 .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
 .glass>*{position:relative}
+.dash-identity{display:flex;align-items:center;gap:11px;margin:0 0 17px;padding:10px 12px;border:1px solid rgba(255,255,255,.62);border-radius:16px;background:rgba(255,255,255,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dash-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2563eb,#7c3aed);color:#fff;font-size:20px;font-weight:800;border:2px solid rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(37,99,235,.2)}
+.dash-avatar img,.lock-avatar img,.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.dash-identity-text{display:flex;flex-direction:column;min-width:0;gap:2px;color:#123b59}
+.dash-identity-text b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-identity-text span{font-size:11px;font-weight:700;opacity:.88}
+.dash-identity-text small{font-size:10px;opacity:.76}
+.hero>strong#grand{font-size:clamp(27px,7vw,34px);line-height:1.15;margin:4px 0 12px;display:block}
+.lock-avatar{overflow:hidden}
 .hero{padding:20px;color:#0c4a6e;background:linear-gradient(150deg,rgba(186,230,253,.82) 0%,rgba(125,211,252,.6) 48%,rgba(56,189,248,.5) 100%);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 40px -14px rgba(14,165,233,.55),0 8px 16px rgba(14,116,144,.14),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(2,132,199,.22),inset 0 0 0 1px rgba(255,255,255,.3)}
 .hero::after{content:"";position:absolute;left:-25%;top:-70%;width:95%;height:110%;background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,0));transform:rotate(-20deg);pointer-events:none}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#0369a1}
@@ -301,6 +310,14 @@ header{top:env(safe-area-inset-top,0px)}
 <h2>Dashboard</h2>
 
 <div class="glass hero">
+<div class="dash-identity">
+<div class="dash-avatar" id="dashAvatar">F</div>
+<div class="dash-identity-text">
+<b id="dashName">Md Farhad Mia</b>
+<span id="dashDesignation">Designation not set</span>
+<small id="dashEmpId">Employee ID: —</small>
+</div>
+</div>
 <div class="hero-top"><span>Grand Total</span><span class="hero-month" id="dashMonth"></span></div>
 <strong id="grand">৳ ***</strong>
 <div class="hero-split">
@@ -429,6 +446,8 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 </div>
 <label>Your Name</label>
 <input type="text" id="nameSetting" placeholder="Enter your real name" maxlength="40">
+<label>Designation</label>
+<input type="text" id="designationSetting" placeholder="e.g. QC" maxlength="40">
 <label>Employee ID <span class="opt">(User ID)</span></label>
 <input type="text" id="empIdSetting" placeholder="Enter your employee ID" maxlength="30">
 <div class="btn-row"><button onclick="saveName()">Save Profile</button><button class="cancel" onclick="cancelProfile()">Cancel</button></div>
@@ -589,6 +608,7 @@ document.getElementById('monthPicker').value=today().slice(0,7);
 document.getElementById('reportMonth').value=today().slice(0,7);
 document.getElementById('otRateSetting').value=settings.otRate||'';
 document.getElementById('nameSetting').value=settings.name;
+document.getElementById('designationSetting').value=settings.designation||'';
 document.getElementById('empIdSetting').value=settings.empId||'';
 
 function money(n){
@@ -864,8 +884,9 @@ let wrongTries=0,lockUntil=0;
 function renderLock(){
 const name=settings.name||DEFAULT_NAME;
 document.getElementById('lockName').textContent=name;
-document.getElementById('lockAvatar').textContent=name.trim().charAt(0).toUpperCase()||'U';
-document.getElementById('lockId').textContent=settings.empId?('User ID: '+settings.empId):'';
+const lockAvatar=document.getElementById('lockAvatar');
+lockAvatar.innerHTML=photoMarkup(settings.profilePhoto||'',name.trim().charAt(0).toUpperCase()||'U');
+document.getElementById('lockId').textContent=[settings.designation||'',settings.empId?('Employee ID: '+settings.empId):''].filter(Boolean).join(' · ');
 }
 
 function showLockErr(msg){
@@ -1092,6 +1113,14 @@ const initial=name.trim().charAt(0).toUpperCase()||'U';
 document.getElementById('profileName').textContent=name;
 document.getElementById('menuName').textContent=name;
 document.getElementById('avatar').innerHTML=photoMarkup(settings.profilePhoto||'',initial);
+const dashAvatar=document.getElementById('dashAvatar');
+if(dashAvatar)dashAvatar.innerHTML=photoMarkup(settings.profilePhoto||'',initial);
+const dashName=document.getElementById('dashName');
+const dashDesignation=document.getElementById('dashDesignation');
+const dashEmpId=document.getElementById('dashEmpId');
+if(dashName)dashName.textContent=name;
+if(dashDesignation)dashDesignation.textContent=settings.designation||'Designation not set';
+if(dashEmpId)dashEmpId.textContent='Employee ID: '+(settings.empId||'—');
 const preview=document.getElementById('profilePhotoPreview');
 if(preview)preview.innerHTML=photoMarkup(pendingProfilePhoto||settings.profilePhoto||'',initial);
 }
@@ -1190,8 +1219,10 @@ function saveName(){
 const card=document.getElementById('acc-profile');
 clearErrs(card);
 const nameEl=document.getElementById('nameSetting');
+const designationEl=document.getElementById('designationSetting');
 const idEl=document.getElementById('empIdSetting');
 const name=nameEl.value.trim();
+const designation=designationEl.value.trim();
 const empId=idEl.value.trim();
 if(!name)setErr(nameEl,MSG_FILL);
 if(pinOn()&&!empId)setErr(idEl,MSG_FILL);
@@ -1202,6 +1233,7 @@ toast('Nothing changed');
 return;
 }
 settings.name=name;
+settings.designation=designation;
 settings.empId=empId;
 settings.profilePhoto=pendingProfilePhoto||'';
 saveSettings();
