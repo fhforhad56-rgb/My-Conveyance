@@ -31,6 +31,12 @@ h3{font-size:16px}
 .stat strong{display:block;font-size:22px;margin-top:8px}
 input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:white;font-size:14px;margin-top:7px;color:var(--text)}
 label{display:block;font-size:13px;font-weight:600;margin-top:13px}
+
+.edit-toggle{width:100%;margin:0 0 15px;text-align:left;display:flex;align-items:center;justify-content:space-between;border:1px solid #dbe7ff}
+.edit-toggle:after{content:"✎";font-size:15px}
+.acc-pad input:disabled,.acc-pad select:disabled{background:#f5f7fb;color:#7b8798;border-color:#e8edf5;opacity:1}
+.acc-pad button:disabled{opacity:.42;cursor:not-allowed}
+.acc-pad .btn-row{margin-top:18px}
 button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:13px}
 .secondary{background:#edf3ff;color:var(--blue)}
 .danger{background:#fff0f0;color:#dc2626}
@@ -404,6 +410,7 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <span><b>Profile</b><small>Name, Employee ID</small></span><span class="chev">▾</span>
 </button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('profile',true)">Edit Profile</button>
 <label>Your Name</label>
 <input type="text" id="nameSetting" placeholder="Enter your real name" maxlength="40">
 <label>Employee ID <span class="opt">(User ID)</span></label>
@@ -417,6 +424,7 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <span><b>Factory</b><small>Add new factory, edit conveyance</small></span><span class="chev">▾</span>
 </button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factory',true)">Edit Factory Settings</button>
 <h3>Add New Factory</h3>
 <label>Factory Name</label>
 <input type="text" id="newFactoryName" placeholder="Example: Mm Knit" maxlength="40">
@@ -439,9 +447,10 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 
 <div class="card acc" id="acc-ot">
 <button class="acc-head" onclick="toggleAcc('ot')">
-<span><b>OT Settings</b><small>OT rate per hour</small></span><span class="chev">▾</span>
+<span><b>Over Time Settings Menu</b><small>Overtime rate per hour</small></span><span class="chev">▾</span>
 </button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('ot',true)">Edit Over Time Settings</button>
 <label>OT Rate (৳ per hour)</label>
 <input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
 <div class="btn-row"><button onclick="saveOTRate()">Save OT Rate</button><button class="cancel" onclick="cancelOT()">Cancel</button></div>
@@ -829,6 +838,7 @@ if(!confirm('PIN বন্ধ করলে অ্যাপ খুলতে আ�
 ['pinHash','pinSalt','pinLen','questions','qSalt'].forEach(k=>delete settings[k]);
 saveSettings();
 renderSecurityForm();
+setSettingsEdit('profile',false);
 toast('Saved','ok');
 }
 
@@ -1092,6 +1102,18 @@ showPage('settings');
 window.scrollTo(0,0);
 }
 
+function setSettingsEdit(section, enabled){
+const card=document.getElementById('acc-'+section);
+if(!card)return;
+const pad=card.querySelector('.acc-pad');
+const toggle=pad.querySelector('.edit-toggle');
+pad.querySelectorAll('input,select,textarea,button:not(.edit-toggle)').forEach(el=>{el.disabled=!enabled;});
+toggle.textContent=enabled?'Editing — Save or Cancel':'Edit '+(section==='profile'?'Profile':section==='factory'?'Factory Settings':'Over Time Settings');
+toggle.classList.toggle('secondary',!enabled);
+toggle.setAttribute('aria-pressed',enabled?'true':'false');
+card.classList.toggle('is-editing',enabled);
+}
+
 function toggleAcc(id){
 document.querySelectorAll('.acc').forEach(el=>{
 if(el.id==='acc-'+id){
@@ -1113,6 +1135,7 @@ if(!name)setErr(nameEl,MSG_FILL);
 if(pinOn()&&!empId)setErr(idEl,MSG_FILL);
 if(card.querySelector('.invalid'))return;
 if(name===(settings.name||'')&&empId===(settings.empId||'')){
+setSettingsEdit('profile',false);
 toast('Nothing changed');
 return;
 }
@@ -1122,12 +1145,14 @@ saveSettings();
 renderProfile();
 renderLock();
 renderSecurityForm();
+setSettingsEdit('profile',false);
 toast('Saved','ok');
 }
 
 function cancelProfile(){
 clearErrs(document.getElementById('acc-profile'));
 fillSettingsForm();
+setSettingsEdit('profile',false);
 toast('Nothing changed');
 }
 
@@ -1141,18 +1166,21 @@ setErr(el,'অনুগ্রহ করে সঠিক সংখ্যা দ�
 return;
 }
 if(rate===Number(settings.otRate||0)){
+setSettingsEdit('ot',false);
 toast('Nothing changed');
 return;
 }
 settings.otRate=rate;
 saveSettings();
 updateOTPreview();
+setSettingsEdit('ot',false);
 toast('Saved','ok');
 }
 
 function cancelOT(){
 clearErr(document.getElementById('otRateSetting'));
 fillSettingsForm();
+setSettingsEdit('ot',false);
 toast('Nothing changed');
 }
 
@@ -1194,6 +1222,7 @@ if(raw===''||!Number.isFinite(rate)||rate<0)setErr(inp,MSG_FILL);
 if(!name||raw===''||!Number.isFinite(rate)||rate<0)return;
 
 if(allRates()[name]===rate){
+setSettingsEdit('factory',false);
 toast('Nothing changed');
 return;
 }
@@ -1212,6 +1241,7 @@ renderCustomFactories();
 if(editId===null&&document.getElementById('status').value==='Factory'&&document.getElementById('factory').value===name){
 factoryChanged();
 }
+setSettingsEdit('factory',false);
 toast('Saved','ok');
 }
 
@@ -1221,6 +1251,7 @@ clearErr(sel);
 clearErr(document.getElementById('editFactoryRate'));
 sel.value='';
 loadEditRate();
+setSettingsEdit('factory',false);
 toast('Nothing changed');
 }
 
@@ -1251,6 +1282,7 @@ box.innerHTML='<div class="muted" style="margin-top:16px">Your added factories</
 <button class="danger" onclick="deleteFactory(${i})">Delete</button>
 </div>
 </div>`).join('');
+box.querySelectorAll('button').forEach(btn=>btn.disabled=!document.getElementById('acc-factory').classList.contains('is-editing'));
 }
 
 function addFactory(){
@@ -1288,6 +1320,7 @@ buildFactoryOptions();
 renderCustomFactories();
 nameEl.value='';
 rateEl.value='';
+setSettingsEdit('factory',false);
 toast('Saved','ok');
 }
 
@@ -1776,6 +1809,10 @@ target.innerHTML=`
 }
 
 buildQuestionSelects();
+fillSettingsForm();
+setSettingsEdit('profile',false);
+setSettingsEdit('factory',false);
+setSettingsEdit('ot',false);
 renderProfile();
 buildFactoryOptions();
 renderCustomFactories();
