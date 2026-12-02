@@ -474,4 +474,501 @@ const r=allRates();
 document.getElementById('editFactoryRate').value=name?r[name]:'';
 }
 
-function sa
+function saveFactoryRate(){
+const name=document.getElementById('editFactorySelect').value;
+const rateRaw=document.getElementById('editFactoryRate').value;
+const rate=Number(rateRaw);
+
+if(!name){
+alert('Please select a factory');
+return;
+}
+if(rateRaw===''||!Number.isFinite(rate)||rate<0){
+alert('Please enter a valid conveyance amount');
+return;
+}
+
+if(Object.prototype.hasOwnProperty.call(customFactories,name)){
+customFactories[name]=rate;
+saveFactories();
+}else{
+rateOverrides[name]=rate;
+localStorage.setItem('myConveyanceRateOverrides',JSON.stringify(rateOverrides));
+}
+
+buildFactoryOptions();
+renderCustomFactories();
+
+if(editId===null&&document.getElementById('status').value==='Factory'&&document.getElementById('factory').value===name){
+factoryChanged();
+}
+alert('Conveyance updated successfully!');
+}
+
+function buildFactoryOptions(selected){
+const sel=document.getElementById('factory');
+const cur=selected!==undefined?selected:sel.value;
+const r=allRates();
+sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
+sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+buildEditFactoryOptions();
+}
+
+function saveFactories(){
+localStorage.setItem('myConveyanceFactories',JSON.stringify(customFactories));
+}
+
+function renderCustomFactories(){
+const names=Object.keys(customFactories);
+const box=document.getElementById('customFactoryList');
+if(!names.length){
+box.innerHTML='';
+return;
+}
+box.innerHTML='<div class="muted" style="margin-top:16px">Your added factories</div>'+names.map((n,i)=>`
+<div class="record">
+<div class="record-top">
+<div><b>${escapeHTML(n)}</b><div class="muted">Conveyance: ${money(customFactories[n])}</div></div>
+<button class="danger" onclick="deleteFactory(${i})">Delete</button>
+</div>
+</div>`).join('');
+}
+
+function addFactory(){
+const name=document.getElementById('newFactoryName').value.trim();
+const rateRaw=document.getElementById('newFactoryRate').value;
+const rate=Number(rateRaw);
+
+if(!name){
+alert('Please enter factory name');
+return;
+}
+if(rateRaw===''||!Number.isFinite(rate)||rate<0){
+alert('Please enter a valid conveyance amount');
+return;
+}
+
+const lower=name.toLowerCase();
+if(Object.keys(rates).some(n=>n.toLowerCase()===lower)){
+alert('This factory already exists in the list');
+return;
+}
+
+const same=Object.keys(customFactories).find(n=>n.toLowerCase()===lower);
+if(same){
+if(!confirm('This factory already exists. Update its conveyance?'))return;
+delete customFactories[same];
+}
+
+customFactories[name]=rate;
+saveFactories();
+buildFactoryOptions();
+renderCustomFactories();
+document.getElementById('newFactoryName').value='';
+document.getElementById('newFactoryRate').value='';
+alert('Factory saved successfully!');
+}
+
+function deleteFactory(i){
+const name=Object.keys(customFactories)[i];
+if(name===undefined)return;
+if(!confirm('Delete "'+name+'"? Old entries will not change.'))return;
+delete customFactories[name];
+saveFactories();
+buildFactoryOptions();
+renderCustomFactories();
+}
+
+/* ---------- Daily Entry ---------- */
+function nightBillFor(end){
+if(end==='20:00')return 30;
+if(end==='23:00')return 130;
+return 0;
+}
+
+function updateOTPreview(){
+const hours=Number(document.getElementById('otHours').value||0);
+const rate=Number(settings.otRate||0);
+document.getElementById('currentRate').textContent=money(rate)+'/hour';
+document.getElementById('otAmountPreview').textContent=money(hours*rate);
+updateDailyPreview();
+}
+
+function updateDailyPreview(){
+const zero=isZeroStatus(document.getElementById('status').value);
+const amount=zero?0:Number(document.getElementById('amount').value||0);
+const hours=zero?0:Number(document.getElementById('otHours').value||0);
+const ot=hours*Number(settings.otRate||0);
+const night=zero?0:nightBillFor(document.getElementById('nightEnd').value);
+document.getElementById('nightPreview').textContent=money(night);
+document.getElementById('dailyPreview').textContent=money(amount+ot+night);
+}
+
+document.getElementById('amount').addEventListener('input',updateDailyPreview);
+
+function checkStatus(){
+const status=document.getElementById('status').value;
+const inside=status==='In-house';
+const factory=status==='Factory';
+const zero=isZeroStatus(status);
+
+document.getElementById('factoryBox').classList.toggle('hidden',!factory);
+document.getElementById('zeroNote').classList.toggle('hidden',!(inside||zero));
+document.getElementById('zeroNote').textContent=zero?status+': Conveyance, OT and Night Bill all count as ৳0.':'In-house duty: Conveyance automatically ৳0.';
+document.getElementById('autoNote').classList.toggle('hidden',!factory);
+
+const amount=document.getElementById('amount');
+const otHours=document.getElementById('otHours');
+const nightEnd=document.getElementById('nightEnd');
+
+otHours.disabled=zero;
+nightEnd.disabled=zero;
+if(zero){
+otHours.value='';
+nightEnd.value='';
+}
+
+if(inside||zero){
+amount.value=0;
+amount.disabled=true;
+}else if(factory){
+amount.disabled=false;
+factoryChanged();
+}else{
+amount.disabled=false;
+amount.value=0;
+}
+updateOTPreview();
+}
+
+function factoryChanged(){
+const name=document.getElementById('factory').value;
+const amount=document.getElementById('amount');
+if(name){
+amount.value=allRates()[name];
+}else{
+amount.value='';
+}
+updateDailyPreview();
+}
+
+function saveEntry(){
+const date=document.getElementById('date').value;
+const status=document.getElementById('status').value;
+const factory=status==='Factory'?document.getElementById('factory').value:'';
+const zero=isZeroStatus(status);
+const amount=(status==='In-house'||zero)?0:Number(document.getElementById('amount').value||0);
+const remarks=document.getElementById('remarks').value.trim();
+
+const otHours=zero?0:Number(document.getElementById('otHours').value||0);
+const otRate=zero?0:Number(settings.otRate||0);
+const otAmount=otHours*otRate;
+const nightEnd=zero?'':document.getElementById('nightEnd').value;
+const nightBill=nightBillFor(nightEnd);
+
+if(!date){
+alert('Please select a date');
+return;
+}
+if(status==='Factory'&&!factory){
+alert('Please select a factory');
+return;
+}
+if(amount<0||!Number.isFinite(amount)||otHours<0||!Number.isFinite(otHours)){
+alert('Invalid amount or OT hours');
+return;
+}
+
+const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
+if(existing!==-1){
+if(!confirm('An entry already exists for this date. Replace it?'))return;
+entries.splice(existing,1);
+}
+
+if(editId!==null){
+entries=entries.filter(e=>e.id!==editId);
+}
+
+entries.push({
+id:editId||Date.now(),
+date,status,factory,amount,remarks,
+otHours,otRate,otAmount,nightEnd,nightBill
+});
+
+entries.sort((a,b)=>b.date.localeCompare(a.date));
+saveData();
+editId=null;
+clearForm();
+render();
+alert('Entry saved successfully!');
+}
+
+function clearForm(){
+document.getElementById('date').value=today();
+document.getElementById('status').value='Dhaka Center';
+document.getElementById('factory').value='';
+document.getElementById('amount').value='';
+document.getElementById('remarks').value='';
+document.getElementById('otHours').value='';
+document.getElementById('nightEnd').value='';
+document.getElementById('saveBtn').textContent='Save Entry';
+checkStatus();
+updateOTPreview();
+}
+
+function editEntry(id){
+const e=entries.find(x=>x.id===id);
+if(!e)return;
+
+editId=id;
+showPage('entry');
+
+document.getElementById('date').value=e.date;
+document.getElementById('status').value=e.status;
+buildFactoryOptions(e.factory||'');
+document.getElementById('factory').value=e.factory||'';
+document.getElementById('amount').value=e.amount;
+document.getElementById('remarks').value=e.remarks||'';
+document.getElementById('otHours').value=e.otHours||'';
+document.getElementById('nightEnd').value=e.nightEnd||'';
+
+checkStatus();
+document.getElementById('amount').value=e.amount;
+updateOTPreview();
+document.getElementById('saveBtn').textContent='Update Entry';
+window.scrollTo(0,0);
+}
+
+function deleteEntry(id){
+if(!confirm('Delete this entry?'))return;
+entries=entries.filter(e=>e.id!==id);
+saveData();
+render();
+}
+
+/* ---------- Data & Summary ---------- */
+function monthData(month){
+return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+function summary(data){
+const total=data.reduce((s,e)=>s+Number(e.amount||0),0);
+const otTotal=data.reduce((s,e)=>s+Number(e.otAmount||0),0);
+const nightTotal=data.reduce((s,e)=>s+Number(e.nightBill||0),0);
+
+return{
+total,
+otTotal,
+nightTotal,
+grandTotal:total+otTotal+nightTotal,
+working:data.filter(e=>e.status!=='In-house'&&!isZeroStatus(e.status)).length,
+inside:data.filter(e=>e.status==='In-house').length,
+leave:data.filter(e=>e.status==='Personal Leave').length,
+absent:data.filter(e=>e.status==='Absent').length
+};
+}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===id);
+});
+closeProfileMenu();
+render();
+}
+
+function escapeHTML(str){
+return String(str||'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function render(){
+const s=summary(monthData(today().slice(0,7)));
+
+document.getElementById('total').textContent=money(s.total);
+document.getElementById('grand').textContent=money(s.grandTotal);
+document.getElementById('working').textContent=s.working;
+document.getElementById('inside').textContent=s.inside;
+document.getElementById('leave').textContent=s.leave;
+document.getElementById('absent').textContent=s.absent;
+document.getElementById('otDashboard').textContent=money(s.otTotal);
+
+renderMonth();
+renderReport();
+}
+
+function renderMonth(){
+const data=monthData(document.getElementById('monthPicker').value);
+const target=document.getElementById('monthRecords');
+
+target.innerHTML=data.length?'':'<div class="empty">No records for this month</div>';
+
+data.forEach(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const dailyTotal=Number(e.amount||0)+ot+night;
+
+target.innerHTML+=`
+<div class="record">
+<div class="record-top">
+<div>
+<b>${escapeHTML(e.date)}</b>
+<div class="muted">${escapeHTML(e.factory||e.remarks||'No remarks')}</div>
+</div>
+<span class="tag">${escapeHTML(e.status)}</span>
+</div>
+
+<p>Conveyance: <b>${money(e.amount)}</b></p>
+<p>OT: ${Number(e.otHours||0)} hrs × ${money(e.otRate||0)} = <b>${money(ot)}</b></p>
+<p>Night Bill: <b>${money(night)}</b></p>
+<p class="amount">Daily Grand Total: ${money(dailyTotal)}</p>
+
+<div class="actions no-print">
+<button class="secondary" onclick="editEntry(${Number(e.id)})">Edit</button>
+<button class="danger" onclick="deleteEntry(${Number(e.id)})">Delete</button>
+</div>
+</div>`;
+});
+}
+
+function fmtDate(iso){
+const [y,m,d]=iso.split('-').map(Number);
+const dt=new Date(y,m-1,d);
+return{
+day:String(d).padStart(2,'0')+' '+dt.toLocaleString('en-US',{month:'short'}),
+wk:dt.toLocaleString('en-US',{weekday:'long'})
+};
+}
+
+function monthLabel(month){
+if(!month)return '';
+const [y,m]=month.split('-').map(Number);
+return new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'});
+}
+
+function statusClass(st){
+return({'Dhaka Center':'st-blue','Factory':'st-teal','In-house':'st-gray','Personal Leave':'st-amber','Absent':'st-red'})[st]||'st-gray';
+}
+
+function renderReport(){
+const month=document.getElementById('reportMonth').value;
+const target=document.getElementById('reportContent');
+
+if(!month){
+target.innerHTML='<div class="card empty">Please select a month</div>';
+return;
+}
+
+const data=monthData(month).slice().sort((a,b)=>a.date.localeCompare(b.date));
+const s=summary(data);
+const totalHours=data.reduce((t,e)=>t+Number(e.otHours||0),0);
+const generated=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+
+const rows=data.map(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const total=Number(e.amount||0)+ot+night;
+const dt=fmtDate(e.date);
+
+return `
+<tr>
+<td class="d"><b>${escapeHTML(dt.day)}</b><small>${escapeHTML(dt.wk)}</small></td>
+<td><span class="pill ${statusClass(e.status)}">${escapeHTML(e.status)}</span>${e.factory?`<span class="fac">${escapeHTML(e.factory)}</span>`:''}</td>
+<td class="num">${money(e.amount)}</td>
+<td class="num">${Number(e.otHours||0)}</td>
+<td class="num">${money(ot)}</td>
+<td class="num">${money(night)}</td>
+<td class="num"><b>${money(total)}</b></td>
+<td>${escapeHTML(e.remarks||'-')}</td>
+</tr>`;
+}).join('');
+
+const foot=data.length?`
+<tfoot>
+<tr>
+<td colspan="2">Total</td>
+<td class="num">${money(s.total)}</td>
+<td class="num">${totalHours}</td>
+<td class="num">${money(s.otTotal)}</td>
+<td class="num">${money(s.nightTotal)}</td>
+<td class="num">${money(s.grandTotal)}</td>
+<td></td>
+</tr>
+</tfoot>`:'';
+
+target.innerHTML=`
+<div class="rpt">
+<div class="rpt-head">
+<div>
+<div class="rpt-brand">My Conveyance</div>
+<div class="rpt-title">Monthly Conveyance Report</div>
+</div>
+<div class="rpt-period"><small>Report Period</small><b>${escapeHTML(monthLabel(month))}</b></div>
+</div>
+
+<div class="rpt-body">
+<div class="rpt-info">
+<div><small>Employee Name</small><b>${escapeHTML(settings.name||DEFAULT_NAME)}</b></div>
+<div><small>Employee ID</small><b>${escapeHTML(settings.empId||'-')}</b></div>
+<div><small>Report Month</small><b>${escapeHTML(monthLabel(month))}</b></div>
+<div><small>Generated On</small><b>${escapeHTML(generated)}</b></div>
+</div>
+
+<div class="rpt-sum">
+<div class="ledger">
+<div class="row"><span>Total Conveyance</span><b>${money(s.total)}</b></div>
+<div class="row"><span>Total OT Amount<small>${totalHours} hrs</small></span><b>${money(s.otTotal)}</b></div>
+<div class="row"><span>Total Night Bill</span><b>${money(s.nightTotal)}</b></div>
+</div>
+<div class="grandbox"><small>Grand Total</small><strong>${money(s.grandTotal)}</strong></div>
+</div>
+
+<div class="rpt-days">
+<div><b>${s.working}</b><small>Working Days</small></div>
+<div><b>${s.inside}</b><small>In-house</small></div>
+<div><b>${s.leave}</b><small>Leave</small></div>
+<div><b>${s.absent}</b><small>Absent</small></div>
+</div>
+
+<div class="rpt-h">Daily Details</div>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Duty</th>
+<th class="num">Conveyance</th>
+<th class="num">OT Hrs</th>
+<th class="num">OT Amount</th>
+<th class="num">Night Bill</th>
+<th class="num">Daily Total</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>${rows||'<tr><td colspan="8" class="empty">No records for this month</td></tr>'}</tbody>
+${foot}
+</table>
+</div>
+
+<div class="rpt-sign">
+<div>Employee Signature</div>
+<div>Authorized Signature</div>
+</div>
+
+<div class="rpt-foot">Designed &amp; Developed by FH Farhad</div>
+</div>
+</div>`;
+}
+
+renderProfile();
+buildFactoryOptions();
+renderCustomFactories();
+render();
+checkStatus();
+updateOTPreview();
+</script>
+
+</body>
+</html>
