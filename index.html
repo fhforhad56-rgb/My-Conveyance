@@ -673,6 +673,7 @@ if(t&&t.classList&&t.classList.contains('invalid'))clearErr(t);
 
 function fillSettingsForm(){
 document.getElementById('nameSetting').value=settings.name||DEFAULT_NAME;
+document.getElementById('designationSetting').value=settings.designation||'';
 document.getElementById('empIdSetting').value=settings.empId||'';
 document.getElementById('otRateSetting').value=settings.otRate||'';
 }
@@ -1227,7 +1228,7 @@ const empId=idEl.value.trim();
 if(!name)setErr(nameEl,MSG_FILL);
 if(pinOn()&&!empId)setErr(idEl,MSG_FILL);
 if(card.querySelector('.invalid'))return;
-if(name===(settings.name||'')&&empId===(settings.empId||'')&&(pendingProfilePhoto||'')===(settings.profilePhoto||'')){
+if(name===(settings.name||'')&&designation===(settings.designation||'')&&empId===(settings.empId||'')&&(pendingProfilePhoto||'')===(settings.profilePhoto||'')){
 setSettingsEdit('profile',false);
 toast('Nothing changed');
 return;
