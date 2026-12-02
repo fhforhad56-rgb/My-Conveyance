@@ -15,6 +15,7 @@ header{background:white;padding:20px 18px;border-bottom:1px solid var(--border);
 .sub{font-size:12px;color:var(--muted);margin-top:5px}
 main{max-width:650px;margin:auto;padding:18px}
 h2{font-size:19px;margin:8px 0 16px}
+h3{font-size:16px}
 .card{background:white;border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:0 4px 16px #1e3c6e08}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:#eff5ff;padding:15px;border-radius:13px}
@@ -43,6 +44,7 @@ button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);colo
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
+.total-box{background:#eff5ff;padding:14px;border-radius:12px;margin-top:15px;line-height:1.9}
 @media(max-width:360px){.grid{grid-template-columns:1fr}}
 @media print{
  header,.nav,.no-print,footer{display:none!important}
@@ -62,13 +64,17 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 </header>
 
 <main>
+
 <section id="home" class="page active">
 <h2>Dashboard</h2>
+
 <div class="grid">
 <div class="stat"><small>Monthly Conveyance</small><strong id="total">৳0</strong></div>
+<div class="stat"><small>Grand Total</small><strong id="grand">৳0</strong></div>
 <div class="stat"><small>Total Working Days</small><strong id="working">0</strong></div>
 <div class="stat"><small>In-house Days</small><strong id="inside">0</strong></div>
 <div class="stat"><small>Outside Days</small><strong id="outside">0</strong></div>
+<div class="stat"><small>Total OT Amount</small><strong id="otDashboard">৳0</strong></div>
 </div>
 
 <div class="card" style="margin-top:16px">
@@ -110,10 +116,47 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 <div id="autoNote" class="muted hidden">Factory rate automatically applied.</div>
 <div id="zeroNote" class="muted hidden">In-house duty: Conveyance automatically ৳0.</div>
 
+<div class="card" style="background:#f8faff;margin-top:18px">
+<h3>Overtime Details</h3>
+
+<label>OT Hours</label>
+<input type="number" id="otHours" min="0" step="0.5" placeholder="Example: 2" oninput="updateOTPreview()">
+
+<div class="muted" style="margin-top:9px">
+OT Rate: <b id="currentRate">৳0/hour</b><br>
+OT Amount: <b id="otAmountPreview">৳0</b>
+</div>
+
+<label>Night OT End Time</label>
+<select id="nightEnd" onchange="updateDailyPreview()">
+<option value="">No Night OT</option>
+<option value="20:00">8:00 PM পর্যন্ত — ৳30</option>
+<option value="23:00">11:00 PM পর্যন্ত — মোট ৳130</option>
+</select>
+
+<div class="muted" style="margin-top:8px">
+6 PM–8 PM = ৳30<br>
+6 PM–11 PM = ৳130 (৳30 + ৳100)
+</div>
+
+<div class="total-box">
+<div>Night Bill: <b id="nightPreview">৳0</b></div>
+<div>Daily Grand Total: <b id="dailyPreview">৳0</b></div>
+</div>
+</div>
+
 <label>Remarks (Optional)</label>
 <textarea id="remarks" rows="2" placeholder="Write details..."></textarea>
 
 <button class="full" onclick="saveEntry()" id="saveBtn">Save Entry</button>
+</div>
+
+<div class="card">
+<h2>OT Settings</h2>
+<label>OT Rate (৳ per hour)</label>
+<input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
+<button class="full" onclick="saveOTRate()">Save OT Rate</button>
+<div class="muted" style="margin-top:8px">Example: Rate ৳50/hour এবং OT 2 hours হলে OT Amount ৳100।</div>
 </div>
 </section>
 
@@ -135,6 +178,7 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 <button class="full no-print" onclick="window.print()">Download / Save PDF</button>
 </div>
 </section>
+
 </main>
 
 <footer>My Conveyance · Made by Md Farhad Mia</footer>
@@ -161,6 +205,7 @@ const rates={
 };
 
 let entries=JSON.parse(localStorage.getItem('myConveyanceData')||'[]');
+let settings=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{"otRate":0}');
 let editId=null;
 
 function today(){
@@ -171,10 +216,52 @@ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.
 document.getElementById('date').value=today();
 document.getElementById('monthPicker').value=today().slice(0,7);
 document.getElementById('reportMonth').value=today().slice(0,7);
+document.getElementById('otRateSetting').value=settings.otRate||'';
+
+function money(n){
+return '৳'+Number(n||0).toLocaleString('en-IN');
+}
 
 function saveData(){
 localStorage.setItem('myConveyanceData',JSON.stringify(entries));
 }
+
+function saveOTRate(){
+const rate=Number(document.getElementById('otRateSetting').value||0);
+if(rate<0||!Number.isFinite(rate)){
+alert('Invalid OT rate');
+return;
+}
+settings.otRate=rate;
+localStorage.setItem('myConveyanceSettings',JSON.stringify(settings));
+updateOTPreview();
+alert('OT Rate saved successfully!');
+}
+
+function nightBillFor(end){
+if(end==='20:00')return 30;
+if(end==='23:00')return 130;
+return 0;
+}
+
+function updateOTPreview(){
+const hours=Number(document.getElementById('otHours').value||0);
+const rate=Number(settings.otRate||0);
+document.getElementById('currentRate').textContent=money(rate)+'/hour';
+document.getElementById('otAmountPreview').textContent=money(hours*rate);
+updateDailyPreview();
+}
+
+function updateDailyPreview(){
+const amount=Number(document.getElementById('amount').value||0);
+const hours=Number(document.getElementById('otHours').value||0);
+const ot=hours*Number(settings.otRate||0);
+const night=nightBillFor(document.getElementById('nightEnd').value);
+document.getElementById('nightPreview').textContent=money(night);
+document.getElementById('dailyPreview').textContent=money(amount+ot+night);
+}
+
+document.getElementById('amount').addEventListener('input',updateDailyPreview);
 
 function checkStatus(){
 const status=document.getElementById('status').value;
@@ -186,6 +273,7 @@ document.getElementById('zeroNote').classList.toggle('hidden',!inside);
 document.getElementById('autoNote').classList.toggle('hidden',!factory);
 
 const amount=document.getElementById('amount');
+
 if(inside){
 amount.value=0;
 amount.disabled=true;
@@ -196,6 +284,7 @@ factoryChanged();
 amount.disabled=false;
 amount.value='';
 }
+updateDailyPreview();
 }
 
 function factoryChanged(){
@@ -206,6 +295,7 @@ amount.value=rates[name];
 }else{
 amount.value='';
 }
+updateDailyPreview();
 }
 
 function saveEntry(){
@@ -215,9 +305,24 @@ const factory=status==='Factory'?document.getElementById('factory').value:'';
 const amount=status==='In-house'?0:Number(document.getElementById('amount').value||0);
 const remarks=document.getElementById('remarks').value.trim();
 
-if(!date){alert('Please select a date');return;}
-if(status==='Factory'&&!factory){alert('Please select a factory');return;}
-if(amount<0||!Number.isFinite(amount)){alert('Invalid amount');return;}
+const otHours=Number(document.getElementById('otHours').value||0);
+const otRate=Number(settings.otRate||0);
+const otAmount=otHours*otRate;
+const nightEnd=document.getElementById('nightEnd').value;
+const nightBill=nightBillFor(nightEnd);
+
+if(!date){
+alert('Please select a date');
+return;
+}
+if(status==='Factory'&&!factory){
+alert('Please select a factory');
+return;
+}
+if(amount<0||!Number.isFinite(amount)||otHours<0||!Number.isFinite(otHours)){
+alert('Invalid amount or OT hours');
+return;
+}
 
 const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
 if(existing!==-1){
@@ -225,9 +330,16 @@ if(!confirm('An entry already exists for this date. Replace it?'))return;
 entries.splice(existing,1);
 }
 
-if(editId!==null)entries=entries.filter(e=>e.id!==editId);
+if(editId!==null){
+entries=entries.filter(e=>e.id!==editId);
+}
 
-entries.push({id:editId||Date.now(),date,status,factory,amount,remarks});
+entries.push({
+id:editId||Date.now(),
+date,status,factory,amount,remarks,
+otHours,otRate,otAmount,nightEnd,nightBill
+});
+
 entries.sort((a,b)=>b.date.localeCompare(a.date));
 saveData();
 editId=null;
@@ -242,22 +354,31 @@ document.getElementById('status').value='Office';
 document.getElementById('factory').value='';
 document.getElementById('amount').value='';
 document.getElementById('remarks').value='';
+document.getElementById('otHours').value='';
+document.getElementById('nightEnd').value='';
 document.getElementById('saveBtn').textContent='Save Entry';
 checkStatus();
+updateOTPreview();
 }
 
 function editEntry(id){
 const e=entries.find(x=>x.id===id);
 if(!e)return;
+
 editId=id;
 showPage('home',document.querySelector('.nav button'));
+
 document.getElementById('date').value=e.date;
 document.getElementById('status').value=e.status;
 document.getElementById('factory').value=e.factory||'';
 document.getElementById('amount').value=e.amount;
 document.getElementById('remarks').value=e.remarks||'';
+document.getElementById('otHours').value=e.otHours||'';
+document.getElementById('nightEnd').value=e.nightEnd||'';
+
 checkStatus();
 document.getElementById('amount').value=e.amount;
+updateOTPreview();
 document.getElementById('saveBtn').textContent='Update Entry';
 window.scrollTo(0,0);
 }
@@ -274,15 +395,20 @@ return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeComp
 }
 
 function summary(data){
+const total=data.reduce((s,e)=>s+Number(e.amount||0),0);
+const otTotal=data.reduce((s,e)=>s+Number(e.otAmount||0),0);
+const nightTotal=data.reduce((s,e)=>s+Number(e.nightBill||0),0);
+
 return{
-total:data.reduce((s,e)=>s+Number(e.amount||0),0),
+total,
+otTotal,
+nightTotal,
+grandTotal:total+otTotal+nightTotal,
 working:data.filter(e=>e.status!=='In-house').length,
 inside:data.filter(e=>e.status==='In-house').length,
 outside:data.filter(e=>e.status==='Outside').length
 };
 }
-
-function money(n){return '৳'+Number(n).toLocaleString('en-IN');}
 
 function showPage(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -293,15 +419,21 @@ render();
 }
 
 function escapeHTML(str){
-return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+return String(str||'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 }
 
 function render(){
 const s=summary(monthData(today().slice(0,7)));
+
 document.getElementById('total').textContent=money(s.total);
+document.getElementById('grand').textContent=money(s.grandTotal);
 document.getElementById('working').textContent=s.working;
 document.getElementById('inside').textContent=s.inside;
 document.getElementById('outside').textContent=s.outside;
+document.getElementById('otDashboard').textContent=money(s.otTotal);
+
 renderMonth();
 renderReport();
 }
@@ -309,21 +441,32 @@ renderReport();
 function renderMonth(){
 const data=monthData(document.getElementById('monthPicker').value);
 const target=document.getElementById('monthRecords');
+
 target.innerHTML=data.length?'':'<div class="empty">No records for this month</div>';
 
 data.forEach(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const dailyTotal=Number(e.amount||0)+ot+night;
+
 target.innerHTML+=`
 <div class="record">
 <div class="record-top">
-<div><b>${e.date}</b>
+<div>
+<b>${escapeHTML(e.date)}</b>
 <div class="muted">${escapeHTML(e.factory||e.remarks||'No remarks')}</div>
 </div>
 <span class="tag">${escapeHTML(e.status)}</span>
 </div>
-<p class="amount">${money(e.amount)}</p>
+
+<p>Conveyance: <b>${money(e.amount)}</b></p>
+<p>OT: ${Number(e.otHours||0)} hrs × ${money(e.otRate||0)} = <b>${money(ot)}</b></p>
+<p>Night Bill: <b>${money(night)}</b></p>
+<p class="amount">Daily Grand Total: ${money(dailyTotal)}</p>
+
 <div class="actions no-print">
-<button class="secondary" onclick="editEntry(${e.id})">Edit</button>
-<button class="danger" onclick="deleteEntry(${e.id})">Delete</button>
+<button class="secondary" onclick="editEntry(${Number(e.id)})">Edit</button>
+<button class="danger" onclick="deleteEntry(${Number(e.id)})">Delete</button>
 </div>
 </div>`;
 });
@@ -334,34 +477,73 @@ const month=document.getElementById('reportMonth').value;
 const data=monthData(month);
 const s=summary(data);
 
-const rows=data.map(e=>`
+const rows=data.map(e=>{
+const ot=Number(e.otAmount||0);
+const night=Number(e.nightBill||0);
+const total=Number(e.amount||0)+ot+night;
+
+return `
 <tr>
-<td>${e.date}</td>
+<td>${escapeHTML(e.date)}</td>
 <td>${escapeHTML(e.status)}</td>
 <td>${escapeHTML(e.factory||'-')}</td>
 <td>${money(e.amount)}</td>
+<td>${Number(e.otHours||0)}</td>
+<td>${money(ot)}</td>
+<td>${escapeHTML(e.nightEnd||'-')}</td>
+<td>${money(night)}</td>
+<td>${money(total)}</td>
 <td>${escapeHTML(e.remarks||'-')}</td>
-</tr>`).join('');
+</tr>`;
+}).join('');
 
 document.getElementById('reportContent').innerHTML=`
 <h3>My Conveyance — Monthly Report</h3>
 <p>Month: ${escapeHTML(month)}</p>
-<p>Total Conveyance: <b>${money(s.total)}</b></p>
+
+<div class="total-box">
+<div>Total Conveyance: <b>${money(s.total)}</b></div>
+<div>Total OT Amount: <b>${money(s.otTotal)}</b></div>
+<div>Total Night Bill: <b>${money(s.nightTotal)}</b></div>
+<hr>
+<div style="font-size:18px">Grand Total: <b>${money(s.grandTotal)}</b></div>
+</div>
+
 <p>Working Days: <b>${s.working}</b></p>
 <p>In-house Days: <b>${s.inside}</b></p>
 <p>Outside Days: <b>${s.outside}</b></p>
+
 <hr>
+
 <div style="overflow-x:auto">
 <table>
-<thead><tr><th>Date</th><th>Status</th><th>Factory</th><th>Amount</th><th>Remarks</th></tr></thead>
-<tbody>${rows||'<tr><td colspan="5">No records</td></tr>'}</tbody>
+<thead>
+<tr>
+<th>Date</th>
+<th>Status</th>
+<th>Factory</th>
+<th>Conveyance</th>
+<th>OT Hours</th>
+<th>OT Amount</th>
+<th>Night End</th>
+<th>Night Bill</th>
+<th>Daily Total</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>${rows||'<tr><td colspan="10">No records</td></tr>'}</tbody>
 </table>
 </div>
-<p><b>Total: ${money(s.total)}</b></p>`;
+
+<div class="total-box">
+<b>Monthly Grand Total: ${money(s.grandTotal)}</b>
+</div>`;
 }
 
 render();
 checkStatus();
+updateOTPreview();
 </script>
+
 </body>
 </html>
