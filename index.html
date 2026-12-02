@@ -14,7 +14,14 @@ header{background:white;padding:14px 18px;border-bottom:1px solid var(--border);
 .sub{font-size:12px;color:var(--muted);margin-top:5px}
 .profile-wrap{position:relative}
 .profile-btn{display:flex;align-items:center;gap:8px;background:#eff5ff;color:var(--text);padding:6px 12px 6px 6px;border-radius:30px;max-width:180px}
-.avatar{width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-photo-editor{display:flex;align-items:center;gap:14px;padding:14px;margin:0 0 16px;border:1px solid rgba(148,163,184,.22);border-radius:16px;background:linear-gradient(135deg,rgba(239,246,255,.85),rgba(255,255,255,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.profile-photo-preview{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(145deg,#2563eb,#7c3aed);color:#fff;font-size:27px;font-weight:800;border:3px solid #fff;box-shadow:0 5px 16px rgba(37,99,235,.2)}
+.profile-photo-preview img{width:100%;height:100%;object-fit:cover}
+.profile-photo-actions{display:flex;flex:1;flex-wrap:wrap;gap:8px;min-width:0}
+.profile-photo-actions button{font-size:12px;padding:9px 12px}
+.profile-photo-hint{width:100%;font-size:11px;color:var(--muted);margin-top:1px}
 .pname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .profile-menu{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px #1e3c6e1f;min-width:170px;overflow:hidden}
 .profile-menu .menu-name{padding:12px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
@@ -411,6 +418,15 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 </button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
 <button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('profile',true)">Edit Profile</button>
+<div class="profile-photo-editor">
+<div class="profile-photo-preview" id="profilePhotoPreview">F</div>
+<div class="profile-photo-actions">
+<button type="button" class="secondary" onclick="document.getElementById('profilePhotoInput').click()">Upload / Change Photo</button>
+<button type="button" class="cancel" onclick="removeProfilePhoto()">Remove</button>
+<input type="file" id="profilePhotoInput" class="hidden" accept="image/*" onchange="handleProfilePhoto(this)">
+<div class="profile-photo-hint">JPG, PNG বা WebP · ছবিটি ফোনেই সংরক্ষিত থাকবে</div>
+</div>
+</div>
 <label>Your Name</label>
 <input type="text" id="nameSetting" placeholder="Enter your real name" maxlength="40">
 <label>Employee ID <span class="opt">(User ID)</span></label>
@@ -987,7 +1003,7 @@ version:2,
 employeeId,
 exportedAt:new Date().toISOString(),
 entries,
-settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0},
+settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0,profilePhoto:settings.profilePhoto||''},
 customFactories,
 rateOverrides
 };
@@ -1021,14 +1037,15 @@ return;
 const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
 if(okEntries.length!==obj.entries.length)throw new Error('bad');
 
-const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,customFactories,rateOverrides]);
+const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,settings.profilePhoto||'',customFactories,rateOverrides]);
 const st=obj.settings||{};
 const nextName=st.name||settings.name;
 const nextEmp=settings.empId||'';
 const nextOt=Number(st.otRate||0);
+const nextProfilePhoto=typeof st.profilePhoto==='string'?st.profilePhoto:(settings.profilePhoto||'');
 const nextCustom=obj.customFactories&&typeof obj.customFactories==='object'?obj.customFactories:{};
 const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOverrides:{};
-const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextCustom,nextOver]);
+const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextProfilePhoto,nextCustom,nextOver]);
 
 if(before===after){toast('Nothing changed');input.value='';return;}
 if(!confirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?')){input.value='';return;}
@@ -1038,6 +1055,7 @@ entries.sort((a,b)=>b.date.localeCompare(a.date));
 settings.name=nextName;
 settings.empId=nextEmp;
 settings.otRate=nextOt;
+settings.profilePhoto=nextProfilePhoto;
 customFactories=nextCustom;
 rateOverrides=nextOver;
 saveData();
@@ -1062,11 +1080,55 @@ reader.readAsText(file);
 }
 
 /* ---------- Profile ---------- */
+let pendingProfilePhoto=settings.profilePhoto||'';
+
+function photoMarkup(photo,fallback){
+return photo?`<img src="${photo}" alt="Profile photo">`:fallback;
+}
+
 function renderProfile(){
 const name=settings.name||DEFAULT_NAME;
+const initial=name.trim().charAt(0).toUpperCase()||'U';
 document.getElementById('profileName').textContent=name;
 document.getElementById('menuName').textContent=name;
-document.getElementById('avatar').textContent=name.trim().charAt(0).toUpperCase()||'U';
+document.getElementById('avatar').innerHTML=photoMarkup(settings.profilePhoto||'',initial);
+const preview=document.getElementById('profilePhotoPreview');
+if(preview)preview.innerHTML=photoMarkup(pendingProfilePhoto||settings.profilePhoto||'',initial);
+}
+
+function handleProfilePhoto(input){
+const file=input.files&&input.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')){toast('একটি image file নির্বাচন করুন','err');input.value='';return;}
+if(file.size>12*1024*1024){toast('ছবির সাইজ ১২ MB-এর কম রাখুন','err');input.value='';return;}
+const reader=new FileReader();
+reader.onload=()=>{
+const img=new Image();
+img.onload=()=>{
+const size=320,canvas=document.createElement('canvas');
+canvas.width=size;canvas.height=size;
+const ctx=canvas.getContext('2d');
+const side=Math.min(img.width,img.height);
+const sx=(img.width-side)/2,sy=(img.height-side)/2;
+ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
+pendingProfilePhoto=canvas.toDataURL('image/jpeg',0.8);
+const preview=document.getElementById('profilePhotoPreview');
+preview.innerHTML=photoMarkup(pendingProfilePhoto,(settings.name||DEFAULT_NAME).trim().charAt(0).toUpperCase());
+toast('Photo selected — Save Profile চাপুন','ok');
+input.value='';
+};
+img.onerror=()=>{toast('ছবিটি খোলা যাচ্ছে না','err');input.value='';};
+img.src=reader.result;
+};
+reader.onerror=()=>{toast('ছবি পড়া যায়নি','err');input.value='';};
+reader.readAsDataURL(file);
+}
+
+function removeProfilePhoto(){
+pendingProfilePhoto='';
+const initial=(settings.name||DEFAULT_NAME).trim().charAt(0).toUpperCase()||'U';
+document.getElementById('profilePhotoPreview').textContent=initial;
+toast('Photo removed — Save Profile চাপুন');
 }
 
 function toggleProfileMenu(ev){
@@ -1134,13 +1196,14 @@ const empId=idEl.value.trim();
 if(!name)setErr(nameEl,MSG_FILL);
 if(pinOn()&&!empId)setErr(idEl,MSG_FILL);
 if(card.querySelector('.invalid'))return;
-if(name===(settings.name||'')&&empId===(settings.empId||'')){
+if(name===(settings.name||'')&&empId===(settings.empId||'')&&(pendingProfilePhoto||'')===(settings.profilePhoto||'')){
 setSettingsEdit('profile',false);
 toast('Nothing changed');
 return;
 }
 settings.name=name;
 settings.empId=empId;
+settings.profilePhoto=pendingProfilePhoto||'';
 saveSettings();
 renderProfile();
 renderLock();
@@ -1151,7 +1214,9 @@ toast('Saved','ok');
 
 function cancelProfile(){
 clearErrs(document.getElementById('acc-profile'));
+pendingProfilePhoto=settings.profilePhoto||'';
 fillSettingsForm();
+renderProfile();
 setSettingsEdit('profile',false);
 toast('Nothing changed');
 }
@@ -1809,6 +1874,7 @@ target.innerHTML=`
 }
 
 buildQuestionSelects();
+pendingProfilePhoto=settings.profilePhoto||'';
 fillSettingsForm();
 setSettingsEdit('profile',false);
 setSettingsEdit('factory',false);
