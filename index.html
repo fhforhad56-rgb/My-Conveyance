@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +9,18 @@
 :root{--blue:#2563eb;--bg:#f5f8ff;--text:#17233b;--muted:#718096;--border:#e6ebf3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:white;padding:20px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+header{background:white;padding:14px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand{font-size:22px;font-weight:800;color:var(--blue)}
 .sub{font-size:12px;color:var(--muted);margin-top:5px}
+.profile-wrap{position:relative}
+.profile-btn{display:flex;align-items:center;gap:8px;background:#eff5ff;color:var(--text);padding:6px 12px 6px 6px;border-radius:30px;max-width:180px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.pname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-menu{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px #1e3c6e1f;min-width:170px;overflow:hidden}
+.profile-menu .menu-name{padding:12px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.profile-menu .menu-name b{display:block;color:var(--text);font-size:14px;margin-top:3px}
+.profile-menu button{display:block;width:100%;text-align:left;background:white;color:var(--text);border-radius:0;padding:13px 14px;font-size:14px}
+.profile-menu button:active{background:#eff5ff}
 main{max-width:650px;margin:auto;padding:18px}
 h2{font-size:19px;margin:8px 0 16px}
 h3{font-size:16px}
@@ -40,12 +48,65 @@ button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);colo
 .actions button{padding:8px 12px}
 .muted{color:var(--muted);font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:25px}
+.acc{padding:0;overflow:hidden}
+.acc-head{display:flex;justify-content:space-between;align-items:center;width:100%;background:white;color:var(--text);padding:16px 17px;border-radius:0;font-size:15px;text-align:left}
+.acc-head b{font-size:15px}
+.acc-head small{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--muted)}
+.chev{color:var(--muted);font-size:16px;transition:transform .2s}
+.acc-body{display:none;padding:0 17px 17px;border-top:1px solid var(--border)}
+.acc.open .acc-body{display:block}
+.acc.open .chev{transform:rotate(180deg)}
+.acc-line{border:0;border-top:1px solid var(--border);margin:24px 0 8px}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 .total-box{background:#eff5ff;padding:14px;border-radius:12px;margin-top:15px;line-height:1.9}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.rpt{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #1e3c6e0f;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rpt-head{background:#0f1f3d;color:white;padding:22px 20px 18px;border-bottom:3px solid #b8923a;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rpt-brand{font-size:12px;color:#c9d4ea}
+.rpt-title{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;margin-top:4px}
+.rpt-period{text-align:right}
+.rpt-period small{color:#d8c28c;font-size:11px}
+.rpt-period b{display:block;font-size:16px;margin-top:3px}
+.rpt-body{padding:20px}
+.rpt-info{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.rpt-info small{display:block;color:var(--muted);font-size:11px}
+.rpt-info b{display:block;margin-top:3px;font-size:14px;word-break:break-word}
+.rpt-sum{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+.ledger .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #d5dcea;font-size:13px}
+.ledger .row span small{color:var(--muted);font-size:11px;margin-left:4px}
+.ledger .row b{font-variant-numeric:tabular-nums}
+.grandbox{background:#0f1f3d;color:white;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;border-left:4px solid #b8923a}
+.grandbox small{color:#d8c28c;font-size:12px}
+.grandbox strong{font-family:Georgia,'Times New Roman',serif;font-size:28px;margin-top:6px;font-variant-numeric:tabular-nums}
+.rpt-days{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.rpt-days div{padding:12px 4px;text-align:center;border-right:1px solid var(--border)}
+.rpt-days div:last-child{border-right:0}
+.rpt-days b{display:block;font-size:20px}
+.rpt-days small{color:var(--muted);font-size:11px}
+.rpt-h{font-family:Georgia,'Times New Roman',serif;font-size:15px;margin:24px 0 10px;color:#0f1f3d}
+.tbl-wrap{overflow-x:auto}
+.rpt table{font-size:12px;min-width:640px}
+.rpt thead th{background:#eef2fa;color:#0f1f3d;font-weight:700;border-bottom:2px solid #0f1f3d;white-space:nowrap}
+.rpt th.num,.rpt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpt tbody tr:nth-child(even){background:#f8faff}
+.rpt tbody tr{break-inside:avoid}
+.rpt tfoot td{font-weight:800;background:#eef2fa;border-top:2px solid #0f1f3d;border-bottom:0}
+.rpt .d small{display:block;color:var(--muted);font-size:10px}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.st-blue{background:#e3edff;color:#1d4ed8}
+.st-teal{background:#dcf5ee;color:#0f766e}
+.st-gray{background:#eceff4;color:#475569}
+.st-amber{background:#fff3d6;color:#a16207}
+.st-red{background:#ffe4e4;color:#b91c1c}
+.rpt .fac{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.rpt-sign{display:flex;justify-content:space-between;gap:30px;margin-top:48px}
+.rpt-sign div{flex:1;border-top:1px solid #8a96ad;padding-top:7px;text-align:center;font-size:11px;color:var(--muted)}
+.rpt-foot{text-align:center;color:var(--muted);font-size:10px;margin-top:22px}
+@media(max-width:480px){.rpt-sum{grid-template-columns:1fr}.grandbox{order:-1}.rpt-title{font-size:20px}.rpt-period{text-align:left}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.pname{display:none}.profile-btn{padding:6px}}
+@page{size:A4;margin:12mm}
 @media print{
  header,.nav,.no-print,footer{display:none!important}
  body{background:white;padding:0}
@@ -53,18 +114,40 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
  .page{display:none!important}
  #report.page{display:block!important}
  .card{box-shadow:none}
+ .rpt{border:0;border-radius:0;box-shadow:none}
+ .rpt-body{padding:14px 2px}
+ .rpt-sum{grid-template-columns:1.25fr 1fr}
+ .grandbox{order:0}
+ .tbl-wrap{overflow:visible}
+ .rpt table{min-width:0;font-size:10px}
+ .rpt th,.rpt td{padding:7px 4px}
+ .rpt-title{font-size:22px}
 }
 </style>
 </head>
 <body>
 
 <header>
+<div>
 <div class="brand">My Conveyance</div>
 <div class="sub">Professional Conveyance Manager</div>
+</div>
+
+<div class="profile-wrap">
+<button class="profile-btn" id="profileBtn" onclick="toggleProfileMenu(event)">
+<span class="avatar" id="avatar">F</span>
+<span class="pname" id="profileName">Md Farhad Mia</span>
+</button>
+<div class="profile-menu hidden" id="profileMenu">
+<div class="menu-name">Signed in as<b id="menuName">Md Farhad Mia</b></div>
+<button onclick="openSettings()">⚙ Settings</button>
+</div>
+</div>
 </header>
 
 <main>
 
+<!-- HOME: Dashboard only -->
 <section id="home" class="page active">
 <h2>Dashboard</h2>
 
@@ -73,40 +156,43 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 <div class="stat"><small>Grand Total</small><strong id="grand">৳0</strong></div>
 <div class="stat"><small>Total Working Days</small><strong id="working">0</strong></div>
 <div class="stat"><small>In-house Days</small><strong id="inside">0</strong></div>
-<div class="stat"><small>Outside Days</small><strong id="outside">0</strong></div>
-<div class="stat"><small>Total OT Amount</small><strong id="otDashboard">৳0</strong></div>
+<div class="stat"><small>Leave Days</small><strong id="leave">0</strong></div>
+<div class="stat"><small>Absent Days</small><strong id="absent">0</strong></div>
+<div class="stat" style="grid-column:1/-1"><small>Total OT Amount</small><strong id="otDashboard">৳0</strong></div>
 </div>
+</section>
 
-<div class="card" style="margin-top:16px">
+<!-- ENTRY: Daily Entry -->
+<section id="entry" class="page">
 <h2>Daily Entry</h2>
 
+<div class="card">
 <label>Date</label>
 <input type="date" id="date">
 
 <label>Duty Status</label>
 <select id="status" onchange="checkStatus()">
-<option>Office</option>
+<option>Dhaka Center</option>
 <option>Factory</option>
-<option>Outside</option>
+<option>Personal Leave</option>
 <option>In-house</option>
-<option>Other</option>
+<option>Absent</option>
 </select>
 
 <div id="factoryBox" class="hidden">
 <label>Select Factory</label>
 <select id="factory" onchange="factoryChanged()">
 <option value="">Select Factory</option>
-<option value="Dhaka Center">Dhaka Center — ৳0</option>
-<option value="TPO Garments Ltd">TPO Garments Ltd — ৳140</option>
-<option value="Shanon Sweaters Ltd">Shanon Sweaters Ltd — ৳160</option>
-<option value="Texstream Fashion Ltd">Texstream Fashion Ltd — ৳180</option>
-<option value="LZ Textiles Ltd">LZ Textiles Ltd — ৳200</option>
-<option value="Hejaz Sweaters Ltd">Hejaz Sweaters Ltd — ৳140</option>
-<option value="Next Composite Ltd">Next Composite Ltd — ৳160</option>
-<option value="SM Knitwear Ltd">SM Knitwear Ltd — ৳240</option>
-<option value="RNG">RNG — ৳260</option>
-<option value="Uttara Knitwear Ltd">Uttara Knitwear Ltd — ৳160</option>
-<option value="Sayem Fashion Ltd">Sayem Fashion Ltd — ৳140</option>
+<option value="TPO Garments Ltd">TPO Garments Ltd</option>
+<option value="Shanon Sweaters Ltd">Shanon Sweaters Ltd</option>
+<option value="Texstream Fashion Ltd">Texstream Fashion Ltd</option>
+<option value="LZ Textiles Ltd">LZ Textiles Ltd</option>
+<option value="Hejaz Sweaters Ltd">Hejaz Sweaters Ltd</option>
+<option value="Next Composite Ltd">Next Composite Ltd</option>
+<option value="SM Knitwear Ltd">SM Knitwear Ltd</option>
+<option value="RNG">RNG</option>
+<option value="Uttara Knitwear Ltd">Uttara Knitwear Ltd</option>
+<option value="Sayem Fashion Ltd">Sayem Fashion Ltd</option>
 </select>
 </div>
 
@@ -114,7 +200,7 @@ th,td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:left}
 <input type="number" id="amount" min="0" placeholder="Enter amount">
 
 <div id="autoNote" class="muted hidden">Factory rate automatically applied.</div>
-<div id="zeroNote" class="muted hidden">In-house duty: Conveyance automatically ৳0.</div>
+<div id="zeroNote" class="muted hidden"></div>
 
 <div class="card" style="background:#f8faff;margin-top:18px">
 <h3>Overtime Details</h3>
@@ -150,14 +236,6 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 
 <button class="full" onclick="saveEntry()" id="saveBtn">Save Entry</button>
 </div>
-
-<div class="card">
-<h2>OT Settings</h2>
-<label>OT Rate (৳ per hour)</label>
-<input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
-<button class="full" onclick="saveOTRate()">Save OT Rate</button>
-<div class="muted" style="margin-top:8px">Example: Rate ৳50/hour এবং OT 2 hours হলে OT Amount ৳100।</div>
-</div>
 </section>
 
 <section id="month" class="page">
@@ -170,28 +248,83 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 </section>
 
 <section id="report" class="page">
-<h2>Monthly Report</h2>
-<div class="card">
-<label>Report Month</label>
+<h2 class="no-print">Monthly Report</h2>
+<div class="card no-print">
+<label style="margin-top:0">Report Month</label>
 <input type="month" id="reportMonth" onchange="renderReport()">
+<button class="full" onclick="window.print()">Download / Save PDF</button>
+</div>
 <div id="reportContent"></div>
-<button class="full no-print" onclick="window.print()">Download / Save PDF</button>
+</section>
+
+<!-- SETTINGS: opened from Profile menu -->
+<section id="settings" class="page">
+<h2>Settings</h2>
+
+<div class="card acc" id="acc-profile">
+<button class="acc-head" onclick="toggleAcc('profile')">
+<span><b>Profile</b><small>Name, Employee ID</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body">
+<label>Your Name</label>
+<input type="text" id="nameSetting" placeholder="Enter your real name" maxlength="40">
+<label>Employee ID</label>
+<input type="text" id="empIdSetting" placeholder="Enter your employee ID" maxlength="30">
+<button class="full" onclick="saveName()">Save Profile</button>
+</div>
+</div>
+
+<div class="card acc" id="acc-factory">
+<button class="acc-head" onclick="toggleAcc('factory')">
+<span><b>Factory</b><small>Add new factory, edit conveyance</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body">
+<h3>Add New Factory</h3>
+<label>Factory Name</label>
+<input type="text" id="newFactoryName" placeholder="Example: Mm Knit" maxlength="40">
+<label>Conveyance (৳)</label>
+<input type="number" id="newFactoryRate" min="0" placeholder="Example: 200">
+<button class="full" onclick="addFactory()">Save Factory</button>
+<div id="customFactoryList"></div>
+
+<hr class="acc-line">
+
+<h3>Edit Factory Conveyance</h3>
+<label>Select Factory</label>
+<select id="editFactorySelect" onchange="loadEditRate()"></select>
+<label>New Conveyance (৳)</label>
+<input type="number" id="editFactoryRate" min="0" placeholder="Example: 300">
+<button class="full" onclick="saveFactoryRate()">Save Conveyance</button>
+<div class="muted" style="margin-top:8px">নতুন রেট শুধু নতুন এন্ট্রিতে লাগবে। আগের সেভ করা এন্ট্রি বদলাবে না।</div>
+</div>
+</div>
+
+<div class="card acc" id="acc-ot">
+<button class="acc-head" onclick="toggleAcc('ot')">
+<span><b>OT Settings</b><small>OT rate per hour</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body">
+<label>OT Rate (৳ per hour)</label>
+<input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
+<button class="full" onclick="saveOTRate()">Save OT Rate</button>
+<div class="muted" style="margin-top:8px">Example: Rate ৳50/hour এবং OT 2 hours হলে OT Amount ৳100।</div>
+</div>
 </div>
 </section>
 
 </main>
 
-<footer>My Conveyance · Made by Md Farhad Mia</footer>
+<footer>My Conveyance · Designed &amp; Developed by FH Farhad</footer>
 
 <nav class="nav">
-<button class="active" onclick="showPage('home',this)">⌂<span>Home</span></button>
-<button onclick="showPage('month',this)">▤<span>Month</span></button>
-<button onclick="showPage('report',this)">▧<span>Report</span></button>
+<button data-page="home" class="active" onclick="showPage('home')">⌂<span>Home</span></button>
+<button data-page="entry" onclick="showPage('entry')">✎<span>Entry</span></button>
+<button data-page="month" onclick="showPage('month')">▤<span>Month</span></button>
+<button data-page="report" onclick="showPage('report')">▧<span>Report</span></button>
 </nav>
 
 <script>
 const rates={
-"Dhaka Center":0,
 "TPO Garments Ltd":140,
 "Shanon Sweaters Ltd":160,
 "Texstream Fashion Ltd":180,
@@ -204,8 +337,30 @@ const rates={
 "Sayem Fashion Ltd":140
 };
 
+const DEFAULT_NAME='Md Farhad Mia';
+
 let entries=JSON.parse(localStorage.getItem('myConveyanceData')||'[]');
 let settings=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{"otRate":0}');
+if(!settings.name)settings.name=DEFAULT_NAME;
+
+function isZeroStatus(st){
+return st==='Personal Leave'||st==='Absent';
+}
+
+// Old entries migration (Office -> Dhaka Center, Outside -> Personal Leave, Other -> Absent)
+(function(){
+let changed=false;
+entries.forEach(e=>{
+if(e.status==='Office'){e.status='Dhaka Center';changed=true;}
+else if(e.status==='Factory'&&e.factory==='Dhaka Center'){e.status='Dhaka Center';e.factory='';changed=true;}
+else if(e.status==='Outside'){e.status='Personal Leave';changed=true;}
+else if(e.status==='Other'){e.status='Absent';changed=true;}
+if(isZeroStatus(e.status)&&(e.amount||e.otHours||e.otAmount||e.nightBill||e.nightEnd)){
+e.amount=0;e.otHours=0;e.otAmount=0;e.nightEnd='';e.nightBill=0;changed=true;
+}
+});
+if(changed)localStorage.setItem('myConveyanceData',JSON.stringify(entries));
+})();
 let editId=null;
 
 function today(){
@@ -217,6 +372,8 @@ document.getElementById('date').value=today();
 document.getElementById('monthPicker').value=today().slice(0,7);
 document.getElementById('reportMonth').value=today().slice(0,7);
 document.getElementById('otRateSetting').value=settings.otRate||'';
+document.getElementById('nameSetting').value=settings.name;
+document.getElementById('empIdSetting').value=settings.empId||'';
 
 function money(n){
 return '৳'+Number(n||0).toLocaleString('en-IN');
@@ -226,6 +383,61 @@ function saveData(){
 localStorage.setItem('myConveyanceData',JSON.stringify(entries));
 }
 
+function saveSettings(){
+localStorage.setItem('myConveyanceSettings',JSON.stringify(settings));
+}
+
+/* ---------- Profile ---------- */
+function renderProfile(){
+const name=settings.name||DEFAULT_NAME;
+document.getElementById('profileName').textContent=name;
+document.getElementById('menuName').textContent=name;
+document.getElementById('avatar').textContent=name.trim().charAt(0).toUpperCase()||'U';
+}
+
+function toggleProfileMenu(ev){
+ev.stopPropagation();
+document.getElementById('profileMenu').classList.toggle('hidden');
+}
+
+function closeProfileMenu(){
+document.getElementById('profileMenu').classList.add('hidden');
+}
+
+document.addEventListener('click',e=>{
+if(!e.target.closest('.profile-wrap'))closeProfileMenu();
+});
+
+function openSettings(){
+closeProfileMenu();
+showPage('settings');
+window.scrollTo(0,0);
+}
+
+function toggleAcc(id){
+document.querySelectorAll('.acc').forEach(el=>{
+if(el.id==='acc-'+id){
+el.classList.toggle('open');
+}else{
+el.classList.remove('open');
+}
+});
+}
+
+function saveName(){
+const name=document.getElementById('nameSetting').value.trim();
+const empId=document.getElementById('empIdSetting').value.trim();
+if(!name){
+alert('Please enter your name');
+return;
+}
+settings.name=name;
+settings.empId=empId;
+saveSettings();
+renderProfile();
+alert('Profile saved successfully!');
+}
+
 function saveOTRate(){
 const rate=Number(document.getElementById('otRateSetting').value||0);
 if(rate<0||!Number.isFinite(rate)){
@@ -233,317 +445,33 @@ alert('Invalid OT rate');
 return;
 }
 settings.otRate=rate;
-localStorage.setItem('myConveyanceSettings',JSON.stringify(settings));
+saveSettings();
 updateOTPreview();
 alert('OT Rate saved successfully!');
 }
 
-function nightBillFor(end){
-if(end==='20:00')return 30;
-if(end==='23:00')return 130;
-return 0;
+/* ---------- Factories ---------- */
+let customFactories=JSON.parse(localStorage.getItem('myConveyanceFactories')||'{}');
+
+let rateOverrides=JSON.parse(localStorage.getItem('myConveyanceRateOverrides')||'{}');
+
+function allRates(){
+return Object.assign({},rates,rateOverrides,customFactories);
 }
 
-function updateOTPreview(){
-const hours=Number(document.getElementById('otHours').value||0);
-const rate=Number(settings.otRate||0);
-document.getElementById('currentRate').textContent=money(rate)+'/hour';
-document.getElementById('otAmountPreview').textContent=money(hours*rate);
-updateDailyPreview();
+function buildEditFactoryOptions(){
+const sel=document.getElementById('editFactorySelect');
+const cur=sel.value;
+const r=allRates();
+sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)} — ${money(r[n])}</option>`).join('');
+sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+loadEditRate();
 }
 
-function updateDailyPreview(){
-const amount=Number(document.getElementById('amount').value||0);
-const hours=Number(document.getElementById('otHours').value||0);
-const ot=hours*Number(settings.otRate||0);
-const night=nightBillFor(document.getElementById('nightEnd').value);
-document.getElementById('nightPreview').textContent=money(night);
-document.getElementById('dailyPreview').textContent=money(amount+ot+night);
+function loadEditRate(){
+const name=document.getElementById('editFactorySelect').value;
+const r=allRates();
+document.getElementById('editFactoryRate').value=name?r[name]:'';
 }
 
-document.getElementById('amount').addEventListener('input',updateDailyPreview);
-
-function checkStatus(){
-const status=document.getElementById('status').value;
-const inside=status==='In-house';
-const factory=status==='Factory';
-
-document.getElementById('factoryBox').classList.toggle('hidden',!factory);
-document.getElementById('zeroNote').classList.toggle('hidden',!inside);
-document.getElementById('autoNote').classList.toggle('hidden',!factory);
-
-const amount=document.getElementById('amount');
-
-if(inside){
-amount.value=0;
-amount.disabled=true;
-}else if(factory){
-amount.disabled=false;
-factoryChanged();
-}else{
-amount.disabled=false;
-amount.value='';
-}
-updateDailyPreview();
-}
-
-function factoryChanged(){
-const name=document.getElementById('factory').value;
-const amount=document.getElementById('amount');
-if(name){
-amount.value=rates[name];
-}else{
-amount.value='';
-}
-updateDailyPreview();
-}
-
-function saveEntry(){
-const date=document.getElementById('date').value;
-const status=document.getElementById('status').value;
-const factory=status==='Factory'?document.getElementById('factory').value:'';
-const amount=status==='In-house'?0:Number(document.getElementById('amount').value||0);
-const remarks=document.getElementById('remarks').value.trim();
-
-const otHours=Number(document.getElementById('otHours').value||0);
-const otRate=Number(settings.otRate||0);
-const otAmount=otHours*otRate;
-const nightEnd=document.getElementById('nightEnd').value;
-const nightBill=nightBillFor(nightEnd);
-
-if(!date){
-alert('Please select a date');
-return;
-}
-if(status==='Factory'&&!factory){
-alert('Please select a factory');
-return;
-}
-if(amount<0||!Number.isFinite(amount)||otHours<0||!Number.isFinite(otHours)){
-alert('Invalid amount or OT hours');
-return;
-}
-
-const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
-if(existing!==-1){
-if(!confirm('An entry already exists for this date. Replace it?'))return;
-entries.splice(existing,1);
-}
-
-if(editId!==null){
-entries=entries.filter(e=>e.id!==editId);
-}
-
-entries.push({
-id:editId||Date.now(),
-date,status,factory,amount,remarks,
-otHours,otRate,otAmount,nightEnd,nightBill
-});
-
-entries.sort((a,b)=>b.date.localeCompare(a.date));
-saveData();
-editId=null;
-clearForm();
-render();
-alert('Entry saved successfully!');
-}
-
-function clearForm(){
-document.getElementById('date').value=today();
-document.getElementById('status').value='Office';
-document.getElementById('factory').value='';
-document.getElementById('amount').value='';
-document.getElementById('remarks').value='';
-document.getElementById('otHours').value='';
-document.getElementById('nightEnd').value='';
-document.getElementById('saveBtn').textContent='Save Entry';
-checkStatus();
-updateOTPreview();
-}
-
-function editEntry(id){
-const e=entries.find(x=>x.id===id);
-if(!e)return;
-
-editId=id;
-showPage('home',document.querySelector('.nav button'));
-
-document.getElementById('date').value=e.date;
-document.getElementById('status').value=e.status;
-document.getElementById('factory').value=e.factory||'';
-document.getElementById('amount').value=e.amount;
-document.getElementById('remarks').value=e.remarks||'';
-document.getElementById('otHours').value=e.otHours||'';
-document.getElementById('nightEnd').value=e.nightEnd||'';
-
-checkStatus();
-document.getElementById('amount').value=e.amount;
-updateOTPreview();
-document.getElementById('saveBtn').textContent='Update Entry';
-window.scrollTo(0,0);
-}
-
-function deleteEntry(id){
-if(!confirm('Delete this entry?'))return;
-entries=entries.filter(e=>e.id!==id);
-saveData();
-render();
-}
-
-function monthData(month){
-return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
-}
-
-function summary(data){
-const total=data.reduce((s,e)=>s+Number(e.amount||0),0);
-const otTotal=data.reduce((s,e)=>s+Number(e.otAmount||0),0);
-const nightTotal=data.reduce((s,e)=>s+Number(e.nightBill||0),0);
-
-return{
-total,
-otTotal,
-nightTotal,
-grandTotal:total+otTotal+nightTotal,
-working:data.filter(e=>e.status!=='In-house').length,
-inside:data.filter(e=>e.status==='In-house').length,
-outside:data.filter(e=>e.status==='Outside').length
-};
-}
-
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-render();
-}
-
-function escapeHTML(str){
-return String(str||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function render(){
-const s=summary(monthData(today().slice(0,7)));
-
-document.getElementById('total').textContent=money(s.total);
-document.getElementById('grand').textContent=money(s.grandTotal);
-document.getElementById('working').textContent=s.working;
-document.getElementById('inside').textContent=s.inside;
-document.getElementById('outside').textContent=s.outside;
-document.getElementById('otDashboard').textContent=money(s.otTotal);
-
-renderMonth();
-renderReport();
-}
-
-function renderMonth(){
-const data=monthData(document.getElementById('monthPicker').value);
-const target=document.getElementById('monthRecords');
-
-target.innerHTML=data.length?'':'<div class="empty">No records for this month</div>';
-
-data.forEach(e=>{
-const ot=Number(e.otAmount||0);
-const night=Number(e.nightBill||0);
-const dailyTotal=Number(e.amount||0)+ot+night;
-
-target.innerHTML+=`
-<div class="record">
-<div class="record-top">
-<div>
-<b>${escapeHTML(e.date)}</b>
-<div class="muted">${escapeHTML(e.factory||e.remarks||'No remarks')}</div>
-</div>
-<span class="tag">${escapeHTML(e.status)}</span>
-</div>
-
-<p>Conveyance: <b>${money(e.amount)}</b></p>
-<p>OT: ${Number(e.otHours||0)} hrs × ${money(e.otRate||0)} = <b>${money(ot)}</b></p>
-<p>Night Bill: <b>${money(night)}</b></p>
-<p class="amount">Daily Grand Total: ${money(dailyTotal)}</p>
-
-<div class="actions no-print">
-<button class="secondary" onclick="editEntry(${Number(e.id)})">Edit</button>
-<button class="danger" onclick="deleteEntry(${Number(e.id)})">Delete</button>
-</div>
-</div>`;
-});
-}
-
-function renderReport(){
-const month=document.getElementById('reportMonth').value;
-const data=monthData(month);
-const s=summary(data);
-
-const rows=data.map(e=>{
-const ot=Number(e.otAmount||0);
-const night=Number(e.nightBill||0);
-const total=Number(e.amount||0)+ot+night;
-
-return `
-<tr>
-<td>${escapeHTML(e.date)}</td>
-<td>${escapeHTML(e.status)}</td>
-<td>${escapeHTML(e.factory||'-')}</td>
-<td>${money(e.amount)}</td>
-<td>${Number(e.otHours||0)}</td>
-<td>${money(ot)}</td>
-<td>${escapeHTML(e.nightEnd||'-')}</td>
-<td>${money(night)}</td>
-<td>${money(total)}</td>
-<td>${escapeHTML(e.remarks||'-')}</td>
-</tr>`;
-}).join('');
-
-document.getElementById('reportContent').innerHTML=`
-<h3>My Conveyance — Monthly Report</h3>
-<p>Month: ${escapeHTML(month)}</p>
-
-<div class="total-box">
-<div>Total Conveyance: <b>${money(s.total)}</b></div>
-<div>Total OT Amount: <b>${money(s.otTotal)}</b></div>
-<div>Total Night Bill: <b>${money(s.nightTotal)}</b></div>
-<hr>
-<div style="font-size:18px">Grand Total: <b>${money(s.grandTotal)}</b></div>
-</div>
-
-<p>Working Days: <b>${s.working}</b></p>
-<p>In-house Days: <b>${s.inside}</b></p>
-<p>Outside Days: <b>${s.outside}</b></p>
-
-<hr>
-
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr>
-<th>Date</th>
-<th>Status</th>
-<th>Factory</th>
-<th>Conveyance</th>
-<th>OT Hours</th>
-<th>OT Amount</th>
-<th>Night End</th>
-<th>Night Bill</th>
-<th>Daily Total</th>
-<th>Remarks</th>
-</tr>
-</thead>
-<tbody>${rows||'<tr><td colspan="10">No records</td></tr>'}</tbody>
-</table>
-</div>
-
-<div class="total-box">
-<b>Monthly Grand Total: ${money(s.grandTotal)}</b>
-</div>`;
-}
-
-render();
-checkStatus();
-updateOTPreview();
-</script>
-
-</body>
-</html>
+function sa
