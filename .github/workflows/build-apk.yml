@@ -40,7 +40,7 @@ jobs:
           if command -v magick >/dev/null 2>&1; then IM="magick"; else IM="convert"; fi
           PKG_DIR=android/app/src/main/java/com/myconveyance/app
           mkdir -p "$PKG_DIR"
-          cp MainActivity.java PrintPlugin.java "$PKG_DIR/"
+          cp MainActivity.java PrintPlugin.java BackupFilesPlugin.java "$PKG_DIR/"
           RES=android/app/src/main/res
           rm -rf "$RES/mipmap-anydpi-v26"
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
