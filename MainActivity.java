@@ -1,6 +1,8 @@
 package com.myconveyance.app;
 
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -16,14 +18,18 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Match Android's native launch window to the HTML splash to reduce the black flash.
+        getWindow().setBackgroundDrawable(new ColorDrawable(Color.rgb(247, 250, 255)));
         registerPlugin(PrintPlugin.class);
         super.onCreate(savedInstanceState);
 
-        getWindow().getDecorView().setBackgroundColor(Color.WHITE);
-        // Request 120 Hz where supported; Android may still choose a lower rate.
-        WindowManager.LayoutParams windowParams = getWindow().getAttributes();
-        windowParams.preferredRefreshRate = 120f;
-        getWindow().setAttributes(windowParams);
+        getWindow().getDecorView().setBackgroundColor(Color.rgb(247, 250, 255));
+        // Request 120 Hz where supported; Android/device power policy may choose otherwise.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            WindowManager.LayoutParams windowParams = getWindow().getAttributes();
+            windowParams.preferredRefreshRate = 120f;
+            getWindow().setAttributes(windowParams);
+        }
 
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());

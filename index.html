@@ -635,6 +635,8 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 @keyframes pageSoftIn{from{opacity:.72;transform:translate3d(var(--dx,0),var(--dy,8px),0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:reduce){.page.go{animation:none!important}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+button,.btn,.profile-btn{touch-action:manipulation}
 </style>
 <script>try{var _s=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
 
@@ -828,12 +830,45 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 (function(){
  const splash=document.getElementById('startupSplash');
  if(!splash)return;
- let hidden=false;
+ const started=Date.now(); let hidden=false;
  const hide=()=>{if(hidden)return;hidden=true;splash.classList.add('hide');setTimeout(()=>splash.remove(),450);};
- window.addEventListener('load',()=>setTimeout(hide,350),{once:true});
- setTimeout(hide,3500);
+ const ready=()=>setTimeout(hide,Math.max(0,4000-(Date.now()-started)));
+ if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
+ // Safety fallback if a slow device/plugin prevents the load event.
+ setTimeout(hide,10000);
 })();
 </script>
+
+
+<style id="create-account-style">
+#createAccountScreen{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(145deg,#f7faff 0%,#e8f0ff 52%,#f8f5ff 100%);color:#17366f;overflow:auto}
+#createAccountScreen.show{display:flex}
+#createAccountCard{width:min(100%,430px);padding:28px 22px;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:rgba(255,255,255,.78);box-shadow:0 22px 70px rgba(37,73,135,.14);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#createAccountCard .ca-mark{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;margin:0 auto 16px;background:linear-gradient(145deg,#387df4,#7865e9);color:white;font-size:28px;font-weight:900;box-shadow:0 10px 24px #557be744}
+#createAccountCard h2{text-align:center;margin:0 0 7px;font-size:23px;color:#17366f}
+#createAccountCard .ca-sub{text-align:center;margin:0 0 22px;color:#718096;font-size:13px}
+#createAccountCard label{display:block;margin:13px 0 6px;font-size:13px;font-weight:700;color:#304c78}
+#createAccountCard input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid #d9e3f2;border-radius:13px;background:rgba(255,255,255,.92);color:#172b4d;font-size:16px;outline:none}
+#createAccountCard input:focus{border-color:#6d91ed;box-shadow:0 0 0 3px #6d91ed22}
+#createAccountCard .ca-create{width:100%;min-height:49px;margin-top:22px;border:0;border-radius:14px;background:linear-gradient(110deg,#397cf1,#7665e8);color:white;font-weight:800;font-size:15px;box-shadow:0 9px 22px #557be733}
+#createAccountCard .ca-note{text-align:center;color:#7b8799;font-size:11px;margin:14px 0 0}
+#createAccountError{min-height:18px;margin-top:9px;color:#d04444;font-size:12px;text-align:center}
+@media(prefers-reduced-motion:reduce){#createAccountCard *{transition:none!important}}
+</style>
+<div id="createAccountScreen" aria-label="Create account">
+ <div id="createAccountCard">
+  <div class="ca-mark">M</div>
+  <h2>Create Your Account</h2>
+  <p class="ca-sub">Set up your My Conveyance profile to continue.</p>
+  <label for="caName">Profile Name</label><input id="caName" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name">
+  <label for="caEmpId">Employee ID (Username)</label><input id="caEmpId" type="text" maxlength="30" autocomplete="username" placeholder="Enter your Employee ID">
+  <label for="caPin">Create PIN (4–6 digits)</label><input id="caPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Enter 4–6 digit PIN">
+  <label for="caPinConfirm">Confirm PIN</label><input id="caPinConfirm" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Re-enter your PIN">
+  <div id="createAccountError" role="alert"></div>
+  <button class="ca-create" type="button" onclick="createFirstAccount()">Create Account &amp; Continue</button>
+  <p class="ca-note">Your existing conveyance records and factory settings will not be erased.</p>
+ </div>
+</div>
 
 
 <div class="lock" id="lock">
@@ -2838,6 +2873,41 @@ target.innerHTML=`
 </div>`;
 }
 
+function createFirstAccount(){
+ const name=document.getElementById('caName').value.trim();
+ const empId=document.getElementById('caEmpId').value.trim();
+ const pin=document.getElementById('caPin').value;
+ const confirmPin=document.getElementById('caPinConfirm').value;
+ const err=document.getElementById('createAccountError');
+ err.textContent='';
+ if(!name||!empId||!pin||!confirmPin){err.textContent='সবগুলো ঘর পূরণ করুন।';return;}
+ if(!/^\d{4,6}$/.test(pin)){err.textContent='PIN অবশ্যই ৪–৬ সংখ্যার হতে হবে।';return;}
+ if(pin!==confirmPin){err.textContent='দুটি PIN মিলছে না।';return;}
+ if(settings.pinHash){err.textContent='এই ডিভাইসে আগে থেকেই অ্যাকাউন্ট আছে।';return;}
+ const salt=newSalt();
+ settings.name=name;
+ settings.empId=empId;
+ settings.pinSalt=salt;
+ settings.pinHash=pinHash(pin,salt);
+ settings.pinLen=pin.length;
+ saveSettings();
+ renderProfile();
+ renderLock();
+ document.getElementById('createAccountScreen').classList.remove('show');
+ document.getElementById('caPin').value='';
+ document.getElementById('caPinConfirm').value='';
+ toast('Account created successfully','ok');
+}
+
+function initializeFirstRunAccount(){
+ const hasProfile=!!(String(settings.name||'').trim()&&String(settings.empId||'').trim());
+ const hasPin=!!settings.pinHash;
+ // Existing users retain their saved profile/PIN and go through the normal app/login flow.
+ if(!hasProfile&&!hasPin){
+  document.getElementById('createAccountScreen').classList.add('show');
+ }
+}
+
 buildQuestionSelects();
 pendingProfilePhoto=settings.profilePhoto||'';
 fillSettingsForm();
@@ -2853,6 +2923,7 @@ renderLock();
 applyAmounts(false);
 checkStatus();
 updateOTPreview();
+initializeFirstRunAccount();
 </script>
 
 </body>
