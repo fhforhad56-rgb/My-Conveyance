@@ -32,6 +32,7 @@ main{max-width:650px;margin:auto;padding:18px}
 h2{font-size:19px;margin:8px 0 16px}
 h3{font-size:16px}
 .card{background:white;border:1px solid var(--border);border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:0 4px 16px #1e3c6e08}
+.entry-main-fields{background:linear-gradient(145deg,#ffffff 0%,#f7faff 100%);border:1px solid #dce8fb;box-shadow:0 5px 18px rgba(37,99,235,.08),inset 0 1px 0 rgba(255,255,255,.95);margin:0 0 18px;padding:17px;border-radius:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:#eff5ff;padding:15px;border-radius:13px}
 .stat small{color:var(--muted);font-size:12px}
@@ -383,6 +384,7 @@ header{top:env(safe-area-inset-top,0px)}
 <h2>Daily Entry</h2>
 
 <div class="card" id="entryCard">
+<div class="card entry-main-fields">
 <label>Date</label>
 <div class="date-wrap"><input type="date" id="date" required><span class="ph">Select date</span></div>
 
@@ -417,6 +419,7 @@ header{top:env(safe-area-inset-top,0px)}
 
 <div id="autoNote" class="muted hidden">Factory rate automatically applied.</div>
 <div id="zeroNote" class="muted hidden"></div>
+</div>
 
 <div class="card" style="background:#f8faff;margin-top:18px">
 <h3>Overtime Details <span class="opt">(Optional)</span></h3>
