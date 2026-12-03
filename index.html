@@ -723,7 +723,12 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 
 <style id="requested-upgrades">
 /* Multi-select records */
-.record-select-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin:12px 0;border:1px solid rgba(75,125,180,.2);border-radius:14px;background:rgba(255,255,255,.62)}
+.record-select-toolbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin:12px 0;border:1px solid rgba(75,125,180,.2);border-radius:14px;background:rgba(255,255,255,.62)}
+#monthRecords.selection-mode .record-select-toolbar{display:flex}
+#monthRecords.selection-mode .mrec-select{display:block}
+#monthRecords:not(.selection-mode) .mrec-select{display:none}
+#monthRecords.selection-mode .mrec{user-select:none;-webkit-user-select:none}
+#monthRecords .mrec{touch-action:pan-y}
 .record-select-toolbar .select-all-label{display:flex;align-items:center;gap:7px;margin:0;font-weight:700}
 .record-select-toolbar input,.mrec-select input{width:18px;height:18px;accent-color:#2869d8}
 .record-select-toolbar span{font-size:12px;color:#60748a;margin-right:auto}
@@ -2511,8 +2516,28 @@ if(activePage==='report') renderReport();
 }
 
 let openRec=null;
+let recordHoldTimer=null;
+let suppressRecordClick=false;
+let recordSelectionMode=false;
+function startRecordHold(ev,id){
+if(ev.target.closest('input,label,a,button:not(.mrec-head)'))return;
+if(ev.pointerType==='mouse'&&ev.button!==0)return;
+clearTimeout(recordHoldTimer);
+recordHoldTimer=setTimeout(()=>{
+recordSelectionMode=true;
+const host=document.getElementById('monthRecords');
+if(host)host.classList.add('selection-mode');
+const box=document.querySelector(`#monthRecords .record-select[value="${id}"]`);
+if(box)box.checked=true;
+updateSelectedRecordCount();
+suppressRecordClick=true;
+if(navigator.vibrate)navigator.vibrate(35);
+},520);
+}
+function cancelRecordHold(){clearTimeout(recordHoldTimer);recordHoldTimer=null;}
 
 function toggleRec(id){
+if(suppressRecordClick){suppressRecordClick=false;return;}
 openRec=(openRec===id)?null:id;
 document.querySelectorAll('.mrec').forEach(el=>{
 el.classList.toggle('open',Number(el.dataset.id)===openRec);
@@ -2521,6 +2546,7 @@ el.classList.toggle('open',Number(el.dataset.id)===openRec);
 
 function renderMonth(){
 selectedRecordIds=new Set();
+recordSelectionMode=false;
 const month=document.getElementById('monthPicker').value;
 const target=document.getElementById('monthRecords');
 const data=month?monthData(month):[];
@@ -2549,7 +2575,7 @@ const duty=(e.status==='Factory'&&e.factory)
 :`<span class="pill ${statusClass(e.status)}">${escapeHTML(e.status)}</span>`;
 
 return `
-<div class="mrec${openRec===id?' open':''}" data-id="${id}">
+<div class="mrec${openRec===id?' open':''}" data-id="${id}" onpointerdown="startRecordHold(event,${id})" onpointerup="cancelRecordHold()" onpointercancel="cancelRecordHold()" onpointerleave="cancelRecordHold()" oncontextmenu="event.preventDefault()">
 <div class="mrec-select no-print"><input type="checkbox" class="record-select" value="${id}" aria-label="Select record ${escapeHTML(dt.day)}" onchange="updateSelectedRecordCount()"></div>
 <button class="mrec-head" onclick="toggleRec(${id})">
 <span class="mrec-date"><b>${escapeHTML(dt.day)}</b><small>${escapeHTML(dt.wk)}</small></span>
@@ -2584,6 +2610,7 @@ const deselect=document.getElementById('deselectAllBtn');
 if(countEl)countEl.textContent=count+' selected';
 if(del){del.disabled=count===0;del.classList.toggle('hidden',count===0);}
 if(deselect)deselect.classList.toggle('hidden',count===0);
+if(count===0&&recordSelectionMode){recordSelectionMode=false;const host=document.getElementById('monthRecords');if(host)host.classList.remove('selection-mode');}
 const all=document.getElementById('selectAllRecords');
 if(all){all.checked=checks.length>0&&checks.every(x=>x.checked);all.indeterminate=count>0&&count<checks.length;}
 }
@@ -2600,7 +2627,7 @@ const ids=[...selectedRecordIds];
 if(!ids.length)return;
 if(!(await appConfirm(`Delete ${ids.length} selected record(s)? This cannot be undone.`)))return;
 entries=entries.filter(e=>!selectedRecordIds.has(Number(e.id)));
-selectedRecordIds.clear();saveData();renderMonth();render();toast(ids.length+' record(s) deleted','ok');
+selectedRecordIds.clear();recordSelectionMode=false;saveData();renderMonth();render();toast(ids.length+' record(s) deleted','ok');
 }
 
 function fmtDate(iso){
