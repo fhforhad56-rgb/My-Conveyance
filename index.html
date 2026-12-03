@@ -556,6 +556,69 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
   header,.nav,.card,.entry-main-fields,.record,.stat,.tile,.hero,.rpt,.rpt-head{background:#fff!important;box-shadow:none!important;backdrop-filter:none!important}
 }
 
+
+/* ===== Dashboard refinements: settings glass icon + reflective tiles ===== */
+.profile-wrap{display:flex;align-items:center;justify-content:center}
+.profile-btn.settings-glass-btn{
+  width:54px!important;height:54px!important;min-width:54px!important;
+  padding:0!important;border-radius:19px!important;display:grid!important;
+  place-items:center!important;overflow:hidden;position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(204,229,255,.30))!important;
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 9px 22px rgba(67,108,160,.16),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -5px 12px rgba(91,157,218,.12)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(165%)!important;backdrop-filter:blur(18px) saturate(165%)!important;
+}
+.settings-hidden{display:none!important}
+.settings-glass-icon{width:39px;height:39px;filter:drop-shadow(0 3px 5px rgba(55,102,174,.24));}
+.profile-btn.settings-glass-btn:before{
+  content:"";position:absolute;left:8px;top:5px;width:25px;height:9px;border-radius:99px;
+  background:rgba(255,255,255,.76);filter:blur(3px);transform:rotate(-24deg);pointer-events:none;
+}
+.tile{position:relative;overflow:hidden;isolation:isolate;min-height:104px;
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 13px 28px rgba(69,99,133,.13),0 3px 8px rgba(75,122,167,.07),
+    inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -8px 18px rgba(117,167,207,.09)!important;
+}
+.tile:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;
+  background:linear-gradient(128deg,rgba(255,255,255,.54) 0%,rgba(255,255,255,.10) 34%,transparent 58%,rgba(255,255,255,.24) 100%);
+}
+.tile:after{
+  content:"";position:absolute;right:-22px;bottom:-36px;width:120px;height:84px;pointer-events:none;z-index:0;
+  border-radius:50%;transform:rotate(-25deg);
+  background:linear-gradient(145deg,rgba(255,255,255,.50),rgba(255,255,255,.03));
+  filter:blur(1px);border:1px solid rgba(255,255,255,.36);
+}
+.tile-label,.tile strong{position:relative;z-index:2}
+.tile-icon{
+  position:absolute;right:15px;bottom:10px;width:57px;height:57px;z-index:1;
+  opacity:.48;filter:drop-shadow(0 4px 7px rgba(52,91,130,.18));
+  pointer-events:none;
+}
+.tile-working .tile-icon{color:#347de0}
+.tile-inside .tile-icon{color:#71869c}
+.tile-leave .tile-icon{color:#d69b32}
+.tile-absent .tile-icon{color:#dc6269}
+.tile strong{font-size:32px!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+/* Keep the records screen responsive on lower-powered phones: avoid expensive
+   backdrop filters and oversized shadows on every repeated record row. */
+#month.page{contain:layout style}
+#month .mrec{
+  contain:layout paint style;content-visibility:auto;contain-intrinsic-size:112px;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(233,243,249,.58))!important;
+  box-shadow:0 4px 12px rgba(51,83,112,.07),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+#month .mrec-head,#month .mrec-body,#month .mrec-in,#month .mrec-pad{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#month .mrec-head{background:rgba(255,255,255,.42)!important}
+#month .mrec-body{transition:none!important}
+#month .mrec .chev{transition:transform .16s ease}
+.page.go{animation:pageSoftIn .20s ease-out both}
+@keyframes pageSoftIn{from{opacity:.72;transform:translate3d(var(--dx,0),var(--dy,8px),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.page.go{animation:none!important}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 <script>try{var _s=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -602,9 +665,20 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 </div>
 
 <div class="profile-wrap">
-<button class="profile-btn" id="profileBtn" onclick="toggleProfileMenu(event)">
-<span class="avatar" id="avatar">F</span>
-<span class="pname" id="profileName">Md Farhad Mia</span>
+<button class="profile-btn settings-glass-btn" id="profileBtn" aria-label="Open Settings" title="Settings" onclick="toggleProfileMenu(event)">
+<span class="avatar settings-hidden" id="avatar">F</span>
+<span class="pname settings-hidden" id="profileName">Md Farhad Mia</span>
+<svg class="settings-glass-icon" viewBox="0 0 64 64" aria-hidden="true">
+ <defs>
+  <linearGradient id="gearGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67d6f5"/><stop offset=".48" stop-color="#5688ed"/><stop offset="1" stop-color="#9c7cf5"/></linearGradient>
+  <linearGradient id="gearShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+ </defs>
+ <circle cx="32" cy="32" r="29" fill="url(#gearGlass)" fill-opacity=".30" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+ <path d="M27 8h10l1.6 6.2a19 19 0 0 1 4.2 2.4l6-2.1 5 8.7-4.5 4.5a19 19 0 0 1 0 4.8l4.5 4.5-5 8.7-6-2.1a19 19 0 0 1-4.2 2.4L37 53H27l-1.6-6.2a19 19 0 0 1-4.2-2.4l-6 2.1-5-8.7 4.5-4.5a19 19 0 0 1 0-4.8l-4.5-4.5 5-8.7 6 2.1a19 19 0 0 1 4.2-2.4L27 8Z" transform="translate(0 1)" fill="url(#gearGlass)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+ <circle cx="32" cy="33" r="9.5" fill="rgba(255,255,255,.8)" stroke="#fff" stroke-width="2"/>
+ <circle cx="32" cy="33" r="4.2" fill="#5688ed"/>
+ <path d="M17 15c8-7 22-8 31-1" fill="none" stroke="url(#gearShine)" stroke-width="3" stroke-linecap="round"/>
+</svg>
 </button>
 <div class="profile-menu" id="profileMenu">
 <div class="menu-name">Signed in as<b id="menuName">Md Farhad Mia</b></div>
@@ -640,10 +714,10 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 
 <div class="dash-title">Attendance this month</div>
 <div class="tiles">
-<div class="glass tile"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong></div>
-<div class="glass tile"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong></div>
-<div class="glass tile"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong></div>
-<div class="glass tile"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong></div>
+<div class="glass tile tile-working"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="39" rx="10" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3"/><path d="M20 9v12M44 9v12M11 27h42M22 38l7 7 14-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="glass tile tile-inside"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29 32 9l24 20v25H8Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 54V36h14v18M17 31h30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+<div class="glass tile tile-leave"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v8M10 31a22 22 0 0 1 44 0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 31v22M32 53a9 9 0 0 0 18 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M13 37h38" stroke="currentColor" stroke-width="2" opacity=".5"/></svg></div>
+<div class="glass tile tile-absent"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3.5"/><path d="M23 23l18 18M41 23 23 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
 </div>
 </section>
 
@@ -2188,7 +2262,6 @@ return String(str||'').replace(/[&<>"']/g,c=>({
 
 function render(){
 const s=summary(monthData(today().slice(0,7)));
-
 setAmt('total',money(s.total));
 setAmt('grand',money(s.grandTotal));
 document.getElementById('working').textContent=s.working;
@@ -2199,8 +2272,11 @@ document.getElementById('leave').textContent=s.leave;
 document.getElementById('absent').textContent=s.absent;
 setAmt('otDashboard',money(s.otTotal));
 
-renderMonth();
-renderReport();
+// Render heavy views only while visible. This avoids rebuilding the full
+// records list and report during unrelated tab changes.
+const activePage=document.querySelector('.page.active')?.id;
+if(activePage==='month') renderMonth();
+if(activePage==='report') renderReport();
 }
 
 let openRec=null;
