@@ -621,6 +621,52 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 
 </style>
 <script>try{var _s=JSON.parse(localStorage.getItem('myConveyanceSettings')||'{}');if(_s.pinHash)document.documentElement.classList.add('locked')}catch(e){}</script>
+
+<style id="dashboard-glass-icons-v2">
+/* Colorful liquid-glass settings control inspired by the reference icon */
+.profile-btn.settings-glass-btn{
+  width:58px!important;height:58px!important;min-width:58px!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,rgba(24,151,255,.34),rgba(57,111,238,.20) 52%,rgba(129,112,245,.20))!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 10px 24px rgba(37,117,202,.20),
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 0 -7px 14px rgba(34,111,211,.14)!important;
+}
+.settings-glass-icon{width:42px!important;height:42px!important;position:relative;z-index:1;filter:drop-shadow(0 3px 6px rgba(39,91,168,.28))!important}
+.profile-btn.settings-glass-btn:after{
+  content:"";position:absolute;z-index:3;right:8px;top:8px;
+  width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(145deg,#ff746e,#e52d3e);
+  border:2px solid rgba(255,255,255,.96);
+  box-shadow:0 2px 6px rgba(194,40,55,.28),0 0 0 2px rgba(255,255,255,.18);
+}
+/* Mini reflective data graphics on attendance tiles */
+.tile .tile-icon.visual-icon{
+  width:66px!important;height:66px!important;right:11px!important;bottom:8px!important;
+  opacity:.92!important;z-index:1;
+  filter:drop-shadow(0 5px 7px rgba(54,92,128,.17))!important;
+  overflow:visible;
+}
+.tile:before{
+  content:"";position:absolute;inset:1px;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(132deg,rgba(255,255,255,.42),transparent 42%,rgba(255,255,255,.08) 70%,rgba(255,255,255,.28));
+}
+.tile:after{
+  content:"";position:absolute;right:7px;bottom:7px;z-index:0;pointer-events:none;
+  width:82px;height:72px;border-radius:24px;
+  background:radial-gradient(ellipse at 35% 20%,rgba(255,255,255,.58),rgba(255,255,255,.08) 52%,transparent 74%);
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62);
+  transform:rotate(-8deg);
+}
+.tile-label,.tile strong{z-index:2}
+.tile strong{position:relative;text-shadow:0 1px 0 rgba(255,255,255,.82),0 3px 8px rgba(49,83,120,.08)!important}
+@media(max-width:380px){
+ .tile .tile-icon.visual-icon{width:58px!important;height:58px!important;right:7px!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -714,10 +760,10 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 
 <div class="dash-title">Attendance this month</div>
 <div class="tiles">
-<div class="glass tile tile-working"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="39" rx="10" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3"/><path d="M20 9v12M44 9v12M11 27h42M22 38l7 7 14-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="glass tile tile-inside"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 29 32 9l24 20v25H8Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 54V36h14v18M17 31h30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
-<div class="glass tile tile-leave"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v8M10 31a22 22 0 0 1 44 0Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 31v22M32 53a9 9 0 0 0 18 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M13 37h38" stroke="currentColor" stroke-width="2" opacity=".5"/></svg></div>
-<div class="glass tile tile-absent"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong><svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3.5"/><path d="M23 23l18 18M41 23 23 41" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="glass tile tile-working"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="workBars" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8bb8ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="8" y="39" width="8" height="24" rx="4" fill="#9fc5ff" opacity=".72"/><rect x="21" y="28" width="8" height="35" rx="4" fill="#6ea8ff" opacity=".82"/><rect x="34" y="15" width="8" height="48" rx="4" fill="url(#workBars)"/><rect x="47" y="24" width="8" height="39" rx="4" fill="#5c9aff" opacity=".82"/><rect x="60" y="34" width="6" height="29" rx="3" fill="#a9ccff" opacity=".72"/><path d="M8 64h59" stroke="#2f73d7" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="glass tile tile-inside"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="insideFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70d8ed"/><stop offset="1" stop-color="#167acb"/></linearGradient></defs><path d="M12 24c0-5 5-8 11-6 8 3 18 3 26 0 6-2 11 1 11 6v20c0 10-10 17-24 17S12 54 12 44Z" fill="#b9eaf4" opacity=".36"/><path d="M12 34c8-4 14 2 22 0s14-5 26-1v11c0 10-10 17-24 17S12 54 12 44Z" fill="url(#insideFill)" opacity=".94"/><path d="M15 28c9-5 17 2 25-1 7-2 12-4 18-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M20 17c8-5 23-6 32-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div>
+<div class="glass tile tile-leave"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="leaveArc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd77b"/><stop offset="1" stop-color="#e18b19"/></linearGradient></defs><path d="M12 48a25 25 0 1 1 48 0" fill="none" stroke="#f5dcae" stroke-width="9" stroke-linecap="round"/><path d="M12 48a25 25 0 0 1 34-23" fill="none" stroke="url(#leaveArc)" stroke-width="9" stroke-linecap="round"/><path d="M36 47l13-14" stroke="#c98216" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="47" r="5" fill="#fff" stroke="#e6a53b" stroke-width="3"/><path d="M17 57h38" stroke="#e6ad4d" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="glass tile tile-absent"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="absentWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7a6b4"/><stop offset="1" stop-color="#df536b"/></linearGradient></defs><path d="M7 49c8 0 8-15 16-15s8 20 16 20 8-29 16-29 8 18 10 18v16H7Z" fill="url(#absentWave)" opacity=".24"/><path d="M7 49c8 0 8-15 16-15s8 20 16 20 8-29 16-29 8 18 10 18" fill="none" stroke="url(#absentWave)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 61h54" stroke="#df536b" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><circle cx="55" cy="25" r="4" fill="#f7a6b4" stroke="#fff" stroke-width="1.5"/></svg></div>
 </div>
 </section>
 
