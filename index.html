@@ -998,7 +998,7 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <div class="card no-print">
 <label style="margin-top:0">Report Month</label>
 <input type="month" id="reportMonth" onchange="renderReport()">
-<button class="full" onclick="window.print()">Download / Save PDF</button>
+<button class="full" onclick="printReport()">Download / Save PDF</button>
 </div>
 <div id="reportContent"></div>
 </section>
@@ -1703,16 +1703,38 @@ settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0,profileP
 customFactories,
 rateOverrides
 };
-const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+saveFileNative('my-conveyance-backup-'+today()+'.json',JSON.stringify(data,null,2));
+}
+
+function isNativeApp(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());}catch(e){return false;}}
+async function saveFileNative(filename,text){
+if(isNativeApp()){
+try{
+const P=window.Capacitor.Plugins;
+const r=await P.Filesystem.writeFile({path:filename,data:text,directory:'CACHE',encoding:'utf8'});
+await P.Share.share({title:filename,dialogTitle:'Save backup',url:r.uri});
+toast('Backup file ready','ok');
+}catch(e){
+const m=String((e&&e.message)||e);
+if(m.toLowerCase().indexOf('cancel')<0)toast('Backup failed: '+m,'err');
+}
+return;
+}
+const blob=new Blob([text],{type:'application/json'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
 a.href=url;
-a.download='my-conveyance-backup-'+today()+'.json';
+a.download=filename;
 document.body.appendChild(a);
 a.click();
 a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),1500);
 toast('Backup file saved','ok');
+}
+function printReport(){
+if(isNativeApp()&&window.Capacitor.Plugins.NativePrint){
+window.Capacitor.Plugins.NativePrint.print().catch(function(e){toast('Print failed: '+((e&&e.message)||e),'err');});
+}else{window.print();}
 }
 
 function importBackup(input){
