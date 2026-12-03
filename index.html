@@ -1201,9 +1201,9 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <div class="muted" style="margin-top:14px">Export করলে সব এন্ট্রি, ফ্যাক্টরি, OT রেট ও প্রোফাইল একটি ফাইলে সেভ হবে। পরে Import করে ফিরিয়ে আনা যাবে।</div>
 <div class="btn-row">
 <button onclick="exportBackup()">Export Backup</button>
-<button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup</button>
+<button class="secondary" onclick="importBackup()">Import Backup</button>
 </div>
-<input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackup(this)">
+<input type="file" id="importFile" accept="*/*" class="hidden" onchange="importBackup(this)">
 </div></div></div>
 </div>
 
@@ -1773,108 +1773,62 @@ updateLockoutUI();unlockApp();toast('New PIN saved successfully','ok');
 function exportBackup(){
 const employeeId=String(settings.empId||'').trim();
 if(!employeeId){toast('Backup নেওয়ার আগে Profile থেকে Employee ID দিন','err');return;}
-const data={
-app:'my-conveyance',
-version:2,
-employeeId,
-exportedAt:new Date().toISOString(),
-entries,
-settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0,profilePhoto:settings.profilePhoto||''},
-customFactories,
-rateOverrides
-};
-saveFileNative('my-conveyance-backup-'+today()+'.json',JSON.stringify(data,null,2));
+const data={app:'my-conveyance',version:2,employeeId,exportedAt:new Date().toISOString(),entries,
+settings:{name:settings.name,empId:employeeId,otRate:settings.otRate||0,profilePhoto:settings.profilePhoto||''},customFactories,rateOverrides};
+saveBackupFile('my-conveyance-backup-'+today()+'.json',JSON.stringify(data,null,2));
+}
+function isNativeApp(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());}catch(e){return false;}}
+async function saveBackupFile(filename,text){
+if(isNativeApp()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BackupFiles){
+ try{await window.Capacitor.Plugins.BackupFiles.saveBackup({filename,data:text});toast('Backup File Manager-এ Save করুন','ok');}
+ catch(e){if(!String(e&&e.message||e).toLowerCase().includes('cancel'))toast('Backup save failed: '+(e.message||e),'err');}
+ return;
+}
+const blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Backup file download started','ok');
 }
 
-function isNativeApp(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());}catch(e){return false;}}
-async function saveFileNative(filename,text){
-if(isNativeApp()){
-try{
-const P=window.Capacitor.Plugins;
-const r=await P.Filesystem.writeFile({path:filename,data:text,directory:'CACHE',encoding:'utf8'});
-await P.Share.share({title:filename,dialogTitle:'Save backup',url:r.uri});
-toast('Backup file ready','ok');
-}catch(e){
-const m=String((e&&e.message)||e);
-if(m.toLowerCase().indexOf('cancel')<0)toast('Backup failed: '+m,'err');
-}
-return;
-}
-const blob=new Blob([text],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=filename;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
-toast('Backup file saved','ok');
-}
 function printReport(){
 if(isNativeApp()&&window.Capacitor.Plugins.NativePrint){
 window.Capacitor.Plugins.NativePrint.print().catch(function(e){toast('Print failed: '+((e&&e.message)||e),'err');});
 }else{window.print();}
 }
 
-function importBackup(input){
-const file=input.files&&input.files[0];
-if(!file)return;
-const reader=new FileReader();
-reader.onload=async()=>{
-try{
-const obj=JSON.parse(reader.result);
-if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
-const currentEmployeeId=String(settings.empId||'').trim();
-const backupEmployeeId=String(obj.employeeId||(obj.settings&&obj.settings.empId)||'').trim();
-if(!currentEmployeeId||!backupEmployeeId||normId(currentEmployeeId)!==normId(backupEmployeeId)){
-toast('এই Backup অন্য Employee ID-এর। একই Employee ID দিয়ে Restore করুন','err');
-input.value='';
-return;
+async function importBackup(input){
+ if(!input){
+  if(isNativeApp()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BackupFiles){
+   try{const picked=await window.Capacitor.Plugins.BackupFiles.pickBackup();if(picked&&picked.content)await processBackupText(picked.content,null);}
+   catch(e){if(!String(e&&e.message||e).toLowerCase().includes('cancel'))toast('Import failed: '+(e.message||e),'err');}
+   return;
+  }
+  document.getElementById('importFile').click();return;
+ }
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>processBackupText(String(reader.result||''),input);reader.onerror=()=>{toast('ফাইলটি পড়া যায়নি','err');input.value='';};reader.readAsText(file);
 }
-const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
-if(okEntries.length!==obj.entries.length)throw new Error('bad');
-
-const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,settings.profilePhoto||'',customFactories,rateOverrides]);
-const st=obj.settings||{};
-const nextName=st.name||settings.name;
-const nextEmp=settings.empId||'';
-const nextOt=Number(st.otRate||0);
-const nextProfilePhoto=typeof st.profilePhoto==='string'?st.profilePhoto:(settings.profilePhoto||'');
-const nextCustom=obj.customFactories&&typeof obj.customFactories==='object'?obj.customFactories:{};
-const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOverrides:{};
-const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextProfilePhoto,nextCustom,nextOver]);
-
-if(before===after){toast('Nothing changed');input.value='';return;}
-if(!(await appConfirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?'))){input.value='';return;}
-
-entries=okEntries;
-entries.sort((a,b)=>b.date.localeCompare(a.date));
-settings.name=nextName;
-settings.empId=nextEmp;
-settings.otRate=nextOt;
-settings.profilePhoto=nextProfilePhoto;
-customFactories=nextCustom;
-rateOverrides=nextOver;
-saveData();
-saveSettings();
-saveFactories();
-LS.set('myConveyanceRateOverrides',JSON.stringify(rateOverrides));
-fillSettingsForm();
-renderProfile();
-renderLock();
-buildFactoryOptions();
-renderCustomFactories();
-renderSecurityForm();
-updateOTPreview();
-render();
-toast('Restored','ok');
-}catch(e){
-toast('ফাইলটি সঠিক ব্যাকআপ নয়','err');
-}
-input.value='';
-};
-reader.readAsText(file);
+async function processBackupText(raw,input){
+ try{
+  const obj=JSON.parse(String(raw).replace(/^\uFEFF/, '').trim());
+  if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
+  const currentEmployeeId=String(settings.empId||'').trim();
+  const backupEmployeeId=String(obj.employeeId||(obj.settings&&obj.settings.empId)||'').trim();
+  if(!currentEmployeeId||!backupEmployeeId||normId(currentEmployeeId)!==normId(backupEmployeeId)){toast('এই Backup অন্য Employee ID-এর। একই Employee ID দিয়ে Restore করুন','err');if(input)input.value='';return;}
+  const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
+  if(okEntries.length!==obj.entries.length)throw new Error('bad');
+  const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,settings.profilePhoto||'',customFactories,rateOverrides]);
+  const st=obj.settings||{},nextName=st.name||settings.name,nextEmp=settings.empId||'',nextOt=Number(st.otRate||0);
+  const nextProfilePhoto=typeof st.profilePhoto==='string'?st.profilePhoto:(settings.profilePhoto||'');
+  const nextCustom=obj.customFactories&&typeof obj.customFactories==='object'?obj.customFactories:{};
+  const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOverrides:{};
+  const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextProfilePhoto,nextCustom,nextOver]);
+  if(before===after){toast('Nothing changed');if(input)input.value='';return;}
+  if(!(await appConfirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?'))){if(input)input.value='';return;}
+  entries=okEntries;entries.sort((a,b)=>b.date.localeCompare(a.date));
+  settings.name=nextName;settings.empId=nextEmp;settings.otRate=nextOt;settings.profilePhoto=nextProfilePhoto;
+  customFactories=nextCustom;rateOverrides=nextOver;saveData();saveSettings();saveFactories();
+  LS.set('myConveyanceRateOverrides',JSON.stringify(rateOverrides));fillSettingsForm();renderProfile();renderLock();buildFactoryOptions();renderCustomFactories();renderSecurityForm();updateOTPreview();render();toast('Backup সফলভাবে Restore হয়েছে','ok');
+ }catch(e){toast('ফাইলটি সঠিক My Conveyance Backup নয়','err');}
+ if(input)input.value='';
 }
 
 /* ---------- Profile ---------- */

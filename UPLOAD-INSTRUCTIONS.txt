@@ -1,0 +1,15 @@
+My Conveyance Backup/Restore Fix
+
+Replace these files in the GitHub repository:
+1) index.html -> repository root, replace existing index.html
+2) MainActivity.java -> repository root, replace existing MainActivity.java
+3) BackupFilesPlugin.java -> repository root, add as a new file
+4) build-apk.yml -> .github/workflows/build-apk.yml, replace existing workflow
+
+Keep PrintPlugin.java, package.json, capacitor.config.json, app-icon-512.png and debug.keystore unchanged.
+Then run GitHub Actions -> Build Android APK.
+
+The new native BackupFiles plugin uses Android's system document picker:
+- Export opens Save As / File Manager so the user chooses where to save the JSON.
+- Import opens the Android file picker and reads the selected file directly.
+- Restore continues to enforce the same Employee ID rule.
