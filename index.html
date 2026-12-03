@@ -720,6 +720,66 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 <style id="settings-no-dot">
 .profile-btn.settings-glass-btn:after{display:none!important;content:none!important}
 </style>
+
+<style id="requested-upgrades">
+/* Multi-select records */
+.record-select-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;margin:12px 0;border:1px solid rgba(75,125,180,.2);border-radius:14px;background:rgba(255,255,255,.62)}
+.record-select-toolbar .select-all-label{display:flex;align-items:center;gap:7px;margin:0;font-weight:700}
+.record-select-toolbar input,.mrec-select input{width:18px;height:18px;accent-color:#2869d8}
+.record-select-toolbar span{font-size:12px;color:#60748a;margin-right:auto}
+.record-select-toolbar button{padding:9px 13px;font-size:12px}
+.record-select-toolbar button:disabled{opacity:.4;cursor:not-allowed}
+.mrec{position:relative;padding-left:34px!important}
+.mrec-select{position:absolute;left:10px;top:19px;z-index:2}
+.mrec-select input{width:18px;height:18px;accent-color:#2869d8}
+.lock-card #forgotPinBtn{display:inline-block!important}
+.lock-card #fpVerifyStep,#lockCard #fpNewStep{text-align:left}
+.lock-card #fpVerifyStep h3,#lockCard #fpNewStep h3{text-align:center;color:#17345f}
+.lock-card #fpNewStep .sub{font-size:13px;margin:0 0 14px}
+/* Professional report layout */
+.rpt{border:1.5px solid #254b78!important;border-radius:12px!important;overflow:hidden;background:#fff!important;color:#1c2d42!important;box-shadow:0 8px 28px rgba(25,55,90,.10)!important;font-family:Georgia,'Times New Roman',serif}
+.rpt-head{padding:22px 24px!important;background:linear-gradient(120deg,#123b68,#2479b8)!important;color:#fff!important;border-bottom:4px solid #54c6df!important;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.rpt-brand{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2.5px;font-weight:800;color:#d9f5ff!important}
+.rpt-title{font-family:Georgia,serif!important;font-size:25px!important;font-weight:700!important;color:#fff!important;margin-top:7px}
+.rpt-period{border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:10px 13px;text-align:right;color:#fff}
+.rpt-period small,.rpt-period b{display:block;color:#fff}
+.rpt-body{padding:20px 22px!important;background:#fff!important}
+.rpt-info{border:1px solid #cbd8e6!important;border-radius:8px!important;background:#f7fafd!important;padding:13px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rpt-info small{display:block;color:#65788d;font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.rpt-info b{font:700 13px Georgia,serif;color:#1c3655}
+.rpt-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.rpt-days>div{border:1px solid #cbd8e6;border-radius:7px;padding:10px 5px;text-align:center;background:#f4f8fc}
+.rpt-days b{display:block;color:#155b96;font:700 21px Georgia,serif}
+.rpt-days small{font:10px Arial,sans-serif;color:#60748a}
+.rpt-h{font:700 15px Georgia,serif;color:#173d68;padding:10px 0 7px;border-bottom:2px solid #2e83b9;margin:12px 0 8px}
+.rpt table{width:100%;border-collapse:collapse;min-width:0;font:11px Arial,sans-serif}
+.rpt th{background:#e8f1f8;color:#173d68;font-weight:700;border:1px solid #b9cada;padding:8px 6px}
+.rpt td{border:1px solid #ccd7e2;padding:7px 6px;color:#27384b;vertical-align:top}
+.rpt tbody tr:nth-child(even){background:#f7fafd}
+.rpt-summary{margin-top:14px}
+.rpt-summary .sum-box{margin-left:auto;max-width:340px;border:1px solid #c3d2e1!important;border-radius:8px!important;padding:12px!important;background:#f8fbfe!important}
+.rpt-summary .row{display:flex;justify-content:space-between;gap:15px;padding:5px 2px;font:12px Arial,sans-serif;color:#40546b}
+.rpt-summary .sum-grand{border-top:2px solid #2b6fa5;margin-top:8px;padding:10px 2px 2px;display:flex;justify-content:space-between;color:#123b68;font:700 16px Georgia,serif}
+.rpt-sign{display:flex;justify-content:space-between;gap:45px;margin:38px 10px 20px;font:11px Arial,sans-serif;color:#40546b}
+.rpt-sign div{border-top:1px solid #667d93;padding-top:7px;width:42%;text-align:center}
+.rpt-foot{text-align:center;border-top:1px solid #cbd8e6;padding:10px;color:#6a7e92;font:9px Arial,sans-serif;letter-spacing:.5px}
+@page{size:A4;margin:13mm 12mm 18mm}
+@page{@bottom-center{content:"Page " counter(page) " of " counter(pages);font:9pt Arial,sans-serif;color:#53677c}}
+@media print{
+ body{font-family:Arial,sans-serif!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .rpt{border:1.5px solid #254b78!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;break-inside:auto}
+ .rpt-head,.rpt-days>div,.rpt th,.rpt-info,.rpt-summary .sum-box{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .rpt-head{padding:14px 18px!important}
+ .rpt-body{padding:14px 16px!important}
+ .rpt table{font-size:9px!important}
+ .rpt th,.rpt td{padding:5px 4px!important}
+ .rpt-sign{margin-top:30px}
+ .rpt-foot{margin-top:10px}
+ .rpt tr{break-inside:avoid}
+ .record-select-toolbar,.mrec-select{display:none!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -736,20 +796,24 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 <div id="lockCountdown" class="lock-countdown hidden" aria-live="polite"></div>
 <div id="lockRecoveryHint" class="lock-recovery-hint hidden">অনেকবার ভুল PIN দেওয়া হয়েছে। Forgot PIN? অপশন ব্যবহার করে PIN রিসেট করুন।</div>
 <button type="button" id="loginBtn" class="full" onclick="tryUnlock()">Login</button>
-<button type="button" id="forgotPinBtn" class="linkbtn hidden" onclick="showForgot()">Forgot PIN?</button>
+<button type="button" id="forgotPinBtn" class="linkbtn" onclick="showForgot()">Forgot Password?</button>
 </div>
 <div id="lockForgot" class="hidden">
-<h3 style="margin:6px 0 0">Reset PIN</h3>
+<div id="fpVerifyStep">
+<h3 style="margin:6px 0 12px">Verify Your Identity</h3>
 <label>User ID (Employee ID)</label>
 <input type="text" id="fpUser" autocomplete="off" placeholder="Your Employee ID">
 <div id="fpQuestions"></div>
+<div class="btn-row"><button type="button" onclick="verifyRecoveryAnswers()">Verify Answers</button><button type="button" class="cancel" onclick="backToPin()">Cancel</button></div>
+</div>
+<div id="fpNewStep" class="hidden">
+<h3 style="margin:6px 0 12px">Set New PIN</h3>
+<p class="sub">Identity verified. Create your new 4–6 digit PIN.</p>
 <label>New PIN (4–6 digits)</label>
-<input type="password" inputmode="numeric" maxlength="6" id="fpNew" autocomplete="off">
+<input type="password" inputmode="numeric" maxlength="6" id="fpNew" autocomplete="new-password">
 <label>Confirm New PIN</label>
-<input type="password" inputmode="numeric" maxlength="6" id="fpNew2" autocomplete="off">
-<div class="btn-row">
-<button onclick="resetPin()">Reset PIN</button>
-<button class="cancel" onclick="backToPin()">Cancel</button>
+<input type="password" inputmode="numeric" maxlength="6" id="fpNew2" autocomplete="new-password">
+<div class="btn-row"><button type="button" onclick="resetPin()">Save New PIN</button><button type="button" class="cancel" onclick="backToPin()">Cancel</button></div>
 </div>
 </div>
 </div>
@@ -1523,6 +1587,7 @@ if(Date.now()>=lockUntil)btn.disabled=false;
 }
 }
 
+let pendingRecoveryQuestions=null;
 function showForgot(){
 const box=document.getElementById('fpQuestions');
 const qs=Array.isArray(settings.questions)?settings.questions:[];
@@ -1530,76 +1595,69 @@ box.innerHTML=qs.map((q,i)=>`<label>${escapeHTML(q.q)}</label><input type="text"
 const missing=Math.max(0,3-qs.length);
 for(let i=0;i<missing;i++){
 const idx=qs.length+i;
-box.innerHTML+=`<label>Additional security question ${i+1}</label><select id="fpNewQ${idx}">${QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('')}</select><input type="text" id="fpNewA${idx}" autocomplete="off" placeholder="Your answer">`;
+box.innerHTML+=`<label>Choose security question ${i+1}</label><select id="fpNewQ${idx}">${QUESTIONS.map(q=>`<option value="${escapeHTML(q)}">${escapeHTML(q)}</option>`).join('')}</select><input type="text" id="fpNewA${idx}" autocomplete="off" placeholder="Your answer">`;
 }
-if(qs.length===0)box.innerHTML='<div class="err-msg">Security questions are not configured. PIN recovery is unavailable.</div>';
-['fpUser','fpNew','fpNew2'].forEach(id=>document.getElementById(id).value='');
+if(qs.length===0)box.innerHTML='<div class="err-msg">Security questions are not configured. Please contact the app administrator to recover your PIN.</div>';
+document.getElementById('fpUser').value='';
+document.getElementById('fpNew').value='';document.getElementById('fpNew2').value='';
+document.getElementById('fpVerifyStep').classList.remove('hidden');
+document.getElementById('fpNewStep').classList.add('hidden');
+pendingRecoveryQuestions=null;
 clearErrs(document.getElementById('lockCard'));
 document.getElementById('lockMain').classList.add('hidden');
 document.getElementById('lockForgot').classList.remove('hidden');
 }
-
 function backToPin(){
 clearErrs(document.getElementById('lockCard'));
 document.getElementById('lockForgot').classList.add('hidden');
 document.getElementById('lockMain').classList.remove('hidden');
+document.getElementById('fpVerifyStep').classList.remove('hidden');
+document.getElementById('fpNewStep').classList.add('hidden');
+pendingRecoveryQuestions=null;
 }
-
-async function resetPin(){
-const card=document.getElementById('lockCard');
-clearErrs(card);
+async function verifyRecoveryAnswers(){
+const card=document.getElementById('lockCard');clearErrs(card);
 const userEl=document.getElementById('fpUser');
-const n1=document.getElementById('fpNew'),n2=document.getElementById('fpNew2');
 const qs=Array.isArray(settings.questions)?settings.questions:[];
 const inputs=[...document.querySelectorAll('.fp-ans')];
-const answers=[];
-
-if(!userEl.value.trim())setErr(userEl,MSG_FILL);
-else if(normId(userEl.value)!==normId(settings.empId))setErr(userEl,'User ID মিলছে না');
-if(qs.length===0)setErr(userEl,'Security questions configured নেই');
-
+const newItems=[];let valid=true;
+if(!userEl.value.trim()){setErr(userEl,MSG_FILL);valid=false;}
+else if(normId(userEl.value)!==normId(settings.empId)){setErr(userEl,'User ID মিলছে না');valid=false;}
+if(!qs.length){toast('Security questions configured নেই','err');return;}
 for(const inp of inputs){
 const q=qs[Number(inp.dataset.i)];
-if(!inp.value.trim())setErr(inp,MSG_FILL);
-else if(q&&await ansHash(inp.value,settings.qSalt)!==q.h)setErr(inp,'উত্তর মিলছে না');
-answers[Number(inp.dataset.i)]=inp.value.trim();
+if(!inp.value.trim()){setErr(inp,MSG_FILL);valid=false;}
+else if(q&&await ansHash(inp.value,settings.qSalt)!==q.h){setErr(inp,'উত্তর মিলছে না');valid=false;}
 }
-
-const used=qs.map(q=>q.q),added=[];
+const used=qs.map(q=>q.q);
 for(let i=qs.length;i<3;i++){
 const qEl=document.getElementById('fpNewQ'+i),aEl=document.getElementById('fpNewA'+i);
 if(!qEl||!aEl)continue;
-if(!aEl.value.trim())setErr(aEl,MSG_FILL);
-if(used.includes(qEl.value))setErr(qEl,'একই প্রশ্ন দুইবার নেওয়া যাবে না');
-used.push(qEl.value);
-added.push({q:qEl.value,a:aEl.value.trim()});
+if(!aEl.value.trim()){setErr(aEl,MSG_FILL);valid=false;}
+if(used.includes(qEl.value)){setErr(qEl,'একই প্রশ্ন দুইবার নেওয়া যাবে না');valid=false;}
+used.push(qEl.value);newItems.push({q:qEl.value,a:aEl.value.trim()});
 }
-
+if(!valid||card.querySelector('.invalid')){focusInvalid(card);return;}
+pendingRecoveryQuestions=qs.map((q,i)=>({q:q.q,a:inputs[i].value.trim()})).concat(newItems);
+document.getElementById('fpVerifyStep').classList.add('hidden');
+document.getElementById('fpNewStep').classList.remove('hidden');
+}
+async function resetPin(){
+const card=document.getElementById('lockCard');clearErrs(card);
+const n1=document.getElementById('fpNew'),n2=document.getElementById('fpNew2');
+if(!pendingRecoveryQuestions){toast('আগে security questions verify করুন','err');return;}
 if(!n1.value)setErr(n1,MSG_FILL);
 else if(!/^\d{4,6}$/.test(n1.value))setErr(n1,'৪ থেকে ৬ সংখ্যার PIN দিন');
 if(!n2.value)setErr(n2,MSG_FILL);
 else if(n1.value!==n2.value)setErr(n2,'PIN দুটি মিলছে না');
-
 if(card.querySelector('.invalid')){focusInvalid(card);return;}
-
-if(qs.length<3){
-const all=[];
-for(let i=0;i<qs.length;i++)all.push({q:qs[i].q,a:answers[i]});
-all.push(...added);
-if(all.length!==3){toast('তিনটি নিরাপত্তা প্রশ্ন পূরণ করুন','err');return;}
 const qSalt=newSalt(),newQuestions=[];
-for(const item of all)newQuestions.push({q:item.q,h:await ansHash(item.a,qSalt)});
-settings.qSalt=qSalt;
-settings.questions=newQuestions;
-}
-
-settings.pinSalt=newSalt();
-settings.pinHash=await pinHash(n1.value,settings.pinSalt);
-settings.pinLen=n1.value.length;
-saveSettings();
-backToPin();
-unlockApp();
-toast('PIN reset হয়েছে','ok');
+for(const item of pendingRecoveryQuestions)newQuestions.push({q:item.q,h:await ansHash(item.a,qSalt)});
+settings.qSalt=qSalt;settings.questions=newQuestions;
+settings.pinSalt=newSalt();settings.pinHash=await pinHash(n1.value,settings.pinSalt);settings.pinLen=n1.value.length;
+saveSettings();pendingRecoveryQuestions=null;backToPin();
+wrongTries=0;lockUntil=0;if(lockTimer){clearInterval(lockTimer);lockTimer=null;}
+updateLockoutUI();unlockApp();toast('New PIN saved successfully','ok');
 }
 
 /* ---------- Backup & Restore ---------- */
@@ -2445,6 +2503,7 @@ el.classList.toggle('open',Number(el.dataset.id)===openRec);
 }
 
 function renderMonth(){
+selectedRecordIds=new Set();
 const month=document.getElementById('monthPicker').value;
 const target=document.getElementById('monthRecords');
 const data=month?monthData(month):[];
@@ -2460,7 +2519,8 @@ target.innerHTML=`
 <div class="month-sum">
 <div><small>Entries</small><b>${data.length}</b></div>
 <div><small>Month Total</small><b>${money(sm.grandTotal)}</b></div>
-</div>`+data.map(e=>{
+</div>
+<div class="record-select-toolbar no-print"><label class="select-all-label"><input type="checkbox" id="selectAllRecords" onchange="selectAllMonthRecords(this.checked)"> Select all</label><span id="selectedRecordCount">0 selected</span><button type="button" class="danger" id="deleteSelectedBtn" class="danger hidden" disabled onclick="deleteSelectedRecords()">Delete Selected</button></div>`+data.map(e=>{
 const ot=Number(e.otAmount||0);
 const night=Number(e.nightBill||0);
 const dailyTotal=Number(e.amount||0)+ot+night;
@@ -2473,6 +2533,7 @@ const duty=(e.status==='Factory'&&e.factory)
 
 return `
 <div class="mrec${openRec===id?' open':''}" data-id="${id}">
+<div class="mrec-select no-print"><input type="checkbox" class="record-select" value="${id}" aria-label="Select record ${escapeHTML(dt.day)}" onchange="updateSelectedRecordCount()"></div>
 <button class="mrec-head" onclick="toggleRec(${id})">
 <span class="mrec-date"><b>${escapeHTML(dt.day)}</b><small>${escapeHTML(dt.wk)}</small></span>
 <span class="mrec-mid">${duty}</span>
@@ -2493,6 +2554,30 @@ ${e.remarks?`<div class="kv"><span>Remarks</span><b>${escapeHTML(e.remarks)}</b>
 <div class="mrec-updated" data-ts="${ts}">${escapeHTML(agoText(ts))}</div>
 </div>`;
 }).join('');
+}
+
+let selectedRecordIds=new Set();
+function updateSelectedRecordCount(){
+const checks=[...document.querySelectorAll('#monthRecords .record-select')];
+selectedRecordIds=new Set(checks.filter(x=>x.checked).map(x=>Number(x.value)));
+const count=selectedRecordIds.size;
+const countEl=document.getElementById('selectedRecordCount');
+const del=document.getElementById('deleteSelectedBtn');
+if(countEl)countEl.textContent=count+' selected';
+if(del){del.disabled=count===0;del.classList.toggle('hidden',count===0);}
+const all=document.getElementById('selectAllRecords');
+if(all){all.checked=checks.length>0&&checks.every(x=>x.checked);all.indeterminate=count>0&&count<checks.length;}
+}
+function selectAllMonthRecords(checked){
+document.querySelectorAll('#monthRecords .record-select').forEach(x=>x.checked=checked);
+updateSelectedRecordCount();
+}
+async function deleteSelectedRecords(){
+const ids=[...selectedRecordIds];
+if(!ids.length)return;
+if(!(await appConfirm(`Delete ${ids.length} selected record(s)? This cannot be undone.`)))return;
+entries=entries.filter(e=>!selectedRecordIds.has(Number(e.id)));
+selectedRecordIds.clear();saveData();renderMonth();render();toast(ids.length+' record(s) deleted','ok');
 }
 
 function fmtDate(iso){
@@ -2551,7 +2636,7 @@ target.innerHTML=`
 <div class="rpt">
 <div class="rpt-head">
 <div>
-<div class="rpt-brand">My Conveyance</div>
+<div class="rpt-brand">MY CONVEYANCE</div>
 <div class="rpt-title">Monthly Conveyance Report</div>
 </div>
 <div class="rpt-period"><small>Report Period</small><b>${escapeHTML(monthLabel(month))}</b></div>
@@ -2605,7 +2690,7 @@ target.innerHTML=`
 <div>Authorized Signature</div>
 </div>
 
-<div class="rpt-foot">Designed &amp; Developed by FH Farhad</div>
+<div class="rpt-foot">MY CONVEYANCE · Monthly Attendance &amp; Conveyance Statement</div>
 </div>
 </div>`;
 }
