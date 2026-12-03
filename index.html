@@ -100,6 +100,19 @@ button:active{transform:scale(.96);filter:brightness(.95)}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 input,select,textarea{transition:border-color .2s ease,box-shadow .25s ease}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.factory-picker-trigger{width:100%;margin-top:7px;background:#fff;color:var(--text);border:1px solid var(--border);padding:13px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.factory-picker-trigger .picker-caret{color:var(--muted)}
+.factory-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,27,48,.48);display:flex;align-items:center;justify-content:center;padding:18px}
+.factory-modal.hidden{display:none!important}
+.factory-dialog{width:min(360px,88vw);max-height:60vh;display:flex;flex-direction:column;background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);border-radius:17px;box-shadow:0 18px 55px rgba(15,35,75,.28);padding:15px;overflow:hidden;animation:pageIn .2s ease}
+.factory-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.factory-dialog-head strong{font-size:16px}
+.factory-close{width:34px;height:34px;padding:0;border-radius:50%;background:#edf3ff;color:#234477;font-size:21px;line-height:1}
+.factory-search{margin:0 0 10px;flex-shrink:0}
+.factory-results{overflow:auto;min-height:70px;overscroll-behavior:contain}
+.factory-result{width:100%;display:block;text-align:left;background:#f5f8ff;color:var(--text);margin:5px 0;padding:11px 12px;border:1px solid #e6edf9;font-weight:600}
+.factory-result small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.factory-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px}
 .profile-menu{opacity:0;visibility:hidden;transform:translateY(-8px) scale(.92);transform-origin:top right;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s .28s}
 .profile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s}
 .profile-btn:active{transform:scale(.95)}
@@ -367,6 +380,7 @@ header{top:env(safe-area-inset-top,0px)}
 
 <label>Duty Status</label>
 <select id="status" onchange="statusChanged()">
+<option value="">Select Duty Status</option>
 <option>Dhaka Center</option>
 <option>Factory</option>
 <option>Personal Leave</option>
@@ -376,9 +390,17 @@ header{top:env(safe-area-inset-top,0px)}
 
 <div id="factoryBox" class="hidden">
 <label>Select Factory</label>
-<select id="factory" onchange="factoryChanged()">
+<button type="button" id="factoryPickerOpen" class="factory-picker-trigger" onclick="openFactoryPicker()"><span id="factoryPickerLabel">Select Factory</span><span class="picker-caret">⌄</span></button>
+<select id="factory" class="hidden" onchange="factoryChanged()" aria-hidden="true" tabindex="-1">
 <option value="">Select Factory</option>
 </select>
+</div>
+<div id="factoryPickerModal" class="factory-modal hidden" role="dialog" aria-modal="true" aria-labelledby="factoryPickerTitle" onclick="if(event.target===this)closeFactoryPicker()">
+<div class="factory-dialog">
+<div class="factory-dialog-head"><strong id="factoryPickerTitle">Select Factory</strong><button type="button" class="factory-close" aria-label="Close" onclick="closeFactoryPicker()">×</button></div>
+<input type="search" id="factorySearch" class="factory-search" placeholder="Search factory..." oninput="renderFactoryPickerResults()" autocomplete="off">
+<div id="factoryPickerResults" class="factory-results"></div>
+</div>
 </div>
 
 <label>Conveyance Amount (৳)</label>
@@ -1379,8 +1401,41 @@ const cur=selected!==undefined?selected:sel.value;
 const r=allRates();
 sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
 sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+const pickerLabel=document.getElementById('factoryPickerLabel');
+if(pickerLabel)pickerLabel.textContent=sel.value||'Select Factory';
 buildEditFactoryOptions();
 }
+
+function openFactoryPicker(){
+const modal=document.getElementById('factoryPickerModal');
+const search=document.getElementById('factorySearch');
+search.value='';
+renderFactoryPickerResults();
+modal.classList.remove('hidden');
+setTimeout(()=>search.focus(),30);
+}
+function closeFactoryPicker(){
+document.getElementById('factoryPickerModal').classList.add('hidden');
+}
+function renderFactoryPickerResults(){
+const query=(document.getElementById('factorySearch').value||'').trim().toLowerCase();
+const results=document.getElementById('factoryPickerResults');
+const r=allRates();
+const names=Object.keys(r).filter(n=>n.toLowerCase().includes(query)).sort((a,b)=>a.localeCompare(b));
+if(!names.length){results.innerHTML='<div class="factory-empty">No matching factory found</div>';return;}
+results.innerHTML=names.map(n=>`<button type="button" class="factory-result" data-factory="${escapeHTML(n)}">${escapeHTML(n)}<small>Conveyance: ${money(r[n])}</small></button>`).join('');
+results.querySelectorAll('[data-factory]').forEach(btn=>btn.addEventListener('click',()=>chooseFactory(btn.getAttribute('data-factory'))));
+}
+function chooseFactory(name){
+const sel=document.getElementById('factory');
+if(!Object.prototype.hasOwnProperty.call(allRates(),name))return;
+sel.value=name;
+factoryChanged();
+clearErr(sel);
+clearErr(document.getElementById('factoryPickerOpen'));
+closeFactoryPicker();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFactoryPicker();});
 
 function saveFactories(){
 LS.set('myConveyanceFactories',JSON.stringify(customFactories));
@@ -1492,6 +1547,7 @@ document.getElementById('amount').addEventListener('input',updateDailyPreview);
 
 function statusChanged(){
 document.getElementById('factory').value='';
+document.getElementById('factoryPickerLabel').textContent='Select Factory';
 clearErrs(document.getElementById('entryCard'));
 checkStatus();
 }
@@ -1520,12 +1576,19 @@ nightEnd.value='';
 
 if(inside||zero){
 amount.value=0;
+amount.readOnly=true;
 amount.disabled=true;
 }else if(factory){
 amount.disabled=false;
+amount.readOnly=true;
 factoryChanged();
+}else if(!status){
+amount.value='';
+amount.readOnly=true;
+amount.disabled=true;
 }else{
 amount.disabled=false;
+amount.readOnly=false;
 amount.value=0;
 }
 updateOTPreview();
@@ -1534,11 +1597,15 @@ updateOTPreview();
 function factoryChanged(){
 const name=document.getElementById('factory').value;
 const amount=document.getElementById('amount');
+const label=document.getElementById('factoryPickerLabel');
 if(name){
-amount.value=allRates()[name];
+amount.value=allRates()[name]??'';
+label.textContent=name;
 }else{
 amount.value='';
+label.textContent='Select Factory';
 }
+amount.readOnly=true;
 updateDailyPreview();
 }
 
@@ -1551,6 +1618,7 @@ const card=document.getElementById('entryCard');
 clearErrs(card);
 
 const dateEl=document.getElementById('date');
+const statusEl=document.getElementById('status');
 const factoryEl=document.getElementById('factory');
 const amountEl=document.getElementById('amount');
 const otEl=document.getElementById('otHours');
@@ -1565,7 +1633,8 @@ const amount=needAmount?Number(amountRaw):0;
 const remarks=document.getElementById('remarks').value.trim();
 
 if(!date)setErr(dateEl,MSG_SELECT);
-if(status==='Factory'&&!factory)setErr(factoryEl,MSG_SELECT);
+if(!status)setErr(statusEl,MSG_SELECT);
+if(status==='Factory'&&!factory)setErr(document.getElementById('factoryPickerOpen'),MSG_SELECT);
 if(needAmount&&(amountRaw===''||!Number.isFinite(amount)||amount<0))setErr(amountEl,MSG_FILL);
 
 const otRaw=otEl.value;
@@ -1631,7 +1700,7 @@ toast('Nothing changed');
 
 function clearForm(){
 document.getElementById('date').value='';
-document.getElementById('status').value='Dhaka Center';
+document.getElementById('status').value='';
 document.getElementById('factory').value='';
 document.getElementById('amount').value='';
 document.getElementById('remarks').value='';
@@ -1662,6 +1731,7 @@ document.getElementById('nightEnd').value=e.nightEnd||'';
 
 checkStatus();
 document.getElementById('amount').value=e.amount;
+if(e.status==='Factory')document.getElementById('amount').readOnly=true;
 updateOTPreview();
 document.getElementById('saveBtn').textContent='Update Entry';
 window.scrollTo(0,0);
