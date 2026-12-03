@@ -3,6 +3,7 @@ package com.myconveyance.app;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,6 +20,11 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
 
         getWindow().getDecorView().setBackgroundColor(Color.WHITE);
+        // Request 120 Hz where supported; Android may still choose a lower rate.
+        WindowManager.LayoutParams windowParams = getWindow().getAttributes();
+        windowParams.preferredRefreshRate = 120f;
+        getWindow().setAttributes(windowParams);
+
         WindowInsetsControllerCompat controller =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         controller.setAppearanceLightStatusBars(true);
