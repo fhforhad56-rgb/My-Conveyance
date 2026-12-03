@@ -667,6 +667,59 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 }
 </style>
 
+
+<style id="dashboard-glass-v3">
+/* Settings: frosted glass app-icon (reference style) */
+.profile-btn.settings-glass-btn{
+  width:58px!important;height:58px!important;min-width:58px!important;border-radius:22px!important;
+  background:linear-gradient(140deg,rgba(150,185,255,.55) 0%,rgba(120,140,235,.38) 50%,rgba(222,170,255,.50) 100%)!important;
+  border:1.5px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 10px 24px rgba(92,104,214,.28),0 0 0 3px rgba(255,255,255,.18),
+    inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(118,92,214,.22),inset 0 0 14px rgba(255,255,255,.35)!important;
+}
+.profile-btn.settings-glass-btn:before{left:9px!important;top:5px!important;width:30px!important;height:10px!important;background:rgba(255,255,255,.7)!important}
+.settings-glass-icon{width:42px!important;height:42px!important;filter:drop-shadow(0 2px 5px rgba(70,70,190,.35)) drop-shadow(0 0 4px rgba(255,255,255,.55))!important}
+
+/* Attendance tiles: glass badge icons matched to each label */
+.tile:after{display:none!important}
+.tile .tile-icon.visual-icon{width:62px!important;height:62px!important;right:12px!important;bottom:12px!important;opacity:1!important;
+  filter:drop-shadow(0 6px 9px rgba(54,92,128,.22))!important}
+.tile-working{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(170,205,255,.34))!important}
+.tile-inside{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(170,225,240,.34))!important}
+.tile-leave{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,226,160,.34))!important}
+.tile-absent{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,189,202,.34))!important}
+@media(max-width:380px){.tile .tile-icon.visual-icon{width:54px!important;height:54px!important;right:8px!important}}
+</style>
+<style id="settings-bell-style">
+/* Settings button: round translucent glass, outline icon, red dot (notification-icon style) */
+.profile-btn.settings-glass-btn{
+  width:50px!important;height:50px!important;min-width:50px!important;border-radius:50%!important;
+  background:linear-gradient(145deg,rgba(78,148,255,.78),rgba(50,118,238,.72))!important;
+  border:1.5px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 6px 16px rgba(45,105,215,.30),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 12px rgba(255,255,255,.14)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;overflow:visible!important;
+}
+.profile-btn.settings-glass-btn:before{display:none!important}
+.settings-glass-icon{width:27px!important;height:27px!important;filter:none!important}
+.profile-btn.settings-glass-btn:after{
+  right:9px!important;top:9px!important;width:12px!important;height:12px!important;
+  background:#e8453c!important;border:1.5px solid rgba(255,255,255,.9)!important;box-shadow:none!important;
+}
+</style>
+<style id="settings-clear-glass">
+/* Clear glass: app background shows through; icon uses app blue so it stays visible */
+.profile-btn.settings-glass-btn{
+  background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.08))!important;
+  border:1.5px solid rgba(255,255,255,.85)!important;
+  box-shadow:0 6px 16px rgba(60,110,190,.14),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 12px rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(150%)!important;backdrop-filter:blur(8px) saturate(150%)!important;
+}
+.settings-glass-icon path,.settings-glass-icon circle{stroke:#3f78e0!important}
+.settings-glass-icon{filter:drop-shadow(0 1px 2px rgba(255,255,255,.7))!important}
+</style>
+<style id="settings-no-dot">
+.profile-btn.settings-glass-btn:after{display:none!important;content:none!important}
+</style>
 </head>
 <body>
 
@@ -714,17 +767,7 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 <button class="profile-btn settings-glass-btn" id="profileBtn" aria-label="Open Settings" title="Settings" onclick="toggleProfileMenu(event)">
 <span class="avatar settings-hidden" id="avatar">F</span>
 <span class="pname settings-hidden" id="profileName">Md Farhad Mia</span>
-<svg class="settings-glass-icon" viewBox="0 0 64 64" aria-hidden="true">
- <defs>
-  <linearGradient id="gearGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67d6f5"/><stop offset=".48" stop-color="#5688ed"/><stop offset="1" stop-color="#9c7cf5"/></linearGradient>
-  <linearGradient id="gearShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
- </defs>
- <circle cx="32" cy="32" r="29" fill="url(#gearGlass)" fill-opacity=".30" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
- <path d="M27 8h10l1.6 6.2a19 19 0 0 1 4.2 2.4l6-2.1 5 8.7-4.5 4.5a19 19 0 0 1 0 4.8l4.5 4.5-5 8.7-6-2.1a19 19 0 0 1-4.2 2.4L37 53H27l-1.6-6.2a19 19 0 0 1-4.2-2.4l-6 2.1-5-8.7 4.5-4.5a19 19 0 0 1 0-4.8l-4.5-4.5 5-8.7 6 2.1a19 19 0 0 1 4.2-2.4L27 8Z" transform="translate(0 1)" fill="url(#gearGlass)" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
- <circle cx="32" cy="33" r="9.5" fill="rgba(255,255,255,.8)" stroke="#fff" stroke-width="2"/>
- <circle cx="32" cy="33" r="4.2" fill="#5688ed"/>
- <path d="M17 15c8-7 22-8 31-1" fill="none" stroke="url(#gearShine)" stroke-width="3" stroke-linecap="round"/>
-</svg>
+<svg class="settings-glass-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M28.50 17.41 L29.20 11.19 L34.80 11.19 L35.50 17.41 L39.84 19.21 L44.74 15.31 L48.69 19.26 L44.79 24.16 L46.59 28.50 L52.81 29.20 L52.81 34.80 L46.59 35.50 L44.79 39.84 L48.69 44.74 L44.74 48.69 L39.84 44.79 L35.50 46.59 L34.80 52.81 L29.20 52.81 L28.50 46.59 L24.16 44.79 L19.26 48.69 L15.31 44.74 L19.21 39.84 L17.41 35.50 L11.19 34.80 L11.19 29.20 L17.41 28.50 L19.21 24.16 L15.31 19.26 L19.26 15.31 L24.16 19.21Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="7.5" fill="none" stroke="#fff" stroke-width="4"/></svg>
 </button>
 <div class="profile-menu" id="profileMenu">
 <div class="menu-name">Signed in as<b id="menuName">Md Farhad Mia</b></div>
@@ -760,10 +803,10 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 
 <div class="dash-title">Attendance this month</div>
 <div class="tiles">
-<div class="glass tile tile-working"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="workBars" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8bb8ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="8" y="39" width="8" height="24" rx="4" fill="#9fc5ff" opacity=".72"/><rect x="21" y="28" width="8" height="35" rx="4" fill="#6ea8ff" opacity=".82"/><rect x="34" y="15" width="8" height="48" rx="4" fill="url(#workBars)"/><rect x="47" y="24" width="8" height="39" rx="4" fill="#5c9aff" opacity=".82"/><rect x="60" y="34" width="6" height="29" rx="3" fill="#a9ccff" opacity=".72"/><path d="M8 64h59" stroke="#2f73d7" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/></svg></div>
-<div class="glass tile tile-inside"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="insideFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70d8ed"/><stop offset="1" stop-color="#167acb"/></linearGradient></defs><path d="M12 24c0-5 5-8 11-6 8 3 18 3 26 0 6-2 11 1 11 6v20c0 10-10 17-24 17S12 54 12 44Z" fill="#b9eaf4" opacity=".36"/><path d="M12 34c8-4 14 2 22 0s14-5 26-1v11c0 10-10 17-24 17S12 54 12 44Z" fill="url(#insideFill)" opacity=".94"/><path d="M15 28c9-5 17 2 25-1 7-2 12-4 18-2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M20 17c8-5 23-6 32-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg></div>
-<div class="glass tile tile-leave"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="leaveArc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd77b"/><stop offset="1" stop-color="#e18b19"/></linearGradient></defs><path d="M12 48a25 25 0 1 1 48 0" fill="none" stroke="#f5dcae" stroke-width="9" stroke-linecap="round"/><path d="M12 48a25 25 0 0 1 34-23" fill="none" stroke="url(#leaveArc)" stroke-width="9" stroke-linecap="round"/><path d="M36 47l13-14" stroke="#c98216" stroke-width="3.5" stroke-linecap="round"/><circle cx="36" cy="47" r="5" fill="#fff" stroke="#e6a53b" stroke-width="3"/><path d="M17 57h38" stroke="#e6ad4d" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></svg></div>
-<div class="glass tile tile-absent"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="absentWave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7a6b4"/><stop offset="1" stop-color="#df536b"/></linearGradient></defs><path d="M7 49c8 0 8-15 16-15s8 20 16 20 8-29 16-29 8 18 10 18v16H7Z" fill="url(#absentWave)" opacity=".24"/><path d="M7 49c8 0 8-15 16-15s8 20 16 20 8-29 16-29 8 18 10 18" fill="none" stroke="url(#absentWave)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 61h54" stroke="#df536b" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><circle cx="55" cy="25" r="4" fill="#f7a6b4" stroke="#fff" stroke-width="1.5"/></svg></div>
+<div class="glass tile tile-working"><div class="tile-label"><i class="dot d-blue"></i>Working Days</div><strong id="working">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="twP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa2ff" stop-opacity=".42"/><stop offset="1" stop-color="#2455d6" stop-opacity=".16"/></linearGradient><linearGradient id="twS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa2ff"/><stop offset="1" stop-color="#2455d6"/></linearGradient><linearGradient id="twH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="6" y="6" width="60" height="60" rx="20" fill="url(#twP)" stroke="#fff" stroke-opacity=".95" stroke-width="1.6"/><path d="M14 22c2-9 10-13 22-13s18 3 22 8" fill="none" stroke="url(#twH)" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="url(#twP)" stroke="url(#twS)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="29" width="34" height="23" rx="6" fill-opacity="1"/><path d="M29 29v-3.5a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4V29" fill="none"/><path d="M19 39h34" fill="none"/><rect x="32" y="36" width="8" height="6" rx="2" fill="#fff" fill-opacity=".9"/></g></svg></div>
+<div class="glass tile tile-inside"><div class="tile-label"><i class="dot d-slate"></i>In-house Days</div><strong id="inside">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="tiP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd6e8" stop-opacity=".42"/><stop offset="1" stop-color="#1b78c4" stop-opacity=".16"/></linearGradient><linearGradient id="tiS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd6e8"/><stop offset="1" stop-color="#1b78c4"/></linearGradient><linearGradient id="tiH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="6" y="6" width="60" height="60" rx="20" fill="url(#tiP)" stroke="#fff" stroke-opacity=".95" stroke-width="1.6"/><path d="M14 22c2-9 10-13 22-13s18 3 22 8" fill="none" stroke="url(#tiH)" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="url(#tiP)" stroke="url(#tiS)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36 36 20l18 16v14a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4Z"/><path d="M30 54V42a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12" fill="#fff" fill-opacity=".85"/></g></svg></div>
+<div class="glass tile tile-leave"><div class="tile-label"><i class="dot d-amber"></i>Leave Days</div><strong id="leave">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="tlP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".42"/><stop offset="1" stop-color="#e8860f" stop-opacity=".16"/></linearGradient><linearGradient id="tlS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#e8860f"/></linearGradient><linearGradient id="tlH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="6" y="6" width="60" height="60" rx="20" fill="url(#tlP)" stroke="#fff" stroke-opacity=".95" stroke-width="1.6"/><path d="M14 22c2-9 10-13 22-13s18 3 22 8" fill="none" stroke="url(#tlH)" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="url(#tlP)" stroke="url(#tlS)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 37a19 19 0 0 1 38 0Z"/><path d="M36 37v16a4 4 0 0 1-8 0" fill="none"/><path d="M26 37c0-8 4-14 10-17M46 37c0-8-4-14-10-17" fill="none" stroke-width="2" stroke-opacity=".7"/></g></svg></div>
+<div class="glass tile tile-absent"><div class="tile-label"><i class="dot d-red"></i>Absent Days</div><strong id="absent">0</strong><svg class="tile-icon visual-icon" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="taP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9aa9" stop-opacity=".42"/><stop offset="1" stop-color="#d93a56" stop-opacity=".16"/></linearGradient><linearGradient id="taS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9aa9"/><stop offset="1" stop-color="#d93a56"/></linearGradient><linearGradient id="taH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="6" y="6" width="60" height="60" rx="20" fill="url(#taP)" stroke="#fff" stroke-opacity=".95" stroke-width="1.6"/><path d="M14 22c2-9 10-13 22-13s18 3 22 8" fill="none" stroke="url(#taH)" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="url(#taP)" stroke="url(#taS)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="29" r="8"/><path d="M17 54c0-9 6-14 15-14 4 0 7 1 9 3" fill="none"/><path d="M45 36l10 10M55 36 45 46" fill="none" stroke-width="3.6"/></g></svg></div>
 </div>
 </section>
 
@@ -898,10 +941,11 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 
 <div class="card acc" id="acc-factory">
 <button class="acc-head" onclick="toggleAcc('factory')">
-<span><b>Factory</b><small>Add new factory, edit conveyance</small></span><span class="chev">▾</span>
+<span><b>Factory</b><small>Add new factory</small></span><span class="chev">▾</span>
 </button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
-<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factory',true)">Edit Factory Settings</button>
+<div id="grp-factoryAdd">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryAdd',true)">Edit</button>
 <h3>Add New Factory</h3>
 <label>Factory Name</label>
 <input type="text" id="newFactoryName" placeholder="Example: Mm Knit" maxlength="40">
@@ -909,10 +953,17 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <input type="number" id="newFactoryRate" min="0" placeholder="Example: 200">
 <div class="btn-row"><button onclick="addFactory()">Save Factory</button><button class="cancel" onclick="cancelAddFactory()">Cancel</button></div>
 <div id="customFactoryList"></div>
+</div>
 
-<hr class="acc-line">
+</div></div></div>
+</div>
 
-<h3>Edit Factory Conveyance</h3>
+<div class="card acc" id="acc-factoryRate">
+<button class="acc-head" onclick="toggleAcc('factoryRate')">
+<span><b>Edit Factory Conveyance</b><small>Change conveyance rate of a factory</small></span><span class="chev">▾</span>
+</button>
+<div class="acc-body"><div class="acc-in"><div class="acc-pad">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryRate',true)">Edit</button>
 <label>Select Factory</label>
 <select id="editFactorySelect" onchange="loadEditRate()"></select>
 <label>New Conveyance (৳)</label>
@@ -1187,10 +1238,21 @@ btn.classList.toggle('on',amtVisible);
 btn.querySelector('span').textContent=amtVisible?'Hide Details':'Show Details';
 }
 
+let amtTimer=null;
+function hideAmounts(){
+clearTimeout(amtTimer);amtTimer=null;
+if(!amtVisible)return;
+amtVisible=false;
+applyAmounts(false);
+}
 function toggleAmounts(){
+clearTimeout(amtTimer);amtTimer=null;
 amtVisible=!amtVisible;
 applyAmounts(true);
+if(amtVisible)amtTimer=setTimeout(hideAmounts,5000); // auto-hide after 5 seconds
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideAmounts();});
+window.addEventListener('pagehide',hideAmounts);
 
 /* ---------- "Updated ... ago" ---------- */
 function agoText(ts){
@@ -1354,7 +1416,7 @@ clearErrs(card);
 const curEl=document.getElementById('pinCur');
 if(!curEl.value){setErr(curEl,MSG_FILL);return;}
 if(await pinHash(curEl.value,settings.pinSalt)!==settings.pinHash){setErr(curEl,'বর্তমান PIN ভুল হয়েছে');return;}
-if(!confirm('PIN বন্ধ করলে অ্যাপ খুলতে আর PIN লাগবে না। বন্ধ করবেন?'))return;
+if(!(await appConfirm('PIN বন্ধ করলে অ্যাপ খুলতে আর PIN লাগবে না। বন্ধ করবেন?')))return;
 ['pinHash','pinSalt','pinLen','questions','qSalt'].forEach(k=>delete settings[k]);
 saveSettings();
 renderSecurityForm();
@@ -1528,7 +1590,7 @@ function importBackup(input){
 const file=input.files&&input.files[0];
 if(!file)return;
 const reader=new FileReader();
-reader.onload=()=>{
+reader.onload=async()=>{
 try{
 const obj=JSON.parse(reader.result);
 if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
@@ -1553,7 +1615,7 @@ const nextOver=obj.rateOverrides&&typeof obj.rateOverrides==='object'?obj.rateOv
 const after=JSON.stringify([okEntries,nextName,nextEmp,nextOt,nextProfilePhoto,nextCustom,nextOver]);
 
 if(before===after){toast('Nothing changed');input.value='';return;}
-if(!confirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?')){input.value='';return;}
+if(!(await appConfirm('এই ব্যাকআপ থেকে রিস্টোর করলে বর্তমান ডাটা বদলে যাবে। চালিয়ে যাবেন?'))){input.value='';return;}
 
 entries=okEntries;
 entries.sort((a,b)=>b.date.localeCompare(a.date));
@@ -1678,12 +1740,16 @@ window.scrollTo(0,0);
 }
 
 function setSettingsEdit(section, enabled){
-const card=document.getElementById('acc-'+section);
+if(section==='factory'){setSettingsEdit('factoryAdd',enabled);setSettingsEdit('factoryRate',enabled);return;}
+const isAdd=(section==='factoryAdd');
+const isRate=(section==='factoryRate');
+const card=document.getElementById(isAdd?'acc-factory':'acc-'+section);
 if(!card)return;
-const pad=card.querySelector('.acc-pad');
-const toggle=pad.querySelector('.edit-toggle');
-pad.querySelectorAll('input,select,textarea,button:not(.edit-toggle)').forEach(el=>{el.disabled=!enabled;});
-toggle.textContent=enabled?'Editing — Save or Cancel':'Edit '+(section==='profile'?'Profile':section==='factory'?'Factory Settings':'Over Time Settings');
+const scope=isAdd?document.getElementById('grp-factoryAdd'):card.querySelector('.acc-pad');
+if(!scope)return;
+const toggle=scope.querySelector('.edit-toggle');
+scope.querySelectorAll('input,select,textarea,button:not(.edit-toggle)').forEach(el=>{el.disabled=!enabled;});
+toggle.textContent=enabled?'Editing — Save or Cancel':((isAdd||isRate)?'Edit':'Edit '+(section==='profile'?'Profile':'Over Time Settings'));
 toggle.classList.toggle('secondary',!enabled);
 toggle.setAttribute('aria-pressed',enabled?'true':'false');
 card.classList.toggle('is-editing',enabled);
@@ -1803,7 +1869,7 @@ if(raw===''||!Number.isFinite(rate)||rate<0)setErr(inp,MSG_FILL);
 if(!name||raw===''||!Number.isFinite(rate)||rate<0)return;
 
 if(allRates()[name]===rate){
-setSettingsEdit('factory',false);
+setSettingsEdit('factoryRate',false);
 toast('Nothing changed');
 return;
 }
@@ -1822,7 +1888,7 @@ renderCustomFactories();
 if(editId===null&&document.getElementById('status').value==='Factory'&&document.getElementById('factory').value===name){
 factoryChanged();
 }
-setSettingsEdit('factory',false);
+setSettingsEdit('factoryRate',false);
 toast('Saved','ok');
 }
 
@@ -1832,7 +1898,7 @@ clearErr(sel);
 clearErr(document.getElementById('editFactoryRate'));
 sel.value='';
 loadEditRate();
-setSettingsEdit('factory',false);
+setSettingsEdit('factoryRate',false);
 toast('Nothing changed');
 }
 
@@ -1922,7 +1988,7 @@ box.innerHTML='<div class="muted" style="margin-top:16px">Your added factories</
 box.querySelectorAll('button').forEach(btn=>btn.disabled=!document.getElementById('acc-factory').classList.contains('is-editing'));
 }
 
-function addFactory(){
+async function addFactory(){
 const nameEl=document.getElementById('newFactoryName');
 const rateEl=document.getElementById('newFactoryRate');
 clearErr(nameEl);
@@ -1947,7 +2013,7 @@ if(customFactories[same]===rate&&same===name){
 toast('Nothing changed');
 return;
 }
-if(!confirm('এই ফ্যাক্টরি আগে থেকেই আছে। Conveyance আপডেট করবেন?'))return;
+if(!(await appConfirm('এই ফ্যাক্টরি আগে থেকেই আছে। Conveyance আপডেট করবেন?')))return;
 delete customFactories[same];
 }
 
@@ -1957,7 +2023,7 @@ buildFactoryOptions();
 renderCustomFactories();
 nameEl.value='';
 rateEl.value='';
-setSettingsEdit('factory',false);
+setSettingsEdit('factoryAdd',false);
 toast('Saved','ok');
 }
 
@@ -1968,13 +2034,14 @@ clearErr(nameEl);
 clearErr(rateEl);
 nameEl.value='';
 rateEl.value='';
+setSettingsEdit('factoryAdd',false);
 toast('Nothing changed');
 }
 
-function deleteFactory(i){
+async function deleteFactory(i){
 const name=Object.keys(customFactories)[i];
 if(name===undefined)return;
-if(!confirm('Delete "'+name+'"? Old entries will not change.'))return;
+if(!(await appConfirm('Delete "'+name+'"? Old entries will not change.')))return;
 delete customFactories[name];
 saveFactories();
 buildFactoryOptions();
@@ -2077,7 +2144,7 @@ function entrySnapshot(o){
 return JSON.stringify([o.date,o.status,o.factory||'',Number(o.amount||0),o.remarks||'',Number(o.otHours||0),Number(o.otRate||0),Number(o.otAmount||0),o.nightEnd||'',Number(o.nightBill||0)]);
 }
 
-function saveEntry(){
+async function saveEntry(){
 const card=document.getElementById('entryCard');
 clearErrs(card);
 
@@ -2136,7 +2203,7 @@ return;
 
 const existing=entries.findIndex(e=>e.date===date&&e.id!==editId);
 if(existing!==-1){
-if(!confirm('এই তারিখে আগে থেকেই একটি এন্ট্রি আছে। বদলে দেবেন?'))return;
+if(!(await appConfirm('এই তারিখে আগে থেকেই একটি এন্ট্রি আছে। বদলে দেবেন?')))return;
 entries.splice(existing,1);
 }
 
@@ -2200,8 +2267,8 @@ document.getElementById('saveBtn').textContent='Update Entry';
 window.scrollTo(0,0);
 }
 
-function deleteEntry(id){
-if(!confirm('Delete this entry?'))return;
+async function deleteEntry(id){
+if(!(await appConfirm('Delete this entry?')))return;
 entries=entries.filter(e=>e.id!==id);
 saveData();
 render();
@@ -2233,6 +2300,7 @@ absent:data.filter(e=>e.status==='Absent').length
 const PAGE_ORDER=['home','entry','month','report'];
 
 function showPage(id){
+hideAmounts(); // amounts hide immediately when switching tabs
 const prev=document.querySelector('.page.active');
 const prevId=prev?prev.id:null;
 const next=document.getElementById(id);
