@@ -733,6 +733,8 @@ button.danger{background:linear-gradient(135deg,rgba(255,245,245,.82),rgba(255,2
 .record-select-toolbar input,.mrec-select input{width:18px;height:18px;accent-color:#2869d8}
 .record-select-toolbar span{font-size:12px;color:#60748a;margin-right:auto}
 .record-select-toolbar button{padding:9px 13px;font-size:12px}
+.record-select-toolbar .record-action-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;align-self:center;position:relative;top:2px;white-space:nowrap}
+.record-select-toolbar .record-action-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
 .record-select-toolbar button:disabled{opacity:.4;cursor:not-allowed}
 .mrec{position:relative;padding-left:0!important;padding-right:34px!important}
 .mrec-head{padding-right:44px!important}
@@ -2563,7 +2565,7 @@ target.innerHTML=`
 <div><small>Entries</small><b>${data.length}</b></div>
 <div><small>Month Total</small><b>${money(sm.grandTotal)}</b></div>
 </div>
-<div class="record-select-toolbar no-print"><label class="select-all-label"><input type="checkbox" id="selectAllRecords" onchange="selectAllMonthRecords(this.checked)"> Select all</label><span id="selectedRecordCount">0 selected</span><button type="button" class="secondary hidden" id="deselectAllBtn" onclick="deselectAllMonthRecords()">Deselect All</button><button type="button" class="danger hidden" id="deleteSelectedBtn" disabled onclick="deleteSelectedRecords()">Delete Selected</button></div>`+data.map(e=>{
+<div class="record-select-toolbar no-print"><label class="select-all-label"><input type="checkbox" id="selectAllRecords" onchange="selectAllMonthRecords(this.checked)"> Select all</label><span id="selectedRecordCount">0 selected</span><button type="button" class="danger hidden record-action-btn" id="deleteSelectedBtn" disabled onclick="deleteSelectedRecords()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 10v6m4-6v6"/></svg>Delete Selected</button><button type="button" class="secondary hidden record-action-btn" id="deselectAllBtn" onclick="deselectAllMonthRecords()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5"/><path d="M8 12h8"/></svg>Deselect All</button></div>`+data.map(e=>{
 const ot=Number(e.otAmount||0);
 const night=Number(e.nightBill||0);
 const dailyTotal=Number(e.amount||0)+ot+night;
@@ -2623,11 +2625,22 @@ document.querySelectorAll('#monthRecords .record-select').forEach(x=>x.checked=f
 updateSelectedRecordCount();
 }
 async function deleteSelectedRecords(){
-const ids=[...selectedRecordIds];
+const ids=[...selectedRecordIds].map(Number);
 if(!ids.length)return;
-if(!(await appConfirm(`Delete ${ids.length} selected record(s)? This cannot be undone.`)))return;
-entries=entries.filter(e=>!selectedRecordIds.has(Number(e.id)));
-selectedRecordIds.clear();recordSelectionMode=false;saveData();renderMonth();render();toast(ids.length+' record(s) deleted','ok');
+// Use the browser's native confirmation here; appConfirm is not defined in this build.
+if(!window.confirm(`Delete ${ids.length} selected record(s)? This cannot be undone.`))return;
+const idSet=new Set(ids);
+const before=entries.length;
+entries=entries.filter(e=>!idSet.has(Number(e.id)));
+const deleted=before-entries.length;
+selectedRecordIds.clear();
+recordSelectionMode=false;
+const host=document.getElementById('monthRecords');
+if(host)host.classList.remove('selection-mode');
+saveData();
+renderMonth();
+render();
+toast(deleted+' record(s) deleted','ok');
 }
 
 function fmtDate(iso){
