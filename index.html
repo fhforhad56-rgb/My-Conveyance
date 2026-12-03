@@ -102,17 +102,23 @@ input,select,textarea{transition:border-color .2s ease,box-shadow .25s ease}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
 .factory-picker-trigger{width:100%;margin-top:7px;background:#fff;color:var(--text);border:1px solid var(--border);padding:13px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-weight:500}
 .factory-picker-trigger .picker-caret{color:var(--muted)}
-.factory-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,27,48,.48);display:flex;align-items:center;justify-content:center;padding:18px}
+.factory-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,27,48,.48);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
 .factory-modal.hidden{display:none!important}
-.factory-dialog{width:min(360px,88vw);max-height:60vh;display:flex;flex-direction:column;background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);border-radius:17px;box-shadow:0 18px 55px rgba(15,35,75,.28);padding:15px;overflow:hidden;animation:pageIn .2s ease}
+.factory-dialog{width:min(580px,84vw);max-height:min(680px,calc(var(--factory-vh,100dvh) - 24px));display:flex;flex-direction:column;background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:0 18px 55px rgba(15,35,75,.28);padding:20px;overflow:hidden;animation:pageIn .2s ease}
 .factory-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.factory-dialog-head strong{font-size:16px}
-.factory-close{width:34px;height:34px;padding:0;border-radius:50%;background:#edf3ff;color:#234477;font-size:21px;line-height:1}
-.factory-search{margin:0 0 10px;flex-shrink:0}
-.factory-results{overflow:auto;min-height:70px;overscroll-behavior:contain}
-.factory-result{width:100%;display:block;text-align:left;background:#f5f8ff;color:var(--text);margin:5px 0;padding:11px 12px;border:1px solid #e6edf9;font-weight:600}
+.factory-dialog-head strong{font-size:20px}
+.factory-close{width:42px;height:42px;padding:0;border-radius:50%;background:#edf3ff;color:#234477;font-size:25px;line-height:1;flex:0 0 auto}
+.factory-search{margin:0 0 12px;flex-shrink:0;min-height:54px;font-size:16px}
+.factory-results{overflow:auto;min-height:70px;max-height:calc(4 * 82px + 8px);overscroll-behavior:contain;scrollbar-gutter:stable}
+.factory-result{width:100%;display:block;text-align:left;background:#f5f8ff;color:var(--text);margin:5px 0;padding:14px 15px;min-height:72px;border:1px solid #e6edf9;border-radius:14px;font-weight:600;font-size:16px}
 .factory-result small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
 .factory-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px}
+.factory-dialog-foot{display:flex;justify-content:flex-end;padding-top:12px;margin-top:8px;border-top:1px solid #e8edf5;flex:0 0 auto}
+.factory-bottom-close{min-width:112px;padding:10px 22px;border-radius:12px;background:#edf3ff;color:#234477;font-size:16px;font-weight:700}
+body.factory-keyboard-open .factory-modal{align-items:flex-start;padding-top:8px}
+body.factory-keyboard-open .factory-dialog{max-height:calc(var(--factory-vh,60vh) - 92px);width:min(580px,84vw)}
+body.factory-keyboard-open .nav{z-index:1002;bottom:calc(var(--factory-keyboard,0px) + 8px + env(safe-area-inset-bottom,0px))}
+@media(max-width:480px){.factory-dialog{width:84vw;padding:16px;border-radius:19px}.factory-results{max-height:calc(4 * 76px + 8px)}.factory-result{min-height:68px;padding:12px 13px}.factory-dialog-head strong{font-size:18px}}
 .profile-menu{opacity:0;visibility:hidden;transform:translateY(-8px) scale(.92);transform-origin:top right;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s .28s}
 .profile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1.25,.36,1),visibility 0s}
 .profile-btn:active{transform:scale(.95)}
@@ -400,6 +406,7 @@ header{top:env(safe-area-inset-top,0px)}
 <div class="factory-dialog-head"><strong id="factoryPickerTitle">Select Factory</strong><button type="button" class="factory-close" aria-label="Close" onclick="closeFactoryPicker()">×</button></div>
 <input type="search" id="factorySearch" class="factory-search" placeholder="Search factory..." oninput="renderFactoryPickerResults()" autocomplete="off">
 <div id="factoryPickerResults" class="factory-results"></div>
+<div class="factory-dialog-foot"><button type="button" class="factory-bottom-close" onclick="closeFactoryPicker()">Close</button></div>
 </div>
 </div>
 
@@ -1408,6 +1415,7 @@ buildEditFactoryOptions();
 
 function openFactoryPicker(){
 const modal=document.getElementById('factoryPickerModal');
+document.body.classList.add('factory-picker-open');
 const search=document.getElementById('factorySearch');
 search.value='';
 renderFactoryPickerResults();
@@ -1415,7 +1423,9 @@ modal.classList.remove('hidden');
 setTimeout(()=>search.focus(),30);
 }
 function closeFactoryPicker(){
-document.getElementById('factoryPickerModal').classList.add('hidden');
+const modal=document.getElementById('factoryPickerModal');
+modal.classList.add('hidden');
+document.body.classList.remove('factory-picker-open','factory-keyboard-open');
 }
 function renderFactoryPickerResults(){
 const query=(document.getElementById('factorySearch').value||'').trim().toLowerCase();
@@ -1435,6 +1445,20 @@ clearErr(sel);
 clearErr(document.getElementById('factoryPickerOpen'));
 closeFactoryPicker();
 }
+function syncFactoryViewport(){
+const vv=window.visualViewport;
+const visibleHeight=vv?vv.height:window.innerHeight;
+const keyboardHeight=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+document.documentElement.style.setProperty('--factory-vh',visibleHeight+'px');
+document.documentElement.style.setProperty('--factory-keyboard',keyboardHeight+'px');
+const modal=document.getElementById('factoryPickerModal');
+if(modal&&!modal.classList.contains('hidden')){
+ document.body.classList.toggle('factory-keyboard-open',keyboardHeight>120);
+}
+}
+window.addEventListener('resize',syncFactoryViewport,{passive:true});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',syncFactoryViewport,{passive:true});window.visualViewport.addEventListener('scroll',syncFactoryViewport,{passive:true});}
+syncFactoryViewport();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFactoryPicker();});
 
 function saveFactories(){
