@@ -1231,8 +1231,8 @@ const d=new Date();
 return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
-document.getElementById('monthPicker').value=today().slice(0,7);
-document.getElementById('reportMonth').value=today().slice(0,7);
+document.getElementById('monthPicker').value=officeMonthKey(today());
+document.getElementById('reportMonth').value=officeMonthKey(today());
 document.getElementById('otRateSetting').value=settings.otRate||'';
 document.getElementById('nameSetting').value=settings.name;
 document.getElementById('designationSetting').value=settings.designation||'';
@@ -2438,8 +2438,23 @@ toast('Deleted','ok');
 }
 
 /* ---------- Data & Summary ---------- */
+// Office month runs from the 26th of the previous calendar month
+// through the 25th of the selected (end) month.
+function officeMonthKey(date){
+const [y,m,d]=date.split('-').map(Number);
+const endMonth=new Date(y,m-1+(d>=26?1:0),1);
+return `${endMonth.getFullYear()}-${String(endMonth.getMonth()+1).padStart(2,'0')}`;
+}
+
 function monthData(month){
-return entries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+if(!month)return [];
+const [y,m]=month.split('-').map(Number);
+const start=new Date(y,m-2,26);
+const end=new Date(y,m-1,25);
+const toISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const startDate=toISO(start);
+const endDate=toISO(end);
+return entries.filter(e=>e.date>=startDate&&e.date<=endDate).sort((a,b)=>b.date.localeCompare(a.date));
 }
 
 function summary(data){
@@ -2537,13 +2552,14 @@ return String(str||'').replace(/[&<>"']/g,c=>({
 }
 
 function render(){
-const s=summary(monthData(today().slice(0,7)));
+const currentOfficeMonth=officeMonthKey(today());
+const s=summary(monthData(currentOfficeMonth));
 setAmt('total',money(s.total));
 setAmt('grand',money(s.grandTotal));
 document.getElementById('working').textContent=s.working;
 document.getElementById('inside').textContent=s.inside;
 setAmt('nightDashboard',money(s.nightTotal));
-document.getElementById('dashMonth').textContent=monthLabel(today().slice(0,7));
+document.getElementById('dashMonth').textContent=monthLabel(currentOfficeMonth);
 document.getElementById('leave').textContent=s.leave;
 document.getElementById('absent').textContent=s.absent;
 setAmt('otDashboard',money(s.otTotal));
