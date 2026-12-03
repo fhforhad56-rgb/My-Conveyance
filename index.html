@@ -54,6 +54,8 @@ button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);colo
 .nav button.active{color:var(--blue);background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(99,102,241,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(37,99,235,.12)}
 .nav span{display:block;font-size:11px;font-weight:700}
 .page{display:none}.page.active{display:block}
+.page.go{will-change:opacity,transform}
+main{touch-action:pan-y}
 .record{border:1px solid var(--border);padding:13px;border-radius:12px;margin-top:10px}
 .record-top{display:flex;justify-content:space-between;gap:8px}
 .tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#eff5ff;color:var(--blue)}
@@ -1699,7 +1701,7 @@ const old=entries.find(x=>x.id===editId);
 if(old&&entrySnapshot(old)===entrySnapshot(entry)){
 editId=null;
 clearForm();
-showPage('month');
+showPage('home');
 toast('Nothing changed');
 return;
 }
@@ -1721,15 +1723,14 @@ saveData();
 editId=null;
 clearForm();
 render();
-if(wasEdit)showPage('month');
+showPage('home');
 toast('Saved','ok');
 }
 
 function cancelEntry(){
-const wasEdit=editId!==null;
 editId=null;
 clearForm();
-if(wasEdit)showPage('month');
+showPage('home');
 toast('Nothing changed');
 }
 
@@ -1809,6 +1810,14 @@ const prev=document.querySelector('.page.active');
 const prevId=prev?prev.id:null;
 const next=document.getElementById(id);
 
+// Discard any unsaved Entry form whenever the user leaves the Entry tab.
+// Returning to Entry will therefore always start with a clean form.
+if(prevId==='entry' && id!=='entry'){
+closeFactoryPicker();
+editId=null;
+clearForm();
+}
+
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 next.classList.add('active');
 document.querySelectorAll('.nav button').forEach(b=>{
@@ -1832,6 +1841,37 @@ next.classList.add('go');
 }
 render();
 }
+
+// Horizontal swipe navigation: one tab per deliberate swipe.
+(function enableTabSwipe(){
+let startX=0,startY=0,startTarget=null,tracking=false;
+const minDistance=58;
+document.addEventListener('touchstart',e=>{
+if(e.touches.length!==1)return;
+if(document.body.classList.contains('factory-picker-open'))return;
+const target=e.target;
+if(target.closest('input,textarea,select,button,[contenteditable="true"]'))return;
+startX=e.touches[0].clientX;
+startY=e.touches[0].clientY;
+startTarget=target;
+tracking=true;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+if(!tracking||!e.changedTouches.length){tracking=false;return;}
+tracking=false;
+const dx=e.changedTouches[0].clientX-startX;
+const dy=e.changedTouches[0].clientY-startY;
+if(Math.abs(dx)<minDistance||Math.abs(dx)<Math.abs(dy)*1.25)return;
+if(document.body.classList.contains('factory-picker-open'))return;
+const active=document.querySelector('.page.active');
+const index=PAGE_ORDER.indexOf(active?.id);
+if(index<0)return;
+const nextIndex=dx<0?index+1:index-1;
+if(nextIndex<0||nextIndex>=PAGE_ORDER.length)return;
+showPage(PAGE_ORDER[nextIndex]);
+},{passive:true});
+document.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
+})();
 
 function escapeHTML(str){
 return String(str||'').replace(/[&<>"']/g,c=>({
