@@ -833,9 +833,9 @@ button,.btn,.profile-btn{touch-action:manipulation}
 #onboardingWelcome,#onboardingChoice{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;overflow:auto;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));color:#17344f;background:radial-gradient(ellipse at 12% 10%,rgba(255,255,255,.98),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(105,190,205,.24),transparent 42%),linear-gradient(145deg,#e6f2f7 0%,#d7e9f0 48%,#e9eafa 100%)}
 #onboardingWelcome.show,#onboardingChoice.show{display:flex}
 .onboard-inner{width:min(100%,440px);min-height:min(760px,calc(100dvh - 56px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.onboard-art{width:min(82vw,310px);height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 15px 20px rgba(39,95,125,.13));margin:0 auto 22px}
-.onboard-title{font-size:clamp(25px,6.4vw,34px);font-weight:850;letter-spacing:-.8px;line-height:1.18;margin:0 0 10px;color:#174a68}
-.onboard-sub{font-size:15px;line-height:1.6;color:#648092;margin:0;letter-spacing:.1px}
+.onboard-art{width:min(82vw,310px);height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 15px 20px rgba(39,95,125,.13));margin:22px auto 0}
+.onboard-title{font-size:clamp(30px,7.2vw,39px);font-weight:850;letter-spacing:-.9px;line-height:1.12;margin:0 0 12px;color:#174a68}
+.onboard-sub{font-size:17px;line-height:1.55;color:#648092;margin:0;letter-spacing:.1px}
 .onboard-actions{width:100%;margin-top:auto;padding-top:38px}
 .onboard-btn{width:100%;min-height:56px;border-radius:17px!important;background:linear-gradient(120deg,#287cae,#35a6b5)!important;color:#fff!important;font-size:16px!important;font-weight:800!important;letter-spacing:.2px;border:1px solid rgba(255,255,255,.7)!important;box-shadow:0 12px 25px rgba(35,119,157,.22),inset 0 1px 0 rgba(255,255,255,.35)!important}
 .onboard-btn.alt{margin-top:13px;background:linear-gradient(120deg,#fff,#edf7fa)!important;color:#286483!important;box-shadow:0 8px 20px rgba(40,92,120,.09),inset 0 1px 0 #fff!important;border:1px solid rgba(255,255,255,.9)!important}
@@ -847,6 +847,8 @@ button,.btn,.profile-btn{touch-action:manipulation}
 </style>
 <div id="onboardingWelcome" aria-label="Welcome to My Conveyance">
  <div class="onboard-inner">
+  <h1 class="onboard-title">Welcome to My<br>Conveyance</h1>
+  <p class="onboard-sub">Your daily work companion</p>
   <svg class="onboard-art" viewBox="0 0 360 300" role="img" aria-label="Illustration of a person organizing daily work with a calendar">
    <defs><linearGradient id="obCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9f0f3"/></linearGradient><linearGradient id="obBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#348dc0"/><stop offset="1" stop-color="#55c2c1"/></linearGradient></defs>
    <circle cx="180" cy="145" r="125" fill="#b8dce8" opacity=".28"/>
@@ -864,8 +866,6 @@ button,.btn,.profile-btn{touch-action:manipulation}
    <rect x="93" y="88" width="28" height="28" rx="9" fill="#fff" opacity=".92"/><path d="M100 102l5 5 10-12" fill="none" stroke="#45aaa9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="286" cy="213" r="19" fill="#fff" opacity=".9"/><path d="M278 213l6 6 11-13" fill="none" stroke="#42aaa9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
-  <h1 class="onboard-title">Welcome to My Conveyance</h1>
-  <p class="onboard-sub">Your daily work companion</p>
   <div class="onboard-actions"><button class="onboard-btn" type="button" onclick="showOnboardingChoice()">Let’s Go</button><div class="onboard-foot">Simple • Organized • Effortless</div></div>
  </div>
 </div>
@@ -1919,6 +1919,8 @@ async function processBackupText(rawText,fileName){
   if(freshInstall){settings.accountSetupPending='repair';}
   saveData();saveSettings();saveFactories();LS.set('myConveyanceRateOverrides',JSON.stringify(rateOverrides));fillSettingsForm();renderProfile();renderLock();buildFactoryOptions();renderCustomFactories();renderSecurityForm();updateOTPreview();render();
   if(freshInstall){
+   document.getElementById('onboardingChoice').classList.remove('show');
+   document.getElementById('onboardingWelcome').classList.remove('show');
    document.getElementById('caName').value=settings.name||'';
    document.getElementById('caEmpId').value=settings.empId||'';
    document.getElementById('createAccountScreen').classList.add('show');
@@ -3000,7 +3002,9 @@ function beginSignup(){
  document.getElementById('createAccountScreen').classList.add('show');
 }
 function beginBackupImport(){
- document.getElementById('onboardingChoice').classList.remove('show');
+ // Keep the onboarding screen visible while the system file picker is open.
+ // If the picker is cancelled/backed out of, the user returns to this screen,
+ // never to the dashboard underneath.
  chooseBackupImport();
 }
 function initializeFirstRunAccount(){
