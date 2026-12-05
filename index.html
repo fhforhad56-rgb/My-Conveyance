@@ -890,6 +890,34 @@ button,.btn,.profile-btn{touch-action:manipulation}
  </div>
 </div>
 
+<style id="restore-onboarding-style">
+#restoreCodeScreen,#restoreFailedScreen,#restoreWelcomeScreen{position:fixed;inset:0;z-index:2147483300;display:none;align-items:center;justify-content:center;overflow:auto;padding:24px 20px calc(26px + env(safe-area-inset-bottom,0px));color:#173f58;background:radial-gradient(ellipse at 12% 10%,rgba(255,255,255,.98),transparent 38%),radial-gradient(ellipse at 90% 85%,rgba(105,190,205,.24),transparent 42%),linear-gradient(145deg,#e6f2f7 0%,#d7e9f0 48%,#e9eafa 100%)}
+#restoreCodeScreen.show,#restoreFailedScreen.show,#restoreWelcomeScreen.show{display:flex}
+.restore-inner{width:min(100%,440px);min-height:min(760px,calc(100dvh - 50px));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.restore-back{align-self:flex-start;margin:0 0 8px;padding:10px 15px!important;border-radius:14px!important;background:rgba(255,255,255,.62)!important;color:#285d78!important;font-size:14px!important;font-weight:700}
+.restore-art{width:min(72vw,270px);height:auto;max-height:27vh;object-fit:contain;margin:2px auto 12px;filter:drop-shadow(0 14px 18px rgba(39,95,125,.12))}
+.restore-card{width:100%;padding:25px 22px 22px;border:1px solid rgba(255,255,255,.84);border-radius:28px;background:linear-gradient(138deg,rgba(255,255,255,.68),rgba(239,249,252,.38));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 14px 34px rgba(32,70,94,.10),inset 0 1.5px 0 rgba(255,255,255,.92)}
+.restore-card h2{text-align:center;margin:0 0 7px;font-size:25px;line-height:1.2;font-weight:850;color:#174a68}.restore-card p{text-align:center;margin:0 0 18px;color:#6a8797;font-size:14px;line-height:1.5}.restore-card label{display:block;margin:13px 0 6px;font-size:14px;font-weight:700;color:#315c74}.restore-card input{width:100%;box-sizing:border-box;min-height:54px;padding:13px 15px;border:1px solid rgba(255,255,255,.94);border-radius:15px;background:linear-gradient(140deg,rgba(255,255,255,.84),rgba(240,249,252,.62));color:#1c3449;font-size:16px;outline:none}.restore-primary{width:100%;min-height:56px;margin-top:16px;border:1px solid rgba(255,255,255,.72)!important;border-radius:16px;background:linear-gradient(120deg,#287cae,#35a6b5)!important;color:#fff!important;font-weight:800;font-size:16px;box-shadow:0 10px 22px rgba(31,105,139,.18)!important}.restore-secondary{width:100%;min-height:52px;margin-top:11px;border:1px solid rgba(255,255,255,.9)!important;border-radius:16px;background:rgba(255,255,255,.72)!important;color:#286483!important;font-weight:800;font-size:15px}.restore-failed-mark{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ef8b91,#d94e68);color:#fff;font-size:38px;font-weight:900}.restore-reason-pop{margin:15px 0 0;padding:12px 14px;border:1px solid rgba(220,95,110,.22);border-radius:14px;background:rgba(255,239,241,.78);color:#a33c50;font-size:13px;line-height:1.5;text-align:center}
+.restore-welcome-title{text-align:center;color:#174a68;font-size:29px;line-height:1.2;font-weight:900;margin:0 0 10px}.restore-welcome-name{display:block;color:#2b91a9;margin-top:5px;overflow-wrap:anywhere}.restore-welcome-sub{text-align:center;color:#6a8797;font-size:15px;line-height:1.6;margin:0 0 18px}
+@media(max-height:700px){.restore-inner{min-height:0}.restore-art{width:min(55vw,205px);max-height:21vh;margin-bottom:7px}.restore-card{padding:19px 18px}.restore-card input{min-height:48px}.restore-primary{min-height:50px}}
+</style>
+<div id="restoreCodeScreen" aria-label="Verify backup employee ID">
+ <div class="restore-inner">
+  <button type="button" class="restore-back" onclick="backFromRestoreCode()">← Back</button>
+  <svg class="restore-art" viewBox="0 0 360 270" role="img" aria-label="Employee ID and backup file verification illustration">
+   <defs><linearGradient id="restoreDoc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9f0f3"/></linearGradient><linearGradient id="restoreBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#348dc0"/><stop offset="1" stop-color="#55c2c1"/></linearGradient></defs>
+   <circle cx="180" cy="132" r="116" fill="#b8dce8" opacity=".3"/><rect x="54" y="46" width="176" height="178" rx="22" fill="url(#restoreDoc)" stroke="#fff" stroke-width="4"/><rect x="78" y="72" width="128" height="14" rx="7" fill="#b6d6e2"/><rect x="78" y="101" width="94" height="9" rx="4" fill="#d0e4eb"/><rect x="78" y="121" width="112" height="9" rx="4" fill="#d0e4eb"/><rect x="78" y="151" width="128" height="43" rx="10" fill="#edf7f9"/><path d="M95 173h92" stroke="#55b4b7" stroke-width="7" stroke-linecap="round"/><circle cx="265" cy="143" r="52" fill="#fff" stroke="#9bcbd5" stroke-width="7"/><path d="M242 143l16 16 31-35" fill="none" stroke="url(#restoreBlue)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 242h292" stroke="#9bc5d4" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div class="restore-card"><h2>Verify Your SL Code</h2><p>Backup ফাইলের পুরোনো অ্যাকাউন্টের SL Code / Employee ID লিখুন। Code না মিললে Restore হবে না।</p><label for="restoreEmployeeId">SL Code / Employee ID</label><input id="restoreEmployeeId" type="text" autocomplete="off" placeholder="যেমন: SL 122" onkeydown="if(event.key==='Enter')continueBackupRestore()"><button class="restore-primary" type="button" onclick="continueBackupRestore()">Continue</button><p style="font-size:11px;margin:13px 0 0">আপনার Backup ফাইলের সঙ্গে Code মিলিয়ে দেখা হবে।</p></div>
+ </div>
+</div>
+<div id="restoreFailedScreen" aria-label="Backup restore failed">
+ <div class="restore-inner"><button type="button" class="restore-back" onclick="backFromRestoreFailure()">← Back</button><svg class="restore-art" viewBox="0 0 360 270" role="img" aria-label="Backup verification failed illustration"><circle cx="180" cy="132" r="116" fill="#b8dce8" opacity=".3"/><rect x="76" y="42" width="208" height="184" rx="24" fill="#fff" opacity=".9" stroke="#fff" stroke-width="4"/><circle cx="180" cy="112" r="47" fill="#fbe8eb"/><path d="M161 93l38 38m0-38l-38 38" stroke="#d85a70" stroke-width="10" stroke-linecap="round"/><rect x="116" y="174" width="128" height="10" rx="5" fill="#d8e8ef"/><path d="M34 242h292" stroke="#9bc5d4" stroke-width="7" stroke-linecap="round"/></svg><div class="restore-card"><div class="restore-failed-mark">!</div><h2>Restore Failed</h2><p>আপনার Backup Restore করা যায়নি।</p><div class="restore-reason-pop" id="restoreFailureReason">SL Code মেলেনি।</div><button class="restore-primary" type="button" onclick="backFromRestoreFailure()">Try Again</button><button class="restore-secondary" type="button" onclick="cancelRestoreFlow()">Cancel</button></div></div>
+</div>
+<div id="restoreWelcomeScreen" aria-label="Welcome back after backup restore">
+ <div class="restore-inner"><svg class="restore-art" viewBox="0 0 360 270" role="img" aria-label="Welcome back profile restored illustration"><defs><linearGradient id="restorePerson" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#348dc0"/><stop offset="1" stop-color="#55c2c1"/></linearGradient></defs><circle cx="180" cy="132" r="116" fill="#b8dce8" opacity=".3"/><rect x="48" y="62" width="118" height="146" rx="18" fill="#fff" stroke="#fff" stroke-width="4"/><rect x="67" y="85" width="80" height="10" rx="5" fill="#b6d6e2"/><rect x="67" y="109" width="62" height="8" rx="4" fill="#d0e4eb"/><circle cx="107" cy="165" r="17" fill="#55b9b4"/><path d="M99 165l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M207 112c0-24 17-42 40-42s40 18 40 42v13h-80z" fill="#254e68"/><circle cx="247" cy="117" r="31" fill="#d99c78"/><path d="M217 111c2-28 17-43 40-43 17 0 30 11 34 29-15-3-25-13-29-20-9 14-25 23-45 25z" fill="#254e68"/><path d="M192 225c4-47 23-69 55-69s51 22 55 69" fill="url(#restorePerson)"/><path d="M34 242h292" stroke="#9bc5d4" stroke-width="7" stroke-linecap="round"/></svg><h1 class="restore-welcome-title">Welcome Back<span class="restore-welcome-name" id="restoreWelcomeName"></span></h1><p class="restore-welcome-sub">আপনার Backup সফলভাবে Restore হয়েছে। আপনার পুরোনো রেকর্ড ফিরে এসেছে।</p><div class="restore-card"><button class="restore-primary" type="button" onclick="continueAfterBackupWelcome()">Continue to Secure Account</button></div></div>
+</div>
+
 <style id="create-account-style">
 /* Signup and PIN setup follow the same soft liquid-glass language as Welcome */
 #createAccountScreen,#setPinScreen{
@@ -1936,6 +1964,24 @@ wrongTries=0;lockUntil=0;if(lockTimer){clearInterval(lockTimer);lockTimer=null;}
 updateLockoutUI();unlockApp();toast('New PIN saved successfully','ok');
 }
 
+/* ---------- Onboarding Backup Restore ---------- */
+let pendingRestoreEmployeeId='';
+let onboardingRestoreMode=false;
+function backFromRestoreCode(){document.getElementById('restoreCodeScreen').classList.remove('show');onboardingRestoreMode=false;pendingRestoreEmployeeId='';document.getElementById('onboardingChoice').classList.add('show');}
+function cancelRestoreFlow(){document.getElementById('restoreCodeScreen').classList.remove('show');document.getElementById('restoreFailedScreen').classList.remove('show');onboardingRestoreMode=false;pendingRestoreEmployeeId='';document.getElementById('onboardingChoice').classList.add('show');}
+function backFromRestoreFailure(){document.getElementById('restoreFailedScreen').classList.remove('show');document.getElementById('restoreCodeScreen').classList.add('show');}
+function showRestoreFailure(reason){document.getElementById('restoreCodeScreen').classList.remove('show');document.getElementById('restoreFailedScreen').classList.add('show');document.getElementById('restoreFailureReason').textContent=reason||'Backup ফাইলটি যাচাই করা যায়নি।';}
+function continueBackupRestore(){
+ const input=document.getElementById('restoreEmployeeId');const value=String(input.value||'').trim();
+ if(!value){input.focus();showRestoreFailure('অনুগ্রহ করে আপনার পুরোনো SL Code / Employee ID লিখুন।');return;}
+ pendingRestoreEmployeeId=value;onboardingRestoreMode=true;chooseBackupImport();
+}
+function continueAfterBackupWelcome(){
+ document.getElementById('restoreWelcomeScreen').classList.remove('show');
+ document.getElementById('caName').value=settings.name||'';document.getElementById('caEmpId').value=settings.empId||'';
+ document.getElementById('createAccountScreen').classList.add('show');
+}
+
 /* ---------- Backup & Restore ---------- */
 function exportBackup(){
 const employeeId=String(settings.empId||'').trim();
@@ -1969,7 +2015,12 @@ async function processBackupText(rawText,fileName){
   if(!obj||obj.app!=='my-conveyance'||![1,2].includes(Number(obj.version))||!Array.isArray(obj.entries))throw new Error('bad');
   const currentEmployeeId=String(settings.empId||'').trim(),backupEmployeeId=String(obj.employeeId||(obj.settings&&obj.settings.empId)||'').trim();
   const freshInstall=!currentEmployeeId&&!settings.pinHash&&!String(settings.name||'').trim();
-  if(!backupEmployeeId||(!freshInstall&&(!currentEmployeeId||normId(currentEmployeeId)!==normId(backupEmployeeId)))){toast('এই Backup অন্য SL Code-এর। একই SL Code দিয়ে Restore করুন','err');return;}
+  const requiredEmployeeId=onboardingRestoreMode?pendingRestoreEmployeeId:currentEmployeeId;
+  if(!backupEmployeeId||!requiredEmployeeId||normId(requiredEmployeeId)!==normId(backupEmployeeId)){
+   const reason=!backupEmployeeId?'Backup ফাইলে SL Code / Employee ID পাওয়া যায়নি।':'আপনার দেওয়া SL Code-এর সঙ্গে Backup ফাইলের Employee ID মিলছে না।';
+   if(onboardingRestoreMode){showRestoreFailure(reason);return;}
+   toast(reason,'err');return;
+  }
   const okEntries=obj.entries.filter(e=>e&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&typeof e.status==='string');
   if(okEntries.length!==obj.entries.length)throw new Error('bad');
   const before=JSON.stringify([entries,settings.name,settings.empId||'',settings.otRate||0,settings.profilePhoto||'',customFactories,rateOverrides]);
@@ -1983,12 +2034,16 @@ async function processBackupText(rawText,fileName){
   if(freshInstall){
    document.getElementById('onboardingChoice').classList.remove('show');
    document.getElementById('onboardingWelcome').classList.remove('show');
-   document.getElementById('caName').value=settings.name||'';
-   document.getElementById('caEmpId').value=settings.empId||'';
-   document.getElementById('createAccountScreen').classList.add('show');
-   toast('Backup restored. Create a PIN to secure your account.','ok');
+   document.getElementById('restoreCodeScreen').classList.remove('show');
+   document.getElementById('restoreFailedScreen').classList.remove('show');
+   document.getElementById('restoreWelcomeName').textContent=settings.name||'there';
+   document.getElementById('restoreWelcomeScreen').classList.add('show');
+   pendingRestoreEmployeeId='';onboardingRestoreMode=false;
   }else{toast('Backup সফলভাবে Restore হয়েছে','ok');}
- }catch(e){toast('ফাইলটি সঠিক My Conveyance Backup নয়','err');}
+ }catch(e){
+  if(onboardingRestoreMode)showRestoreFailure('ফাইলটি সঠিক My Conveyance Backup নয় অথবা ফাইলটি ক্ষতিগ্রস্ত।');
+  else toast('ফাইলটি সঠিক My Conveyance Backup নয়','err');
+ }
 }
 
 /* ---------- Profile ---------- */
@@ -3089,10 +3144,10 @@ function beginSignup(){
  document.getElementById('createAccountScreen').classList.add('show');
 }
 function beginBackupImport(){
- // Keep the onboarding screen visible while the system file picker is open.
- // If the picker is cancelled/backed out of, the user returns to this screen,
- // never to the dashboard underneath.
- chooseBackupImport();
+ document.getElementById('onboardingChoice').classList.remove('show');
+ document.getElementById('restoreCodeScreen').classList.add('show');
+ document.getElementById('restoreEmployeeId').value='';
+ pendingRestoreEmployeeId='';onboardingRestoreMode=true;
 }
 function initializeFirstRunAccount(){
  const hasProfile=!!(String(settings.name||'').trim()&&String(settings.empId||'').trim());
