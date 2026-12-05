@@ -890,6 +890,27 @@ button,.btn,.profile-btn{touch-action:manipulation}
 </style>
 <div id="appWelcomeScreen" aria-label="Welcome to My Conveyance">
  <div id="appWelcomeCard">
+<div class="welcome-person-art" role="img" aria-label="Friendly employee illustration giving a thumbs up">
+<svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <linearGradient id="personBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dff4ff"/><stop offset="1" stop-color="#b9e2ff"/></linearGradient>
+  <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168fe8"/><stop offset="1" stop-color="#075bb8"/></linearGradient>
+ </defs>
+ <circle cx="154" cy="112" r="102" fill="url(#personBg)"/>
+ <path d="M27 181c20-28 43-40 68-38h120c28 0 49 13 67 38v27H27z" fill="#c5e8ff"/>
+ <path d="M93 213c5-47 28-74 65-74s61 27 68 74" fill="url(#shirt)"/>
+ <path d="M135 134l23 26 24-26 12 10-20 35h-31l-20-35z" fill="#fff" opacity=".95"/>
+ <path d="M119 77c0-36 21-58 51-58 31 0 51 23 49 59l-6 34c-5 28-24 45-45 45s-41-17-46-45z" fill="#f2bd91"/>
+ <path d="M116 83c-9-42 12-68 52-68 37 0 57 23 52 62-11-4-21-17-26-29-18 17-44 25-78 25z" fill="#24364f"/>
+ <path d="M135 100q8 7 16 0M174 100q8 7 16 0" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+ <path d="M150 122q15 12 30 0" fill="none" stroke="#a64c4c" stroke-width="4" stroke-linecap="round"/>
+ <path d="M205 151c8-17 13-31 18-45 3-8 13-8 16 0l-3 17 18-23c6-8 17-2 13 7l-12 22 18-14c8-6 16 3 10 10l-25 31c-10 12-23 16-39 10z" fill="#f2bd91" stroke="#df9f75" stroke-width="2"/>
+ <path d="M253 34l7 13 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2z" fill="#fff" opacity=".9"/>
+ <path d="M58 55l5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7 10-2z" fill="#fff" opacity=".9"/>
+ <circle cx="260" cy="115" r="29" fill="#fff" opacity=".95"/>
+ <path d="M260 91l18 7v15c0 14-9 23-18 28-10-5-18-14-18-28V98z" fill="#1685d7"/>
+ <path d="M251 113l7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
   <div class="welcome-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="12" width="37" height="43" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 7v10M37 7v10M10 24h35M18 33h7m7 0h7M18 42h7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M37 37h12l6 7v7H34v-8z" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="52" r="3" fill="currentColor"/><circle cx="51" cy="52" r="3" fill="currentColor"/></svg></div>
   <h1>Welcome to<br>My Conveyance</h1>
   <p>Your Daily Work Companion<br>আপনার দৈনন্দিন অফিস হিসাব এখন আরও সহজ।</p>
@@ -909,7 +930,6 @@ button,.btn,.profile-btn{touch-action:manipulation}
   <label for="caEmpId">SL Code</label><input id="caEmpId" type="text" maxlength="30" autocomplete="username" placeholder="Example: SL 122, SL 123" oninput="uppercaseField(this)">
   <label for="caPin">Create PIN (4–6 digits)</label><div class="pin-entry-wrap"><input id="caPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Enter 4–6 digit PIN" oninput="revealTypedPin(this)" onkeydown="pinDigitsOnly(event)"><button type="button" class="pin-eye" onclick="togglePinVisibility('caPin',this)" aria-label="Show PIN">Show</button></div>
   <label for="caPinConfirm">Confirm PIN</label><div class="pin-entry-wrap"><input id="caPinConfirm" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="Re-enter your PIN" oninput="revealTypedPin(this)" onkeydown="pinDigitsOnly(event)"><button type="button" class="pin-eye" onclick="togglePinVisibility('caPinConfirm',this)" aria-label="Show confirm PIN">Show</button></div>
-  <div class="restore-keypad" aria-label="PIN keypad"><button type="button" onclick="appendRestorePin(1)">1</button><button type="button" onclick="appendRestorePin(2)">2</button><button type="button" onclick="appendRestorePin(3)">3</button><button type="button" onclick="appendRestorePin(4)">4</button><button type="button" onclick="appendRestorePin(5)">5</button><button type="button" onclick="appendRestorePin(6)">6</button><button type="button" onclick="appendRestorePin(7)">7</button><button type="button" onclick="appendRestorePin(8)">8</button><button type="button" onclick="appendRestorePin(9)">9</button><button type="button" class="key-clear" onclick="clearRestorePin()">C</button><button type="button" onclick="appendRestorePin(0)">0</button><button type="button" class="key-clear" onclick="backspaceRestorePin()">⌫</button></div>
   <div id="createAccountError" role="alert"></div>
   <button class="ca-create" type="button" onclick="createFirstAccount()">Create Account &amp; Continue</button>
   <p class="ca-note">Your existing conveyance records and factory settings will not be erased.</p>
@@ -3150,6 +3170,78 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(37,99,235,.12)
 @keyframes flowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-height:690px){.tutorial-shell{padding:13px}.tutorial-art{min-height:160px;margin:9px 0 12px}.tutorial-shell p{min-height:48px}.flow-card,#appWelcomeCard,#createAccountCard,#firstSecurityCard{padding:18px}}
 @media(prefers-reduced-motion:reduce){#appWelcomeScreen.show,#flowLoginScreen.show,#signupOptionsScreen.show,#backupImportScreen.show,#firstUseTutorial.show{animation:none}.tutorial-progress span,.tutorial-dots i{transition:none}}
+
+/* FINAL CONCEPT MATCH LAYER — blue wave backdrop, illustrated onboarding and clean PIN fields */
+#appWelcomeScreen,#flowLoginScreen,#signupOptionsScreen,#backupImportScreen,
+#createAccountScreen,#firstSecurityScreen,#firstWelcomeScreen,#firstUseTutorial{
+ position:fixed!important;inset:0!important;overflow-y:auto!important;
+ background:
+  radial-gradient(ellipse at 7% 8%,rgba(255,255,255,.98) 0 13%,transparent 43%),
+  radial-gradient(ellipse at 100% 88%,rgba(76,180,245,.20),transparent 38%),
+  linear-gradient(145deg,#dff2ff 0%,#f5faff 43%,#e4f3ff 100%)!important;
+}
+#appWelcomeScreen:before,#flowLoginScreen:before,#signupOptionsScreen:before,
+#backupImportScreen:before,#createAccountScreen:before,#firstSecurityScreen:before,
+#firstWelcomeScreen:before,#firstUseTutorial:before{
+ content:"";position:fixed;z-index:0;pointer-events:none;left:-12%;right:-12%;bottom:-35px;height:150px;
+ background:linear-gradient(160deg,rgba(40,164,235,.12),rgba(0,120,220,.28));
+ clip-path:ellipse(68% 48% at 50% 100%);
+}
+#appWelcomeScreen:after,#flowLoginScreen:after,#signupOptionsScreen:after,
+#backupImportScreen:after,#createAccountScreen:after,#firstSecurityScreen:after,
+#firstWelcomeScreen:after,#firstUseTutorial:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;left:-12%;right:-12%;bottom:-70px;height:150px;
+ background:linear-gradient(160deg,rgba(112,203,248,.12),rgba(0,126,218,.22));
+ clip-path:ellipse(68% 48% at 50% 100%);
+}
+#appWelcomeCard,#flowLoginScreen .flow-card,#signupOptionsScreen .flow-card,
+#backupImportScreen .flow-card,#createAccountCard,#firstSecurityCard,
+.first-welcome-card,.tutorial-shell{
+ position:relative;z-index:1!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ border-radius:28px!important;
+ background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(240,248,255,.94))!important;
+ box-shadow:0 16px 42px rgba(35,112,174,.13),inset 0 1px 0 #fff!important;
+}
+#appWelcomeCard{padding:22px 22px 24px!important}
+.welcome-person-art{width:min(100%,270px);height:190px;margin:0 auto 8px;display:grid;place-items:center}
+.welcome-person-art svg{width:100%;height:100%;display:block}
+#appWelcomeCard .welcome-mark{width:66px!important;height:66px!important;margin:0 auto 10px!important;border-radius:19px!important}
+#appWelcomeCard h1{font-size:24px!important;line-height:1.15!important}
+#appWelcomeCard p{margin-bottom:15px!important}
+#appWelcomeCard .welcome-credit{margin-top:15px!important}
+#flowLoginScreen .flow-card,#signupOptionsScreen .flow-card,#backupImportScreen .flow-card{
+ padding:24px 21px!important;max-width:420px!important
+}
+.flow-option{min-height:88px!important;border-radius:19px!important;padding:16px!important}
+.flow-option-icon{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:16px!important}
+#backupImportScreen .backup-folder{width:112px!important;height:96px!important;margin:12px auto 17px!important;border-radius:24px!important}
+.backup-folder-art svg{width:92px;height:78px}
+#createAccountScreen,#firstSecurityScreen{display:none;align-items:center;justify-content:center}
+#createAccountScreen.show,#firstSecurityScreen.show{display:flex}
+#createAccountCard,#firstSecurityCard{max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;padding:22px 20px!important}
+#createAccountCard .restore-keypad{display:none!important}
+#createAccountCard .pin-entry-wrap input{height:52px!important;border-radius:15px!important}
+#createAccountCard .pin-entry-wrap .pin-eye{min-width:66px!important;border-radius:14px!important;background:#edf5ff!important;border:1px solid #d5e7fa!important}
+#createAccountCard .ca-create{min-height:54px!important;font-size:16px!important;border-radius:16px!important}
+.first-welcome-card{padding:28px 22px!important}
+.first-welcome-card .welcome-check{width:82px!important;height:82px!important;border-radius:50%!important}
+.tutorial-shell{padding:20px 18px 22px!important}
+.tutorial-art{background:linear-gradient(145deg,#dff3ff,#f7fbff)!important;border-radius:23px!important;min-height:205px!important}
+.tutorial-shell h2{color:#123d70!important}
+.tutorial-actions .tutorial-next{background:linear-gradient(110deg,#087bd8,#168fe8)!important}
+@media(max-width:600px){
+ #appWelcomeScreen,#flowLoginScreen,#signupOptionsScreen,#backupImportScreen,
+ #createAccountScreen,#firstSecurityScreen,#firstWelcomeScreen,#firstUseTutorial{
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))!important
+ }
+ .welcome-person-art{height:175px;width:min(100%,245px)}
+ #createAccountCard,#firstSecurityCard{width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-person-art *{animation:none!important}
+}
+
 </style>
 
 <div id="flowLoginScreen" aria-label="Login to My Conveyance">
@@ -3181,7 +3273,9 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px rgba(37,99,235,.12)
  <div class="flow-card" style="text-align:center">
   <button class="flow-back" type="button" onclick="openSignUpOptions()">← Back</button>
   <h2>Import Backup File</h2><p class="flow-sub">Select your previous backup from your device</p>
-  <div class="backup-folder" aria-hidden="true">📁</div>
+  <div class="backup-folder backup-folder-art" aria-hidden="true">
+<svg viewBox="0 0 100 82" xmlns="http://www.w3.org/2000/svg"><path d="M9 20a8 8 0 0 1 8-8h25l9 9h32a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z" fill="#d5edff"/><path d="M8 30a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v35a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#168be0"/><path d="M50 58V32m-12 12 12-12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
   <label class="flow-label" for="backupImportId" style="text-align:left">SL Code / Employee ID</label><input id="backupImportId" type="text" placeholder="Enter the same SL Code" oninput="uppercaseField(this)">
   <button class="flow-primary" type="button" onclick="startRestoreFromScreen()">▣ Choose Backup File</button>
   <div class="flow-note">Supported format: My Conveyance .json backup. Restore করতে একই SL Code ব্যবহার করুন।</div>
