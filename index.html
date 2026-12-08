@@ -4297,6 +4297,18 @@ html[data-sky="night"] body main .acc-pad button.cancel{background:rgba(255,255,
 html[data-sky="night"] body main .acc-pad button:disabled{opacity:.55!important}
 html[data-sky="night"] body main .acc-pad .edit-toggle:disabled{opacity:1!important}
 </style>
+<style id="home-photo-fix">
+/* Home hero: taller box, photo shown with the same frame/shape as the Adjust Photo cropper (no extra rounding that trims the picture) */
+html body #home header.sky-hero{height:238px!important}
+html body #home header.sky-hero .sky-who{padding-top:28px!important;align-items:flex-start!important}
+html body #home header.sky-hero .sky-photo{width:108px!important;height:108px!important;min-width:108px!important;flex:0 0 108px!important;aspect-ratio:1/1!important;max-height:none!important;border-radius:12%!important;border:3px solid #fff!important;overflow:hidden!important;padding:0!important;background:#fff!important}
+html body #home header.sky-hero .sky-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;border-radius:0!important;display:block}
+html body #home .sky-body{margin-top:-34px!important}
+/* Settings profile photo: same rounded-square shape as the Home photo, whole picture visible */
+html body #settings .profile-photo-preview{width:92px!important;height:92px!important;flex:0 0 92px!important;aspect-ratio:1/1!important;border-radius:12%!important;border:3px solid #fff!important;overflow:hidden!important;background:#fff!important}
+html body #settings .profile-photo-preview img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;display:block}
+html body #settings .profile-photo-preview:not(:has(img)){background:var(--s-accent)!important}
+</style>
 <style id="smooth-perf">
 /* remove the expensive glass blur that was still winning on Settings/Report elements */
 html body *:not(.nav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
