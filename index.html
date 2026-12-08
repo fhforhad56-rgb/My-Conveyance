@@ -1319,8 +1319,8 @@ html.locked #lock.obx{display:flex}
  <i class="ob-cf" style="left:30%;top:8%;width:7px;height:7px;background:#fff;opacity:.6;animation-delay:1.8s"></i>
  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 24px 10px">
   <div class="ob-ring"><span><svg class="ob-i"><use href="#ob_i-check"/></svg></span></div>
-  <h1 id="firstWelcomeTitle">Welcome to My<br>Conveyance</h1>
-  <p id="firstWelcomeSub">Your account is ready. You can now manage your daily work with ease.</p>
+  <h1 id="firstWelcomeTitle">Congratulations!</h1>
+  <p id="firstWelcomeSub">Your account has been created successfully. You're all set to track your daily conveyance, overtime and reports.</p>
  </div>
  <svg viewBox="0 0 430 220" style="display:block;width:100%;height:auto;margin-top:auto"><use href="#ob_scene"/></svg>
  <div style="padding:0 22px calc(22px + env(safe-area-inset-bottom,0px))">
@@ -1364,6 +1364,7 @@ html.locked #lock.obx{display:flex}
    <svg class="ob-i"><use href="#ob_i-lock"/></svg>
    <span class="ob-dots" id="lockDots"><u></u><u></u><u></u><u></u><u></u><u></u></span>
    <em id="pinHint">Tap to enter</em>
+   <span class="ob-pshow" id="pinShowBtn" role="button" tabindex="0" onclick="event.stopPropagation();togglePinShow(this)">Show</span>
   </button>
   <input id="lockPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" readonly style="display:none" oninput="lockInput()">
   <div id="lockCountdown" class="ob-err hidden" aria-live="polite"></div>
@@ -1416,7 +1417,7 @@ html.locked #lock.obx{display:flex}
  function isOpen(){return kb.classList.contains('ob-open')}
  function sync(){
   var n=maxLen(),len=inp.value.length,h='';
-  for(var i=0;i<n;i++)h+='<u'+(i<len?' class="ob-f1"':'')+'></u>';
+  for(var i=0;i<n;i++)h+='<u'+(i<len?' class="ob-f1" data-d="'+inp.value.charAt(i)+'"':'')+'></u>';
   dotsEl.innerHTML=h;
   if(hint)hint.style.display=(len||isOpen())?'none':'';
  }
@@ -1842,18 +1843,28 @@ html body #home .sky-day-b span{font-size:15px!important}
 <label>Date</label>
 <div class="date-wrap"><input type="date" id="date" required><span class="ph">Select date</span></div>
 
-<label>Duty Status</label>
-<select id="status" onchange="statusChanged()">
+<label>Work Status</label>
+<div class="ws-grid" id="wsChips">
+<button type="button" class="ws-chip" data-ws="Present" onclick="setWS('Present')">Present</button>
+<button type="button" class="ws-chip" data-ws="Absent" onclick="setWS('Absent')">Absent</button>
+<button type="button" class="ws-chip" data-ws="Leave" onclick="setWS('Leave')">Leave</button>
+<button type="button" class="ws-chip" data-ws="In-house" onclick="setWS('In-house')">In-house</button>
+<button type="button" class="ws-chip" data-ws="Holiday" onclick="setWS('Holiday')">Holiday</button>
+<button type="button" class="ws-chip" data-ws="Holiday Duty" onclick="setWS('Holiday Duty')">Holiday Duty</button>
+</div>
+<select id="status" class="hidden" onchange="statusChanged()" aria-hidden="true" tabindex="-1">
 <option value="">Select Duty Status</option>
 <option>Dhaka Center</option>
 <option>Factory</option>
 <option>Personal Leave</option>
 <option>In-house</option>
 <option>Absent</option>
+<option>Holiday</option>
+<option>Holiday Duty</option>
 </select>
 
 <div id="factoryBox" class="hidden">
-<label>Select Factory</label>
+<label>Factory</label>
 <button type="button" id="factoryPickerOpen" class="factory-picker-trigger" onclick="openFactoryPicker()"><span id="factoryPickerLabel">Select Factory</span><span class="picker-caret">⌄</span></button>
 <select id="factory" class="hidden" onchange="factoryChanged()" aria-hidden="true" tabindex="-1">
 <option value="">Select Factory</option>
@@ -1876,7 +1887,7 @@ html body #home .sky-day-b span{font-size:15px!important}
 </div>
 
 <div class="card" style="background:#f8faff;margin-top:18px">
-<h3>Overtime Details <span class="opt">(Optional)</span></h3>
+<h3>Overtime</h3>
 
 <label>OT Hours <span class="opt">(Optional)</span></label>
 <input type="number" id="otHours" min="0" step="0.5" placeholder="Example: 2" oninput="updateOTPreview()">
@@ -1886,22 +1897,16 @@ OT Rate: <b id="currentRate">৳0/hour</b><br>
 OT Amount: <b id="otAmountPreview">৳0</b>
 </div>
 
-<label>Night OT End Time <span class="opt">(Optional)</span></label>
+<div class="nb-head"><label style="margin:0">Night Bill</label><button type="button" id="nbToggle" class="nb-toggle" onclick="toggleNight()">OFF</button></div>
+<div id="nbBody" class="hidden">
 <select id="nightEnd" onchange="updateDailyPreview()">
 <option value="">No Night OT</option>
 <option value="20:00">8:00 PM পর্যন্ত — ৳30</option>
 <option value="23:00">11:00 PM পর্যন্ত — মোট ৳130</option>
 </select>
-
-<div class="muted" style="margin-top:8px">
-6 PM–8 PM = ৳30<br>
-6 PM–11 PM = ৳130 (৳30 + ৳100)
+<div class="muted" style="margin-top:8px">6 PM–8 PM = ৳30<br>6 PM–11 PM = ৳130 (৳30 + ৳100)</div>
 </div>
-
-<div class="total-box">
-<div>Night Bill: <b id="nightPreview">৳0</b></div>
-<div>Daily Grand Total: <b id="dailyPreview">৳0</b></div>
-</div>
+<div class="total-card"><small>TOTAL DAILY AMOUNT</small><strong id="dailyPreview">৳0</strong><div class="muted">Night Bill: <b id="nightPreview">৳0</b></div></div>
 </div>
 
 <label>Remarks <span class="opt">(Optional)</span></label>
@@ -2154,7 +2159,7 @@ if(settings.pinHash && (typeof settings.pinHash!=='string' || !settings.pinHash.
 
 
 function isZeroStatus(st){
-return st==='Personal Leave'||st==='Absent';
+return st==='Personal Leave'||st==='Absent'||st==='Holiday';
 }
 function hasZeroConveyance(st){return isZeroStatus(st)||st==='In-house'||st==='Dhaka Center';}
 
@@ -2982,8 +2987,8 @@ function buildFactoryOptions(selected){
 const sel=document.getElementById('factory');
 const cur=selected!==undefined?selected:sel.value;
 const r=allRates();
-sel.innerHTML='<option value="">Select Factory</option>'+Object.keys(r).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
-sel.value=Object.prototype.hasOwnProperty.call(r,cur)?cur:'';
+sel.innerHTML='<option value="">Select Factory</option><option value="Dhaka Center">Dhaka Center</option>'+Object.keys(r).filter(n=>n!=='Dhaka Center').map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join('');
+sel.value=(cur==='Dhaka Center'||Object.prototype.hasOwnProperty.call(r,cur))?cur:'';
 const pickerLabel=document.getElementById('factoryPickerLabel');
 if(pickerLabel)pickerLabel.textContent=sel.value||'Select Factory';
 buildEditFactoryOptions();
@@ -3011,14 +3016,15 @@ function renderFactoryPickerResults(){
 const query=(document.getElementById('factorySearch').value||'').trim().toLowerCase();
 const results=document.getElementById('factoryPickerResults');
 const r=allRates();
-const names=Object.keys(r).filter(n=>!query || n.toLowerCase().startsWith(query)).sort((a,b)=>a.localeCompare(b));
+const names=Object.keys(r).filter(n=>n!=='Dhaka Center'&&(!query||n.toLowerCase().startsWith(query))).sort((a,b)=>a.localeCompare(b));
+if(!query||'dhaka center'.startsWith(query)){names.unshift('Dhaka Center');r['Dhaka Center']=0;}
 if(!names.length){results.innerHTML='<div class="factory-empty">No matching factory found</div>';return;}
 results.innerHTML=names.map(n=>`<button type="button" class="factory-result" data-factory="${escapeHTML(n)}">${escapeHTML(n)}<small>Conveyance: ${money(r[n])}</small></button>`).join('');
 results.querySelectorAll('[data-factory]').forEach(btn=>btn.addEventListener('click',()=>chooseFactory(btn.getAttribute('data-factory'))));
 }
 function chooseFactory(name){
 const sel=document.getElementById('factory');
-if(!Object.prototype.hasOwnProperty.call(allRates(),name))return;
+if(name!=='Dhaka Center'&&!Object.prototype.hasOwnProperty.call(allRates(),name))return;
 sel.value=name;
 factoryChanged();
 clearErr(sel);
@@ -3174,7 +3180,7 @@ checkStatus();
 function checkStatus(){
 const status=document.getElementById('status').value;
 const inside=status==='In-house';
-const factory=status==='Factory';
+const factory=status==='Factory'||status==='Holiday Duty';
 const zero=isZeroStatus(status);
 const noConveyance=hasZeroConveyance(status);
 
@@ -3201,6 +3207,7 @@ else if(factory){factoryChanged();}
 else if(!status){amount.value='';}
 else{amount.value=0;}
 updateOTPreview();
+if(typeof syncChips==='function'){syncChips();syncNight();}
 }
 
 function factoryChanged(){
@@ -3208,7 +3215,7 @@ const name=document.getElementById('factory').value;
 const amount=document.getElementById('amount');
 const label=document.getElementById('factoryPickerLabel');
 if(name){
-amount.value=allRates()[name]??'';
+amount.value=name==='Dhaka Center'?0:(allRates()[name]??'');
 label.textContent=name;
 }else{
 amount.value='';
@@ -3233,17 +3240,18 @@ const amountEl=document.getElementById('amount');
 const otEl=document.getElementById('otHours');
 
 const date=dateEl.value;
-const status=document.getElementById('status').value;
-const factory=status==='Factory'?factoryEl.value:'';
+let status=document.getElementById('status').value;
+let factory=(status==='Factory'||status==='Holiday Duty')?factoryEl.value:'';
+if(status==='Factory'&&factory==='Dhaka Center'){status='Dhaka Center';factory='';}
 const zero=isZeroStatus(status);
 const amountRaw=amountEl.value;
 const needAmount=false;
-const amount=hasZeroConveyance(status)?0:(status==='Factory'?Number(amountRaw||0):0);
+const amount=(hasZeroConveyance(status)||factory==='Dhaka Center')?0:((status==='Factory'||status==='Holiday Duty')?Number(amountRaw||0):0);
 const remarks=document.getElementById('remarks').value.trim();
 
 if(!date)setErr(dateEl,MSG_SELECT);
-if(!status)setErr(statusEl,MSG_SELECT);
-if(status==='Factory'&&!factory)setErr(document.getElementById('factoryPickerOpen'),MSG_SELECT);
+if(!status)setErr(document.getElementById('wsChips'),MSG_SELECT);
+if((status==='Factory'||status==='Holiday Duty')&&!factory)setErr(document.getElementById('factoryPickerOpen'),MSG_SELECT);
 if(needAmount&&(amountRaw===''||!Number.isFinite(amount)||amount<0))setErr(amountEl,MSG_FILL);
 
 const otRaw=otEl.value;
@@ -3329,15 +3337,17 @@ showPage('entry');
 clearErrs(document.getElementById('entryCard'));
 
 document.getElementById('date').value=e.date;
-document.getElementById('status').value=e.status;
-buildFactoryOptions(e.factory||'');
-document.getElementById('factory').value=e.factory||'';
+const _dc=e.status==='Dhaka Center';
+document.getElementById('status').value=_dc?'Factory':e.status;
+buildFactoryOptions(_dc?'Dhaka Center':(e.factory||''));
+document.getElementById('factory').value=_dc?'Dhaka Center':(e.factory||'');
 document.getElementById('amount').value=e.amount;
 document.getElementById('remarks').value=e.remarks||'';
 document.getElementById('otHours').value=e.otHours||'';
 document.getElementById('nightEnd').value=e.nightEnd||'';
 
 checkStatus();
+document.getElementById('factoryPickerLabel').textContent=document.getElementById('factory').value||'Select Factory';
 document.getElementById('amount').value=e.amount;
 if(e.status==='Factory')document.getElementById('amount').readOnly=true;
 updateOTPreview();
@@ -3412,6 +3422,8 @@ document.querySelectorAll('.nav button').forEach(b=>{
 b.classList.toggle('active',b.dataset.page===id);
 });
 closeProfileMenu();
+const _heavy=(id==='month'||id==='report');
+if(!_heavy)render();
 
 if(prevId!==id){
 const from=PAGE_ORDER.indexOf(prevId);
@@ -3427,7 +3439,7 @@ next.classList.remove('go');
 void next.offsetWidth;
 next.classList.add('go');
 }
-render();
+if(_heavy){requestAnimationFrame(()=>setTimeout(()=>{if(document.querySelector('.page.active')?.id===id)render();},0));}
 // First-time dashboard instruction popups are intentionally disabled.
 }
 
@@ -3630,7 +3642,7 @@ return new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'});
 }
 
 function statusClass(st){
-return({'Dhaka Center':'st-blue','Factory':'st-teal','In-house':'st-gray','Personal Leave':'st-amber','Absent':'st-red'})[st]||'st-gray';
+return({'Dhaka Center':'st-blue','Factory':'st-teal','In-house':'st-gray','Personal Leave':'st-amber','Absent':'st-red','Holiday':'st-amber','Holiday Duty':'st-teal'})[st]||'st-gray';
 }
 
 function renderReport(){
@@ -3671,15 +3683,19 @@ const [yy,mm]=month.split('-').map(Number);
 const start=new Date(yy,mm-2,26),end=new Date(yy,mm-1,25);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const map={};data.forEach(e=>{if(!map[e.date])map[e.date]=e;});
-let body='',n=0;
+let body='',n=0,td=0;
 for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
-n++;
+td++;
 const key=iso(d),e=map[key],f=fmtDate(key),fri=d.getDay()===5;
+if(!e)continue;
+n++;
 let fac='—',cv=0,ot=0,nb=0,st='—',cls='no';
 if(e){
 cv=Number(e.amount||0);ot=Number(e.otHours||0);nb=Number(e.nightBill||0);
-if(e.status==='Factory')fac=e.factory||'Factory';else if(e.status==='Dhaka Center')fac='Dhaka Center';
+if(e.status==='Factory')fac=e.factory||'Factory';else if(e.status==='Dhaka Center')fac='Dhaka Center';else if(e.status==='Holiday Duty')fac=e.factory||'Holiday Duty';
 if(e.status==='Factory'||e.status==='Dhaka Center'){st='Work Day';cls='ok';}
+else if(e.status==='Holiday Duty'){st='Holiday Duty';cls='ok';}
+else if(e.status==='Holiday'){st='Holiday';cls='ab';}
 else if(e.status==='In-house'){st='In-house';cls='in';}
 else if(e.status==='Personal Leave'){st='Leave';cls='lv';}
 else if(e.status==='Absent'){st='Absent';cls='ab';}
@@ -3697,7 +3713,7 @@ return `<div class="rpt-print" aria-hidden="true"><div class="rp-frame">
 </div><div class="rp-month"><div class="rp-mh">Report Month</div><b>${escapeHTML(range)}</b><small>(Office Month)</small></div></div>
 <div class="rp-bar">Monthly Conveyance Report</div>
 <div class="rp-tw"><table class="rp-table"><thead><tr><th class="c" style="width:5%">#</th><th class="c" style="width:11%">Date</th><th class="c" style="width:8%">Day</th><th>Factory</th><th class="c" style="width:15%">Conveyance (৳)</th><th class="c" style="width:8%">OT (h)</th><th class="c" style="width:14%">Night Bill (৳)</th><th class="c" style="width:12%">Status</th></tr></thead><tbody>${body}</tbody></table></div>
-<div class="rp-sum"><div><small>Total Conveyance</small><b>${money(s.total)}</b></div><div><small>Total OT Hours</small><b>${totalHours.toFixed(1)} h</b></div><div><small>Night Bill</small><b>${money(s.nightTotal)}</b></div><div><small>Working Days</small><b>${s.working} / ${n}</b></div></div>
+<div class="rp-sum"><div><small>Total Conveyance</small><b>${money(s.total)}</b></div><div><small>Total OT Hours</small><b>${totalHours.toFixed(1)} h</b></div><div><small>Night Bill</small><b>${money(s.nightTotal)}</b></div><div><small>Working Days</small><b>${s.working} / ${td}</b></div></div>
 <div class="rp-sign"><div><u></u>Employee Signature</div><em></em><div><u></u>Authorized Signature</div></div>
 </div></div>`;
 })();
@@ -3774,9 +3790,9 @@ function showFirstWelcome(){
  if(obRestoreFlow){obShowRestoreDone();return;}
  const title=document.getElementById('firstWelcomeTitle');
  const name=String(settings.name||'').trim();
- if(title)title.textContent=name?('Welcome Back '+name):'Welcome to My Conveyance';
+ if(title)title.textContent='Congratulations!';
  const sub=document.getElementById('firstWelcomeSub');
- if(sub)sub.textContent='Your account is ready. You can now manage your daily work with ease.';
+ if(sub)sub.textContent='Your account has been created successfully. You\'re all set to track your daily conveyance, overtime and reports.';
  document.getElementById('firstWelcomeScreen').classList.add('show');
 }
 function showFirstSecurity(){
@@ -4102,6 +4118,104 @@ setInterval(applyTheme,60000);
  var tourObserver=new MutationObserver(function(){autoStart()});
  tourObserver.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 })();
+</script>
+<style id="perf-boost">
+/* perf: kill blur, lighten shadows, cheap animations */
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nav{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;background:rgba(255,255,255,.72)!important;box-shadow:0 6px 16px rgba(37,70,140,.15)!important}
+header{background:rgba(255,255,255,.94)!important}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.5))!important;box-shadow:0 4px 14px rgba(37,70,140,.1)!important}
+.hero{box-shadow:0 8px 18px rgba(14,165,233,.28)!important}
+.tile{box-shadow:0 4px 12px rgba(37,70,140,.1)!important}
+.dash-identity{background:rgba(255,255,255,.62)!important}
+.profile-menu{background:rgba(255,255,255,.98)!important;box-shadow:0 6px 18px rgba(15,35,75,.18)!important}
+.lock-card{background:rgba(255,255,255,.78)!important;box-shadow:0 8px 20px rgba(73,119,174,.12)!important}
+.factory-dialog{box-shadow:0 8px 24px rgba(15,35,75,.25)!important}
+.toast{box-shadow:0 4px 12px rgba(15,31,61,.25)!important}
+.eye-btn{box-shadow:0 2px 0 rgba(14,165,233,.28)!important}
+@keyframes amtPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.page.go>*{animation:pageIn .2s ease-out both!important}
+.page.go>*:nth-child(n){animation-delay:0s!important}
+.page.go{will-change:auto!important}
+.acc-body,.mrec-body{transition:none!important}
+.mrec{content-visibility:auto;contain-intrinsic-size:auto 64px}
+button{transition:transform .12s ease,background .15s ease,color .15s ease!important}
+.nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.93)!important}
+.page{contain:layout style}
+button,.nav button,.mrec-head,.acc-head{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ripple{display:none!important}
+.obx .ob-sheet{background:linear-gradient(180deg,#f3f8fb,#fff 70px)!important}
+.obx .ob-back,.obx .ob-badge{background-color:rgba(40,85,115,.55)!important}
+.obx .ob-hero:not(.ob-login-hero)+.ob-sheet{margin-top:-14px!important}
+.obx .ob-pinbox .ob-pshow{font-size:12px;font-weight:800;color:var(--o-blue,#1f6fa3);background:#dcecf2;border-radius:10px;padding:7px 12px;flex:0 0 auto}
+.obx .ob-pinbox .ob-dots.ob-show u.ob-f1{width:auto!important;min-width:14px;height:auto!important;background:none!important;box-shadow:none!important;transform:none!important;border-radius:0!important}
+.obx .ob-pinbox .ob-dots.ob-show u.ob-f1::after{content:attr(data-d);font:800 22px/1 Arial,sans-serif;color:#174b66}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+.ws-chip{background:#fff;color:var(--text);border:1.5px solid var(--border);border-radius:14px;padding:13px 4px;font-size:13.5px;font-weight:700}
+.ws-chip.on{background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(37,99,235,.28)}
+.ws-grid.invalid{outline:2px solid #dc2626;outline-offset:4px;border-radius:14px;background:transparent!important;box-shadow:none!important}
+.nb-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.nb-toggle{min-width:64px;padding:8px 14px;border-radius:20px;background:#eaeff6;color:#718096;font-size:12px}
+.nb-toggle.on{background:#2563eb;color:#fff}
+.nb-toggle:disabled{opacity:.45}
+.total-card{margin-top:16px;padding:18px;border-radius:18px;background:linear-gradient(145deg,#eaf3ff,#d6eaff);border:1px solid #cfe2fb}
+.total-card small{font-size:11px;font-weight:700;letter-spacing:.6px;color:#4a6491}
+.total-card strong{display:block;font-size:34px;margin:6px 0 4px;color:#0c4a6e;font-variant-numeric:tabular-nums}
+html body main #entryCard .ws-grid .ws-chip{height:54px;padding:0 2px!important;white-space:nowrap;border:2px solid var(--s-bd)!important;border-radius:16px!important;background:var(--s-soft)!important;color:var(--s-text)!important;box-shadow:none!important;font-size:12.5px;font-weight:700}
+html body main #entryCard .ws-grid .ws-chip.on{background:var(--s-accent)!important;color:var(--s-accentText)!important;border-color:var(--s-accent)!important;box-shadow:var(--s-shadow)!important}
+html body main #entryCard .nb-toggle{background:var(--s-soft)!important;color:var(--s-sub)!important;border:2px solid transparent!important;border-radius:20px!important;box-shadow:none!important;min-width:68px;padding:8px 14px!important}
+html body main #entryCard .nb-toggle.on{background:var(--s-accent)!important;color:var(--s-accentText)!important}
+html body main #entryCard .total-card{background:var(--s-soft)!important;border:1px solid var(--s-bd)!important;border-radius:20px!important;color:var(--s-text)!important}
+html body main #entryCard .total-card small{color:var(--s-sub)!important}
+html body main #entryCard .total-card strong{color:var(--s-text)!important}
+</style>
+<style id="entry-kb-bar">
+html body.entry-kb-open #entry,html body.entry-kb-open #entry #entryCard{contain:none!important;transform:none!important;filter:none!important;will-change:auto!important;perspective:none!important;animation:none!important;padding-bottom:160px}
+html body.entry-kb-open #entry #entryCard{padding-bottom:0}
+html body.entry-kb-open #entry .btn-row{position:fixed!important;left:50%;transform:translateX(-50%);bottom:var(--entry-kb-h,0px);width:100%;max-width:430px;margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--s-bg,#eaf6f8);box-shadow:0 -6px 18px rgba(0,30,50,.18);box-sizing:border-box}
+html body.entry-kb-open #entry .btn-row button{flex:1}
+</style>
+<script>
+(function(){
+ var root=document.documentElement,body=document.body;
+ function kbHeight(){var vv=window.visualViewport;if(!vv)return 0;return Math.max(0,window.innerHeight-vv.height-vv.offsetTop);}
+ function isTextField(el){return !!el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&el.type!=='radio'&&el.type!=='button';}
+ function updateEntryBar(){
+  var page=document.getElementById('entry'),status=document.getElementById('status');
+  var active=page&&page.classList.contains('active');
+  var picker=document.getElementById('factoryPickerModal');
+  var pickerOpen=picker&&!picker.classList.contains('hidden');
+  var ae=document.activeElement;
+  var kb=kbHeight();
+  var kbOpen=kb>120;
+  if(!kbOpen&&isTextField(ae)){var base=window.__entryBaseH||window.innerHeight;if(window.innerHeight<base-120)kbOpen=true;}
+  var open=!!(active&&status&&status.value&&!pickerOpen);
+  var nav=document.querySelector('.nav');
+  var navH=nav?Math.round(nav.getBoundingClientRect().height):0;
+  root.style.setProperty('--entry-kb-h',(kbOpen?(kb>120?kb:0):navH)+'px');
+  body.classList.toggle('entry-kb-open',open);
+ }
+ window.__entryBaseH=window.innerHeight;
+ window.addEventListener('resize',function(){var a=document.activeElement;if(!isTextField(a))window.__entryBaseH=Math.max(window.innerHeight,window.__entryBaseH||0);updateEntryBar();},{passive:true});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',updateEntryBar,{passive:true});window.visualViewport.addEventListener('scroll',updateEntryBar,{passive:true});}
+ document.addEventListener('focusin',function(){setTimeout(updateEntryBar,50);setTimeout(updateEntryBar,350);});
+ document.addEventListener('focusout',function(){setTimeout(updateEntryBar,50);setTimeout(updateEntryBar,300);});
+ document.addEventListener('click',function(){setTimeout(updateEntryBar,60);});
+ var pg=document.getElementById('entry');if(pg)new MutationObserver(updateEntryBar).observe(pg,{attributes:true,attributeFilter:['class']});
+ var st=document.getElementById('status');if(st)st.addEventListener('change',updateEntryBar);
+})();
+</script>
+<script>function togglePinShow(el){var d=document.getElementById("lockDots");if(!d)return;var on=d.classList.toggle("ob-show");el.textContent=on?"Hide":"Show";}</script>
+<script>
+function setWS(v){var m={'Present':'Factory','Absent':'Absent','Leave':'Personal Leave','In-house':'In-house','Holiday':'Holiday','Holiday Duty':'Holiday Duty'};var st=document.getElementById('status'),cur=st.value;
+if(v==='Present'&&(cur==='Factory'||cur==='Dhaka Center'))return;if(m[v]===cur)return;st.value=m[v];clearErr(document.getElementById('wsChips'));statusChanged();}
+function syncChips(){var c=document.getElementById('status').value;var k=(c==='Factory'||c==='Dhaka Center')?'Present':(c==='Personal Leave'?'Leave':c);
+document.querySelectorAll('#wsChips .ws-chip').forEach(function(b){b.classList.toggle('on',b.dataset.ws===k)});}
+function syncNight(){var n=document.getElementById('nightEnd'),t=document.getElementById('nbToggle'),b=document.getElementById('nbBody');if(!n||!t)return;var on=n.value!=='';
+t.classList.toggle('on',on);t.textContent=on?'ON':'OFF';t.disabled=n.disabled;b.classList.toggle('hidden',!on);}
+function toggleNight(){var n=document.getElementById('nightEnd');if(n.disabled)return;n.value=n.value?'':'20:00';syncNight();updateDailyPreview();}
+document.getElementById('nightEnd').addEventListener('change',syncNight);
+syncChips();syncNight();
 </script>
 </body>
 </html>
