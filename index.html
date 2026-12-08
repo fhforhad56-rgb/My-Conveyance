@@ -1956,12 +1956,13 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <button class="acc-head" onclick="toggleAcc('profile')">
 <span><b>Profile</b><small>Name, Employee ID</small></span><span class="chev">▾</span>
 </button>
+<button type="button" class="acc-edit-btn" onclick="setSettingsEdit('profile',true)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
-<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('profile',true)">Edit Profile</button>
 <div class="profile-photo-editor">
 <div class="profile-photo-preview" id="profilePhotoPreview">F</div>
 <div class="profile-photo-actions">
 <button type="button" class="secondary" onclick="document.getElementById('profilePhotoInput').click()">Upload / Change Photo</button>
+<button type="button" class="secondary" onclick="openPhotoCropper()">Adjust Photo</button>
 <button type="button" class="cancel" onclick="removeProfilePhoto()">Remove</button>
 <input type="file" id="profilePhotoInput" class="hidden" accept="image/*" onchange="handleProfilePhoto(this)">
 <div class="profile-photo-hint">JPG, PNG বা WebP · ছবিটি ফোনেই সংরক্ষিত থাকবে</div>
@@ -1973,6 +1974,7 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <input type="text" id="designationSetting" placeholder="e.g. QC" maxlength="40">
 <label>Employee ID <span class="opt">(User ID)</span></label>
 <input type="text" id="empIdSetting" placeholder="Enter your employee ID" maxlength="30">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('profile',true)">Edit Profile</button>
 <div class="btn-row"><button onclick="saveName()">Save Profile</button><button class="cancel" onclick="cancelProfile()">Cancel</button></div>
 </div></div></div>
 </div>
@@ -1981,14 +1983,15 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <button class="acc-head" onclick="toggleAcc('factory')">
 <span><b>Factory</b><small>Add new factory</small></span><span class="chev">▾</span>
 </button>
+<button type="button" class="acc-edit-btn" onclick="setSettingsEdit('factoryAdd',true)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
 <div id="grp-factoryAdd">
-<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryAdd',true)">Edit</button>
 <h3>Add New Factory</h3>
 <label>Factory Name</label>
 <input type="text" id="newFactoryName" placeholder="Example: Mm Knit" maxlength="40">
 <label>Conveyance (৳)</label>
 <input type="number" id="newFactoryRate" min="0" placeholder="Example: 200">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryAdd',true)">Edit</button>
 <div class="btn-row"><button onclick="addFactory()">Save Factory</button><button class="cancel" onclick="cancelAddFactory()">Cancel</button></div>
 <div id="customFactoryList"></div>
 </div>
@@ -2000,12 +2003,13 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <button class="acc-head" onclick="toggleAcc('factoryRate')">
 <span><b>Edit Factory Conveyance</b><small>Change conveyance rate of a factory</small></span><span class="chev">▾</span>
 </button>
+<button type="button" class="acc-edit-btn" onclick="setSettingsEdit('factoryRate',true)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
-<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryRate',true)">Edit</button>
 <label>Select Factory</label>
 <select id="editFactorySelect" onchange="loadEditRate()"></select>
 <label>New Conveyance (৳)</label>
 <input type="number" id="editFactoryRate" min="0" placeholder="Example: 300">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('factoryRate',true)">Edit</button>
 <div class="btn-row"><button onclick="saveFactoryRate()">Save Conveyance</button><button class="cancel" onclick="cancelFactoryRate()">Cancel</button></div>
 <div class="muted" style="margin-top:8px">নতুন রেট শুধু নতুন এন্ট্রিতে লাগবে। আগের সেভ করা এন্ট্রি বদলাবে না।</div>
 </div></div></div>
@@ -2015,10 +2019,11 @@ OT Amount: <b id="otAmountPreview">৳0</b>
 <button class="acc-head" onclick="toggleAcc('ot')">
 <span><b>Over Time Settings Menu</b><small>Overtime rate per hour</small></span><span class="chev">▾</span>
 </button>
+<button type="button" class="acc-edit-btn" onclick="setSettingsEdit('ot',true)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button>
 <div class="acc-body"><div class="acc-in"><div class="acc-pad">
-<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('ot',true)">Edit Over Time Settings</button>
 <label>OT Rate (৳ per hour)</label>
 <input type="number" id="otRateSetting" min="0" placeholder="Enter OT rate">
+<button type="button" class="edit-toggle secondary" onclick="setSettingsEdit('ot',true)">Edit Over Time Settings</button>
 <div class="btn-row"><button onclick="saveOTRate()">Save OT Rate</button><button class="cancel" onclick="cancelOT()">Cancel</button></div>
 <div class="muted" style="margin-top:8px">ডিফল্ট OT Rate ৳64.42/hour। প্রয়োজন হলে Settings → Over Time Settings থেকে পরিবর্তন করতে পারবেন। Example: 2 ঘণ্টা OT হলে ৳128.84।</div>
 </div></div></div>
@@ -2750,6 +2755,99 @@ const preview=document.getElementById('profilePhotoPreview');
 if(preview)preview.innerHTML=photoMarkup(pendingProfilePhoto||settings.profilePhoto||'',initial);
 }
 
+let pendingProfilePhotoOrig=settings.profilePhotoOrig||'';
+const PC={F:280,img:null,w:0,h:0,s:1,smin:1,smax:4,cx:0,cy:0,ptrs:{},start:null,src:''};
+function pcApply(){
+const im=document.getElementById('pcImg');
+const hw=PC.w*PC.s/2,hh=PC.h*PC.s/2,m=40,F=PC.F;
+PC.cx=Math.max(-(hw+F/2-m),Math.min(hw+F/2-m,PC.cx));
+PC.cy=Math.max(-(hh+F/2-m),Math.min(hh+F/2-m,PC.cy));
+im.style.width=PC.w*PC.s+'px';im.style.height=PC.h*PC.s+'px';
+im.style.transform='translate(-50%,-50%) translate('+PC.cx+'px,'+PC.cy+'px)';
+const z=document.getElementById('pcZoom');
+z.value=Math.round((PC.s-PC.smin)/(PC.smax-PC.smin)*100);
+}
+function pcSetScale(ns){
+ns=Math.max(PC.smin,Math.min(PC.smax,ns));
+const k=ns/PC.s;PC.cx*=k;PC.cy*=k;PC.s=ns;pcApply();
+}
+function pcOpen(src,done){
+const img=new Image();
+img.onload=()=>{
+PC.img=img;PC.w=img.naturalWidth;PC.h=img.naturalHeight;PC.src=src;PC.done=done;
+const F=PC.F;
+PC.smin=Math.min(F/PC.w,F/PC.h)*0.8;
+const cover=Math.max(F/PC.w,F/PC.h);
+PC.smax=cover*4;PC.s=cover;PC.cx=0;
+// portrait photos: favour the upper part so the face is not cut off
+PC.cy=PC.h>PC.w?Math.min((PC.h*PC.s-F)/2,(PC.h*PC.s-F)*0.25):0;
+document.getElementById('pcImg').src=src;
+document.getElementById('photoCropper').style.display='flex';
+pcApply();
+};
+img.onerror=()=>toast('ছবিটি খোলা যাচ্ছে না','err');
+img.src=src;
+}
+function pcClose(){document.getElementById('photoCropper').style.display='none';}
+function pcRender(){
+const out=480,k=out/PC.F,c=document.createElement('canvas');
+c.width=c.height=out;
+const x=c.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,out,out);
+const dw=PC.w*PC.s*k,dh=PC.h*PC.s*k;
+x.drawImage(PC.img,out/2+PC.cx*k-dw/2,out/2+PC.cy*k-dh/2,dw,dh);
+return c.toDataURL('image/jpeg',0.85);
+}
+function pcInit(){
+const fr=document.getElementById('pcFrame');
+if(!fr)return;
+function dist(){const p=Object.values(PC.ptrs);return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+fr.addEventListener('pointerdown',e=>{
+try{fr.setPointerCapture(e.pointerId);}catch(_){}
+PC.ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+PC.start={cx:PC.cx,cy:PC.cy,x:e.clientX,y:e.clientY,s:PC.s,d:Object.keys(PC.ptrs).length===2?dist():0};
+fr.style.cursor='grabbing';
+});
+fr.addEventListener('pointermove',e=>{
+if(!PC.ptrs[e.pointerId])return;
+PC.ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+const n=Object.keys(PC.ptrs).length;
+if(n>=2){
+if(!PC.start.d)PC.start.d=dist();
+const ns=PC.start.s*dist()/PC.start.d;
+const k=Math.max(PC.smin,Math.min(PC.smax,ns))/PC.s;
+PC.cx*=k;PC.cy*=k;PC.s*=k;pcApply();
+}else if(PC.start){
+PC.cx=PC.start.cx+(e.clientX-PC.start.x);
+PC.cy=PC.start.cy+(e.clientY-PC.start.y);
+pcApply();
+}
+});
+function up(e){
+delete PC.ptrs[e.pointerId];
+const r=Object.values(PC.ptrs);
+if(r.length===1)PC.start={cx:PC.cx,cy:PC.cy,x:r[0].x,y:r[0].y,s:PC.s,d:0};
+if(!r.length){PC.start=null;fr.style.cursor='grab';}
+}
+fr.addEventListener('pointerup',up);fr.addEventListener('pointercancel',up);
+fr.addEventListener('wheel',e=>{e.preventDefault();pcSetScale(PC.s*(e.deltaY<0?1.08:1/1.08));},{passive:false});
+document.getElementById('pcZoom').addEventListener('input',e=>{pcSetScale(PC.smin+(PC.smax-PC.smin)*e.target.value/100);});
+document.getElementById('pcCancel').addEventListener('click',pcClose);
+document.getElementById('pcDone').addEventListener('click',()=>{
+pendingProfilePhoto=pcRender();
+pendingProfilePhotoOrig=PC.src;
+const initial=(settings.name||DEFAULT_NAME).trim().charAt(0).toUpperCase();
+document.getElementById('profilePhotoPreview').innerHTML=photoMarkup(pendingProfilePhoto,initial);
+pcClose();
+toast('Photo ready — Save Profile চাপুন','ok');
+});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pcInit);else pcInit();
+function openPhotoCropper(){
+const src=pendingProfilePhotoOrig||settings.profilePhotoOrig||pendingProfilePhoto||settings.profilePhoto||'';
+if(!src){toast('আগে একটি ছবি Upload করুন','err');return;}
+pcOpen(src);
+}
 function handleProfilePhoto(input){
 const file=input.files&&input.files[0];
 if(!file)return;
@@ -2759,27 +2857,22 @@ const reader=new FileReader();
 reader.onload=()=>{
 const img=new Image();
 img.onload=()=>{
-const size=320,canvas=document.createElement('canvas');
-canvas.width=size;canvas.height=size;
-const ctx=canvas.getContext('2d');
-const side=Math.min(img.width,img.height);
-const sx=(img.width-side)/2,sy=(img.height-side)/2;
-ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
-pendingProfilePhoto=canvas.toDataURL('image/jpeg',0.8);
-const preview=document.getElementById('profilePhotoPreview');
-preview.innerHTML=photoMarkup(pendingProfilePhoto,(settings.name||DEFAULT_NAME).trim().charAt(0).toUpperCase());
-toast('Photo selected — Save Profile চাপুন','ok');
+const max=900,r=Math.min(1,max/Math.max(img.width,img.height));
+const c=document.createElement('canvas');
+c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+pcOpen(c.toDataURL('image/jpeg',0.85));
 input.value='';
 };
 img.onerror=()=>{toast('ছবিটি খোলা যাচ্ছে না','err');input.value='';};
 img.src=reader.result;
 };
-reader.onerror=()=>{toast('ছবি পড়া যায়নি','err');input.value='';};
+reader.onerror=()=>{toast('ছবি পড়া যায়নি','err');input.value='';};
 reader.readAsDataURL(file);
 }
 
 function removeProfilePhoto(){
-pendingProfilePhoto='';
+pendingProfilePhoto='';pendingProfilePhotoOrig='';
 const initial=(settings.name||DEFAULT_NAME).trim().charAt(0).toUpperCase()||'U';
 document.getElementById('profilePhotoPreview').textContent=initial;
 toast('Photo removed — Save Profile চাপুন');
@@ -2867,6 +2960,7 @@ settings.name=name;
 settings.designation=designation;
 settings.empId=empId;
 settings.profilePhoto=pendingProfilePhoto||'';
+settings.profilePhotoOrig=pendingProfilePhoto?(pendingProfilePhotoOrig||settings.profilePhotoOrig||''):'';
 saveSettings();
 renderProfile();
 renderLock();
@@ -2877,7 +2971,7 @@ toast('Saved','ok');
 
 function cancelProfile(){
 clearErrs(document.getElementById('acc-profile'));
-pendingProfilePhoto=settings.profilePhoto||'';
+pendingProfilePhoto=settings.profilePhoto||'';pendingProfilePhotoOrig=settings.profilePhotoOrig||'';
 fillSettingsForm();
 renderProfile();
 setSettingsEdit('profile',false);
@@ -4169,6 +4263,70 @@ html body main #entryCard .total-card{background:var(--s-soft)!important;border:
 html body main #entryCard .total-card small{color:var(--s-sub)!important}
 html body main #entryCard .total-card strong{color:var(--s-text)!important}
 </style>
+<div id="photoCropper" style="display:none;position:fixed;inset:0;z-index:2147483500;background:rgba(3,12,20,.88);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:inherit">
+<div style="width:100%;max-width:340px;background:#10304a;color:#fff;border-radius:24px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);border:1px solid rgba(143,224,230,.3)">
+<div style="font-weight:800;font-size:17px;margin-bottom:4px">Adjust Photo</div>
+<div style="font-size:12px;color:#b7dbe2;margin-bottom:12px">ছবি টেনে সরান, Zoom slider দিয়ে ছোট-বড় করুন</div>
+<div id="pcFrame" style="position:relative;width:280px;height:280px;margin:0 auto;border-radius:28px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;outline:2px solid #8fe0e6;user-select:none;-webkit-user-select:none">
+<img id="pcImg" alt="" draggable="false" style="position:absolute;left:50%;top:50%;max-width:none;pointer-events:none;-webkit-user-drag:none">
+</div>
+<input type="range" id="pcZoom" min="0" max="100" value="0" style="width:100%;margin:16px 0 4px;padding:0;border:0;background:transparent;box-shadow:none;height:28px;accent-color:#8fe0e6">
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#b7dbe2"><span>Zoom out</span><span>Zoom in</span></div>
+<div style="display:flex;gap:10px;margin-top:16px">
+<button type="button" id="pcDone" style="flex:1;padding:12px;border:0;border-radius:16px;background:#8fe0e6;color:#07202f;font-weight:800;font-size:14px">Done</button>
+<button type="button" id="pcCancel" style="flex:1;padding:12px;border-radius:16px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);font-weight:700;font-size:14px">Cancel</button>
+</div></div></div>
+<style id="settings-polish">
+/* Edit button lives at the bottom; Save/Cancel appear only while editing */
+#acc-profile:not(.is-editing) .btn-row,#acc-factoryRate:not(.is-editing) .btn-row,#acc-ot:not(.is-editing) .btn-row,#acc-factory:not(.is-editing) #grp-factoryAdd .btn-row{display:none!important}
+#acc-profile.is-editing .edit-toggle,#acc-factoryRate.is-editing .edit-toggle,#acc-ot.is-editing .edit-toggle,#acc-factory.is-editing #grp-factoryAdd .edit-toggle{display:none!important}
+#acc .edit-toggle,.acc-pad .edit-toggle{margin:18px 0 0!important;justify-content:center!important;gap:8px;text-align:center}
+.acc-pad .edit-toggle:after{content:"✎"}
+/* Night mode: readable settings */
+html[data-sky="night"] body main .acc-body,html[data-sky="night"] body main .acc-in,html[data-sky="night"] body main .acc-pad{background:rgba(6,24,40,.55)!important;color:var(--s-text)!important}
+html[data-sky="night"] body main .acc-pad{border-top:1px solid var(--s-bd)!important}
+html[data-sky="night"] body main .acc-pad h3,html[data-sky="night"] body main .acc-pad b,html[data-sky="night"] body main .acc-pad strong{color:var(--s-text)!important}
+html[data-sky="night"] body main .acc-pad label,html[data-sky="night"] body main .acc-pad .muted,html[data-sky="night"] body main .acc-pad .opt,html[data-sky="night"] body main .acc-pad .profile-photo-hint{color:#c4e4ea!important;opacity:1!important}
+html[data-sky="night"] body main .acc-pad p,html[data-sky="night"] body main .acc-pad li,html[data-sky="night"] body main .info-copy,html[data-sky="night"] body main .info-copy *{color:#e3f3f6!important}
+html[data-sky="night"] body main .acc-pad input,html[data-sky="night"] body main .acc-pad select,html[data-sky="night"] body main .acc-pad textarea{background:rgba(143,224,230,.14)!important;color:#fff!important;border:1.5px solid rgba(143,224,230,.35)!important}
+html[data-sky="night"] body main .acc-pad input:disabled,html[data-sky="night"] body main .acc-pad select:disabled{background:rgba(143,224,230,.08)!important;color:#d4eef2!important;-webkit-text-fill-color:#d4eef2!important;border-color:rgba(143,224,230,.2)!important;opacity:1!important}
+html[data-sky="night"] body main .acc-pad .profile-photo-editor{background:rgba(143,224,230,.1)!important;border-color:rgba(143,224,230,.28)!important}
+html[data-sky="night"] body main .acc-pad .acc-line{border-color:rgba(143,224,230,.3)!important}
+html[data-sky="night"] body main .acc-pad button.secondary,html[data-sky="night"] body main .acc-pad .edit-toggle{background:rgba(143,224,230,.18)!important;color:#fff!important;border:1.5px solid rgba(143,224,230,.45)!important}
+html[data-sky="night"] body main .acc-pad button.cancel{background:rgba(255,255,255,.08)!important;color:#ffd0d6!important;border:1.5px solid rgba(255,122,144,.5)!important}
+html[data-sky="night"] body main .acc-pad button:disabled{opacity:.55!important}
+html[data-sky="night"] body main .acc-pad .edit-toggle:disabled{opacity:1!important}
+</style>
+<style id="smooth-perf">
+/* remove the expensive glass blur that was still winning on Settings/Report elements */
+html body *:not(.nav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* lighter shadows / no animated transforms inside Settings and Report */
+html body #settings .acc-head,html body #settings .acc-pad,html body #settings .acc-body,html body #settings .acc-in,html body #settings .profile-photo-editor{box-shadow:none!important}
+html body #report .rpt,html body #report .rpt-head,html body #report .rpt-info,html body #report .rpt-summary,html body #report .sum-box,html body #report .total-box,html body #report .sum-grand,html body #report .card{box-shadow:none!important}
+html body #settings .acc-in,html body #settings .acc.open .acc-in{transition:none!important;transform:none!important}
+html body #settings .acc-body,html body #report *{transition:none!important}
+html body #settings.page.go>*,html body #report.page.go>*{animation-duration:.12s!important}
+html body #settings,html body #report{content-visibility:visible}
+</style>
+<style id="settings-edit-v2">
+/* ===== Night mode: Home hero was being whitened by the generic header rule ===== */
+html[data-sky="night"] body #home header.sky-hero{background:var(--s-hero)!important;border:0!important;box-shadow:var(--s-shadow)!important}
+/* ===== Settings: Edit button lives in the card header ===== */
+.acc{position:relative}
+#acc-profile .edit-toggle,#acc-factory #grp-factoryAdd .edit-toggle,#acc-factoryRate .edit-toggle,#acc-ot .edit-toggle{display:none!important}
+.acc-edit-btn{display:none!important}
+#acc-profile.open:not(.is-editing)>.acc-edit-btn,#acc-factory.open:not(.is-editing)>.acc-edit-btn,#acc-factoryRate.open:not(.is-editing)>.acc-edit-btn,#acc-ot.open:not(.is-editing)>.acc-edit-btn{display:inline-flex!important;align-items:center;gap:6px;position:absolute;right:14px;top:15px;height:34px;padding:0 14px!important;margin:0!important;width:auto!important;font-size:13px;font-weight:800;z-index:3}
+#acc-profile.open:not(.is-editing) .acc-head .chev,#acc-factory.open:not(.is-editing) .acc-head .chev,#acc-factoryRate.open:not(.is-editing) .acc-head .chev,#acc-ot.open:not(.is-editing) .acc-head .chev{visibility:hidden}
+/* ===== Settings: Save / Cancel bar pinned at bottom while editing (same as Entry tab) ===== */
+html body.settings-edit-open #settings,html body.settings-edit-open #settings .acc.is-editing,html body.settings-edit-open #settings .acc.is-editing .acc-body,html body.settings-edit-open #settings .acc.is-editing .acc-in,html body.settings-edit-open #settings .acc.is-editing .acc-pad{contain:none!important;transform:none!important;filter:none!important;will-change:auto!important;perspective:none!important;animation:none!important}
+html body.settings-edit-open #settings,html body.settings-edit-open #settings .acc.is-editing,html body.settings-edit-open #settings .acc.is-editing .acc-head,html body.settings-edit-open #settings .acc.is-editing .acc-body,html body.settings-edit-open #settings .acc.is-editing .acc-in,html body.settings-edit-open #settings .acc.is-editing .acc-pad{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;clip-path:none!important;mask:none!important;isolation:auto!important}
+html body.settings-edit-open #settings .acc.is-editing .acc-in{overflow:visible!important}
+html body.settings-edit-open #settings{padding-bottom:260px}
+html body.settings-kb-open #settings{padding-bottom:70vh!important}
+html body.settings-edit-open{overflow-y:auto!important;height:auto!important}
+html body.settings-edit-open #settings .acc.is-editing .btn-row{position:fixed!important;left:50%;transform:translateX(-50%)!important;bottom:var(--set-kb-h,0px);width:100%;max-width:430px;margin:0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--s-bg,#eaf6f8);box-shadow:0 -6px 18px rgba(0,30,50,.18);box-sizing:border-box;display:flex!important;gap:10px}
+html body.settings-edit-open #settings .acc.is-editing .btn-row button{flex:1}
+</style>
 <style id="entry-kb-bar">
 html body.entry-kb-open #entry,html body.entry-kb-open #entry #entryCard{contain:none!important;transform:none!important;filter:none!important;will-change:auto!important;perspective:none!important;animation:none!important;padding-bottom:160px}
 html body.entry-kb-open #entry #entryCard{padding-bottom:0}
@@ -4203,6 +4361,96 @@ html body.entry-kb-open #entry .btn-row button{flex:1}
  document.addEventListener('click',function(){setTimeout(updateEntryBar,60);});
  var pg=document.getElementById('entry');if(pg)new MutationObserver(updateEntryBar).observe(pg,{attributes:true,attributeFilter:['class']});
  var st=document.getElementById('status');if(st)st.addEventListener('change',updateEntryBar);
+})();
+</script>
+<script>
+(function(){
+ var root=document.documentElement,body=document.body;
+ function isTextField(el){return !!el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=='checkbox'&&el.type!=='radio'&&el.type!=='button';}
+ function kbHeight(){var vv=window.visualViewport;if(!vv)return 0;return Math.max(0,window.innerHeight-vv.height-vv.offsetTop);}
+ function update(){
+  var page=document.getElementById('settings');
+  var active=page&&page.classList.contains('active');
+  var editing=active&&!!page.querySelector('.acc.open.is-editing');
+  var nav=document.querySelector('.nav');
+  var navH=nav?Math.round(nav.getBoundingClientRect().height):0;
+  var kb=kbHeight();
+  var focused=isTextField(document.activeElement);
+  root.style.setProperty('--set-kb-h',(focused?(kb>120?kb:0):navH)+'px');
+  body.classList.toggle('settings-edit-open',!!editing);
+ }
+ window.addEventListener('resize',update,{passive:true});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',update,{passive:true});window.visualViewport.addEventListener('scroll',update,{passive:true});}
+ document.addEventListener('focusin',function(e){setTimeout(update,50);setTimeout(update,350);});
+ document.addEventListener('focusout',function(){setTimeout(update,50);setTimeout(update,300);});
+ document.addEventListener('click',function(){setTimeout(update,60);});
+ var pg=document.getElementById('settings');
+ if(pg){new MutationObserver(update).observe(pg,{attributes:true,attributeFilter:['class'],subtree:true});}
+ update();
+})();
+</script>
+<script>
+/* Settings Save/Cancel bar: pin above the keyboard (works even when the webview does not report keyboard size) */
+(function(){
+ var body=document.body,root=document.documentElement;
+ function typesKeyboard(el){
+  if(!el)return false;
+  if(el.tagName==='TEXTAREA')return true;
+  if(el.tagName!=='INPUT')return false;
+  return !/^(checkbox|radio|button|file|range|color|submit|reset|image)$/.test(el.type);
+ }
+ var vk=navigator.virtualKeyboard||null;
+ if(vk){try{vk.overlaysContent=true;}catch(_){}}
+ window.__setBaseH=window.innerHeight;
+ function kbHeight(){
+  var kb=0,vv=window.visualViewport;
+  if(vk&&vk.boundingRect&&vk.boundingRect.height>80)kb=Math.max(kb,Math.round(vk.boundingRect.height));
+  if(vv)kb=Math.max(kb,Math.round(window.innerHeight-vv.offsetTop-vv.height));
+  return kb;
+ }
+ function place(){
+  var page=document.getElementById('settings');
+  var active=page&&page.classList.contains('active');
+  var row=active?page.querySelector('.acc.open.is-editing .btn-row'):null;
+  document.querySelectorAll('#settings .btn-row[data-pinned]').forEach(function(r){if(r!==row){r.style.removeProperty('top');r.style.removeProperty('bottom');r.removeAttribute('data-pinned');}});
+  var ae=document.activeElement;
+  var typing=!!row&&typesKeyboard(ae)&&page.contains(ae);
+  if(!typing&&!(ae&&ae.tagName==='SELECT'))window.__setBaseH=Math.max(window.innerHeight,window.__setBaseH||0);
+  body.classList.toggle('settings-kb-open',!!typing);
+  if(!row)return;
+  var vv=window.visualViewport;
+  var visBottom=vv?(vv.offsetTop+vv.height):window.innerHeight;
+  var resized=window.innerHeight<(window.__setBaseH||0)-120;
+  var kb=kbHeight();
+  var bottomEdge;
+  if(typing){
+   if(resized){bottomEdge=window.innerHeight;}          /* webview shrank: bottom of the visible area */
+   else if(kb>80){bottomEdge=window.innerHeight-kb;}     /* keyboard size is known */
+   else{bottomEdge=Math.round(window.innerHeight*0.58);} /* keyboard overlays and size unknown: assume ~42% */
+  }else{
+   var nav=document.querySelector('.nav');
+   bottomEdge=visBottom-(nav?Math.round(nav.getBoundingClientRect().height):0);
+  }
+  var h=row.offsetHeight||76;
+  row.style.setProperty('top',Math.max(0,Math.round(bottomEdge-h))+'px','important');
+  row.style.setProperty('bottom','auto','important');
+  row.setAttribute('data-pinned','1');
+ }
+ var timer=null;
+ function burst(){var pg0=document.getElementById('settings');if(!pg0||(!pg0.querySelector('.acc.is-editing')&&!pg0.querySelector('[data-pinned]')&&!body.classList.contains('settings-kb-open')))return;var t0=Date.now();cancelAnimationFrame(timer);(function loop(){place();if(Date.now()-t0<700)timer=requestAnimationFrame(loop);})();}
+ function bringIntoView(el){
+  setTimeout(function(){
+   try{var r=el.getBoundingClientRect();var want=window.innerHeight*0.26;window.scrollBy({top:r.top-want,behavior:'smooth'});}catch(_){}
+  },380);
+ }
+ window.addEventListener('resize',burst,{passive:true});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',burst,{passive:true});window.visualViewport.addEventListener('scroll',place,{passive:true});}
+ if(vk)vk.addEventListener('geometrychange',burst);
+ document.addEventListener('focusin',function(e){burst();var pg=document.getElementById('settings');if(pg&&pg.querySelector('.acc.open.is-editing')&&typesKeyboard(e.target)&&pg.contains(e.target))bringIntoView(e.target);});
+ document.addEventListener('focusout',function(){setTimeout(burst,60);setTimeout(burst,300);});
+ document.addEventListener('click',function(){setTimeout(burst,80);});
+ var pg=document.getElementById('settings');
+ if(pg)new MutationObserver(burst).observe(pg,{attributes:true,attributeFilter:['class'],subtree:true});
 })();
 </script>
 <script>function togglePinShow(el){var d=document.getElementById("lockDots");if(!d)return;var on=d.classList.toggle("ob-show");el.textContent=on?"Hide":"Show";}</script>
