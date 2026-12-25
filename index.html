@@ -4534,7 +4534,13 @@ function sheet(month){
   o+=T(mid(0),y,d);
   if(dt.getDate()!==d)return;
   var key=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+d).slice(-2),e=map[key];
-  if(!e)return;
+  if(!e){
+   if(dt.getDay()!==5)return;
+   ['-','-','-','-','-','Friday (Holiday)'].forEach(function(x,j){
+    o+=T(mid(j+1),y,x,{c:'#000',w:X[j+2]-X[j+1]-8});
+   });
+   return;
+  }
   if(e.status==='Moving')o+=T(mid(9),y,'Moving',{c:'#000'});
   var off=isZeroStatus(e.status),ot=off?0:Number(e.otHours||0),nb=Number(e.nightBill||0);hrs+=ot;
   var place=e.status==='Personal Leave'?'Leave':((e.status==='Factory'||e.status==='Holiday Duty')&&e.factory?e.factory:e.status);
