@@ -941,7 +941,7 @@ html body .rpt-print{display:block!important;font-family:Nunito,'Hind Siliguri',
  var splash=document.getElementById('startupSplash');if(!splash)return;
  var started=Date.now(),hidden=false;
  var hide=function(){if(hidden)return;hidden=true;clearInterval(labelTimer);splash.classList.add('hide');setTimeout(function(){splash.remove();},400);};
- var ready=function(){setTimeout(hide,Math.max(0,0-(Date.now()-started)));};
+ var ready=function(){setTimeout(hide,Math.max(0,1000-(Date.now()-started)));};
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
  setTimeout(hide,12000);
 })();
@@ -2597,7 +2597,7 @@ const h=new Date().getHours(),g=h<5?'Good Night':h<12?'Good Morning':h<17?'Good 
 const nm=String(settings.name||'').trim();
 const p=document.getElementById('lsSub');if(p)p.textContent=nm?(g+', '+nm):'Welcome back';
 clearTimeout(obLsTimer);s.classList.remove('out');s.classList.add('show');
-obLsTimer=setTimeout(obLoginSuccessSkip,500);
+obLsTimer=setTimeout(obLoginSuccessSkip,300);
 }
 function obLoginSuccessSkip(){
 clearTimeout(obLsTimer);
@@ -3805,7 +3805,7 @@ let body='',n=0,td=0;
 for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
 td++;
 const key=iso(d),e=map[key],f=fmtDate(key),fri=d.getDay()===5;
-if(!e)continue;
+if(!e&&!fri)continue;
 n++;
 let fac='—',cv=0,ot=0,nb=0,st='—',cls='no';
 if(e){
